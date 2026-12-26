@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-26T12:40:22.000Z",
+  "lastUpdated": "2026-12-26T21:36:17.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -90262,7 +90262,7 @@
       "imprint": null,
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/oo7it560kr.jpg",
       "status": "PREORDER",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "currentPrice": 265000,
       "originalPrice": 265000,
       "releaseDate": "2027-01-27",

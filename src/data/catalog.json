@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-26T12:40:22.000Z",
+  "lastUpdated": "2026-12-26T21:36:17.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -104886,7 +104886,7 @@
       "categorySlugs": "buku/komik/manga/petualangan",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/oo7it560kr.jpg",
       "status": "PREORDER",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "releaseDate": "2027-01-27",
       "isWednesdayRelease": true,
       "currentPrice": 265000,
@@ -543633,6 +543633,17 @@
       "source": "gramedia_api"
     },
     {
+      "id": "snap_pub_gokurakugai_vol_6_special_set_1798320977",
+      "bookId": "pub_gokurakugai_vol_6_special_set",
+      "price": 265000,
+      "currentPrice": 265000,
+      "originalPrice": 265000,
+      "previousPrice": 265000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-26",
+      "source": "gramedia_api"
+    },
+    {
       "id": "snap_pub_vagabond_bind_up_vol_04_init",
       "bookId": "pub_vagabond_bind_up_vol_04",
       "price": 138000,
@@ -544127,6 +544138,26 @@
   ],
   "syncRuns": [
     {
+      "id": "sync_1798320977",
+      "startedAt": "2026-12-26T21:26:02.000Z",
+      "finishedAt": "2026-12-26T21:36:17.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1322,
+      "productsRejected": 634,
+      "productsUpdated": 835,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 615149,
+      "success": true
+    },
+    {
       "id": "sync_1798288822",
       "startedAt": "2026-12-26T12:30:52.000Z",
       "finishedAt": "2026-12-26T12:40:22.000Z",
@@ -544504,26 +544535,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 476705,
-      "success": true
-    },
-    {
-      "id": "sync_1797739191",
-      "startedAt": "2026-12-20T03:49:45.000Z",
-      "finishedAt": "2026-12-20T03:59:51.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 628,
-      "productsUpdated": 857,
-      "productsInserted": 0,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 605946,
       "success": true
     }
   ]
