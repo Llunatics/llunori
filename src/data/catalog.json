@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-27T04:43:12.000Z",
+  "lastUpdated": "2026-12-27T12:54:11.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -48840,7 +48840,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "originalPrice": 110000,
       "isBindUp": true,
       "bindUpKind": "CURATED",
@@ -77451,7 +77451,7 @@
       "status": "RELEASED",
       "releaseDate": "2021-12-15",
       "isWednesdayRelease": true,
-      "currentPrice": 32000,
+      "currentPrice": 41500,
       "authors": [
         "Haruichi Furudate"
       ],
@@ -77469,7 +77469,7 @@
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
       "availability": "AVAILABLE",
-      "originalPrice": 32000,
+      "originalPrice": 41500,
       "isBindUp": false,
       "bindUpKind": null,
       "bindUpLabel": null
@@ -277484,6 +277484,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_akasha__neon_genesis_evangelion__collectors_edition_06_1798375675",
+      "bookId": "pub_akasha__neon_genesis_evangelion__collectors_edition_06",
+      "price": 77000,
+      "currentPrice": 77000,
+      "originalPrice": 110000,
+      "previousPrice": 77000,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-27",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_akasha__neon_genesis_evangelion__collectors_edition_05_edisi_revisi_init",
       "bookId": "pub_akasha__neon_genesis_evangelion__collectors_edition_05_edisi_revisi",
       "price": 99000,
@@ -412692,6 +412703,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_haikyu_fly_high_volleyball_26_1798375812",
+      "bookId": "pub_haikyu_fly_high_volleyball_26",
+      "price": 41500,
+      "currentPrice": 41500,
+      "originalPrice": 41500,
+      "previousPrice": 32000,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-27",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_black_clover_17_init",
       "bookId": "pub_black_clover_17",
       "price": 36000,
@@ -544171,6 +544193,26 @@
   ],
   "syncRuns": [
     {
+      "id": "sync_1798376051",
+      "startedAt": "2026-12-27T12:43:44.000Z",
+      "finishedAt": "2026-12-27T12:54:11.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1322,
+      "productsRejected": 634,
+      "productsUpdated": 835,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 627197,
+      "success": true
+    },
+    {
       "id": "sync_1798346592",
       "startedAt": "2026-12-27T04:33:47.000Z",
       "finishedAt": "2026-12-27T04:43:12.000Z",
@@ -544548,26 +544590,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 550672,
-      "success": true
-    },
-    {
-      "id": "sync_1797786153",
-      "startedAt": "2026-12-20T16:54:25.000Z",
-      "finishedAt": "2026-12-20T17:02:33.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 628,
-      "productsUpdated": 857,
-      "productsInserted": 0,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 487379,
       "success": true
     }
   ]
