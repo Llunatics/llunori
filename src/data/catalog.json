@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-26T21:36:17.000Z",
+  "lastUpdated": "2026-12-27T04:43:12.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -10355,7 +10355,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "originalPrice": 65000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -35855,7 +35855,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "originalPrice": 65000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -94361,7 +94361,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/rr-litrc8v.jpg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2025-11-17",
       "isWednesdayRelease": false,
       "currentPrice": 59500,
@@ -162266,6 +162266,17 @@
       "previousPrice": 58500,
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-15",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_wistoria_wand_and_sword_vol_11_1798346592",
+      "bookId": "pub_wistoria_wand_and_sword_vol_11",
+      "price": 58500,
+      "currentPrice": 58500,
+      "originalPrice": 65000,
+      "previousPrice": 58500,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-27",
       "source": "gramedia_api"
     },
     {
@@ -230857,6 +230868,17 @@
       "previousPrice": 58500,
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-11-26",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_wistoria_wand_and_sword_vol_07_1798346592",
+      "bookId": "pub_wistoria_wand_and_sword_vol_07",
+      "price": 58500,
+      "currentPrice": 58500,
+      "originalPrice": 65000,
+      "previousPrice": 58500,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-27",
       "source": "gramedia_api"
     },
     {
@@ -518099,6 +518121,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_level_comic_jojos_bizarre_adventure_17__part_3_stardust_crusaders_1798346447",
+      "bookId": "pub_level_comic_jojos_bizarre_adventure_17__part_3_stardust_crusaders",
+      "price": 59500,
+      "currentPrice": 59500,
+      "originalPrice": 85000,
+      "previousPrice": 59500,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-27",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_level_comic_jojos_bizarre_adventure_18__part_4_diamond_is_unbreakable_init",
       "bookId": "pub_level_comic_jojos_bizarre_adventure_18__part_4_diamond_is_unbreakable",
       "price": 63750,
@@ -544138,6 +544171,26 @@
   ],
   "syncRuns": [
     {
+      "id": "sync_1798346592",
+      "startedAt": "2026-12-27T04:33:47.000Z",
+      "finishedAt": "2026-12-27T04:43:12.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1322,
+      "productsRejected": 634,
+      "productsUpdated": 835,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 565261,
+      "success": true
+    },
+    {
       "id": "sync_1798320977",
       "startedAt": "2026-12-26T21:26:02.000Z",
       "finishedAt": "2026-12-26T21:36:17.000Z",
@@ -544515,26 +544568,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 487379,
-      "success": true
-    },
-    {
-      "id": "sync_1797767402",
-      "startedAt": "2026-12-20T11:42:05.000Z",
-      "finishedAt": "2026-12-20T11:50:02.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 628,
-      "productsUpdated": 857,
-      "productsInserted": 0,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 476705,
       "success": true
     }
   ]

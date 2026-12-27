@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-26T21:36:17.000Z",
+  "lastUpdated": "2026-12-27T04:43:12.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -8839,7 +8839,7 @@
       "publisherShortName": "PGI",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/naisa-wsci.jpeg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 58500,
       "originalPrice": 65000,
       "releaseDate": "2026-06-09",
@@ -29795,7 +29795,7 @@
       "publisherShortName": "PGI",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/64or-ca1is.jpg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 58500,
       "originalPrice": 65000,
       "releaseDate": "2025-10-31",
@@ -81102,7 +81102,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/rr-litrc8v.jpg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 59500,
       "originalPrice": 85000,
       "releaseDate": "2025-11-17",
