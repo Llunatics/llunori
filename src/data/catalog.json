@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-28T05:08:35.000Z",
+  "lastUpdated": "2026-12-28T15:52:29.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -1958,7 +1958,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 99000,
       "isBindUp": true,
       "bindUpKind": "BIND_UP",
@@ -51356,7 +51356,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 32000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -105706,6 +105706,44 @@
       "bindUpLabel": null
     },
     {
+      "id": "pub_level_comic_bungo_stray_dogs_20",
+      "slug": "level-comic-bungo-stray-dogs-20",
+      "title": "Level Comic: Bungo Stray Dogs 20",
+      "originalTitle": "Bungo Stray Dogs",
+      "seriesId": "ser_bungo-stray-dogs",
+      "seriesName": "Bungo Stray Dogs",
+      "volume": 20,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_elex",
+      "publisherName": "Elex Media Komputindo",
+      "publisherShortName": "Elex Media",
+      "imprint": null,
+      "categorySlugs": "buku/buku-anak/novel-pemula",
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/9rtd62-i4n.jpg",
+      "status": "PUBLISHED",
+      "availability": "OUT_OF_STOCK",
+      "releaseDate": "2026-12-28",
+      "isWednesdayRelease": false,
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "authors": [
+        "Kafka Asagiri"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "isbn13": "9786230081170",
+      "synopsis": "Akutagawa datang ketika Atsushi berada di ujung tanduk. Ochi Fukuchi, salah seorang Lima Pertanda Kematian Dewa, mengadang mereka berdua. Akankah serangan kombinasi Atsushi dan Akutagawa yang selama ini telah berkali-kali mengalahkan para musuh kuat itu ampuh terhadap sang pemilik kemampuan khusus terkuat yang bahkan dijuluki sebagai legenda hidup!? Fukuchi yang telah berlatih keras bersama Fukuzawa dan dikagumi sebagai veteran perang itu kini bersiap menghunus pedang!! Mampukah taring mereka berdua mencapai Fukuchi, sang prajurit legendaris!?\n\nSelling Point:\n\n- Kisah action supernatural menarik yang terinspirasi dari sastrawan Jepang dan dunia. Para tokohnya diberi nama yang sama dengan sastrawan terkenal dan memiliki kemampuan yang berhubungan dengan karya mereka.\n\n- Telah terbit sebanyak 27 jilid.\n\n- Serial populer yang telah dicetak sebanyak 8,5 juta eksemplar.\n\n- Telah diadaptasi menjadi serial animasi sebanyak 5 musim di Jepang. Musim keempat sedang dalam produksi.\n\n- Telah diadaptasi menjadi novel, komik spin off, film animasi layar lebar, drama panggung, game, dan live action.",
+      "gramediaUrl": "https://www.gramedia.com/products/level-comic-bungo-stray-dogs-20",
+      "classificationStatus": "ACCEPTED",
+      "classificationConfidence": 0.95,
+      "classificationReason": "Verified Manga from Elex Media",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null
+    },
+    {
       "id": "pub_akasha_mountain_ghost_stories",
       "slug": "akasha-mountain-ghost-stories",
       "title": "Akasha : Mountain Ghost Stories",
@@ -112403,8 +112441,8 @@
       "author": "Kafka Asagiri",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 19,
-      "latestVolume": 19,
+      "totalVolumes": 20,
+      "latestVolume": 20,
       "availableVolumes": [
         1,
         2,
@@ -112423,7 +112461,8 @@
         16,
         17,
         18,
-        19
+        19,
+        20
       ],
       "missingVolumes": [
         5
@@ -132941,6 +132980,17 @@
       "previousPrice": 74250,
       "availability": "AVAILABLE",
       "observedAt": "2026-12-20",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_naruto_bind_up_edition_02_1798472621",
+      "bookId": "pub_naruto_bind_up_edition_02",
+      "price": 69300,
+      "currentPrice": 69300,
+      "originalPrice": 99000,
+      "previousPrice": 69300,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-28",
       "source": "gramedia_api_refresh"
     },
     {
@@ -286815,6 +286865,17 @@
       "originalPrice": 32000,
       "previousPrice": 16000,
       "availability": "AVAILABLE",
+      "observedAt": "2026-12-28",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_haikyu_fly_high_volleyball_39_1798472761",
+      "bookId": "pub_haikyu_fly_high_volleyball_39",
+      "price": 16000,
+      "currentPrice": 16000,
+      "originalPrice": 32000,
+      "previousPrice": 16000,
+      "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-28",
       "source": "gramedia_api_refresh"
     },
@@ -544211,9 +544272,39 @@
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-24",
       "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_level_comic_bungo_stray_dogs_20_init",
+      "bookId": "pub_level_comic_bungo_stray_dogs_20",
+      "price": 50000,
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-28",
+      "source": "gramedia_api"
     }
   ],
   "syncRuns": [
+    {
+      "id": "sync_1798473149",
+      "startedAt": "2026-12-28T15:41:21.000Z",
+      "finishedAt": "2026-12-28T15:52:29.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 643,
+      "productsUpdated": 826,
+      "productsInserted": 3,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 668204,
+      "success": true
+    },
     {
       "id": "sync_1798434515",
       "startedAt": "2026-12-28T04:57:41.000Z",
@@ -544592,26 +544683,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 619844,
-      "success": true
-    },
-    {
-      "id": "sync_1797863523",
-      "startedAt": "2026-12-21T14:22:54.000Z",
-      "finishedAt": "2026-12-21T14:32:03.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 629,
-      "productsUpdated": 849,
-      "productsInserted": 7,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 548500,
       "success": true
     }
   ]
