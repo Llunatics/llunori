@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-27T22:04:20.000Z",
+  "lastUpdated": "2026-12-28T05:08:35.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -40955,7 +40955,7 @@
       "publisherShortName": "m&c!",
       "coverImage": "https://cdn.gramedia.com/uploads/products/-a-nozai6n.jpeg",
       "status": "RELEASED",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "currentPrice": 77000,
       "originalPrice": 110000,
       "releaseDate": "2025-02-04",
@@ -43047,7 +43047,7 @@
       "publisherShortName": "m&c!",
       "coverImage": "https://cdn.gramedia.com/uploads/products/l0-o96lb-g.jpg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 16000,
       "originalPrice": 32000,
       "releaseDate": "2025-01-14",

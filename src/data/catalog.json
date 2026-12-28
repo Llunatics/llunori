@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-27T22:04:20.000Z",
+  "lastUpdated": "2026-12-28T05:08:35.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -48840,7 +48840,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 110000,
       "isBindUp": true,
       "bindUpKind": "CURATED",
@@ -51356,7 +51356,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "originalPrice": 32000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -277495,6 +277495,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_akasha__neon_genesis_evangelion__collectors_edition_06_1798434123",
+      "bookId": "pub_akasha__neon_genesis_evangelion__collectors_edition_06",
+      "price": 77000,
+      "currentPrice": 77000,
+      "originalPrice": 110000,
+      "previousPrice": 77000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-28",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_akasha__neon_genesis_evangelion__collectors_edition_05_edisi_revisi_init",
       "bookId": "pub_akasha__neon_genesis_evangelion__collectors_edition_05_edisi_revisi",
       "price": 99000,
@@ -286794,6 +286805,17 @@
       "previousPrice": 20800,
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-24",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_haikyu_fly_high_volleyball_39_1798434135",
+      "bookId": "pub_haikyu_fly_high_volleyball_39",
+      "price": 16000,
+      "currentPrice": 16000,
+      "originalPrice": 32000,
+      "previousPrice": 16000,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-28",
       "source": "gramedia_api_refresh"
     },
     {
@@ -544193,6 +544215,26 @@
   ],
   "syncRuns": [
     {
+      "id": "sync_1798434515",
+      "startedAt": "2026-12-28T04:57:41.000Z",
+      "finishedAt": "2026-12-28T05:08:35.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1322,
+      "productsRejected": 634,
+      "productsUpdated": 836,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 653064,
+      "success": true
+    },
+    {
       "id": "sync_1798409060",
       "startedAt": "2026-12-27T21:54:57.000Z",
       "finishedAt": "2026-12-27T22:04:20.000Z",
@@ -544570,26 +544612,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 548500,
-      "success": true
-    },
-    {
-      "id": "sync_1797826935",
-      "startedAt": "2026-12-21T04:12:08.000Z",
-      "finishedAt": "2026-12-21T04:22:15.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 630,
-      "productsUpdated": 854,
-      "productsInserted": 1,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 607029,
       "success": true
     }
   ]
