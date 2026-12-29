@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-29T01:42:07.000Z",
+  "lastUpdated": "2026-12-29T14:45:55.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -40955,7 +40955,7 @@
       "publisherShortName": "m&c!",
       "coverImage": "https://cdn.gramedia.com/uploads/products/-a-nozai6n.jpeg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 77000,
       "originalPrice": 110000,
       "releaseDate": "2025-02-04",
@@ -70306,7 +70306,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "https://cdn.gramedia.com/uploads/items/9786230016769_cover_The_Promised_Neverland_12.jpg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 32000,
       "originalPrice": 32000,
       "releaseDate": "2020-08-26",
