@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-28T15:52:29.000Z",
+  "lastUpdated": "2026-12-29T01:42:07.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -105456,10 +105456,10 @@
       "categorySlugs": "buku/komik/manga/komedi",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/i-h090lao1.jpg",
       "status": "PREORDER",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "releaseDate": "2027-01-27",
       "isWednesdayRelease": true,
-      "currentPrice": 76500,
+      "currentPrice": 85000,
       "originalPrice": 85000,
       "authors": [
         "Ono Eriko"
@@ -544192,6 +544192,17 @@
       "source": "gramedia_api"
     },
     {
+      "id": "snap_pub_hai_miiko_vol_39_premium_1798508527",
+      "bookId": "pub_hai_miiko_vol_39_premium",
+      "price": 85000,
+      "currentPrice": 85000,
+      "originalPrice": 85000,
+      "previousPrice": 76500,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-29",
+      "source": "gramedia_api"
+    },
+    {
       "id": "snap_pub_after_god_vol_01_init",
       "bookId": "pub_after_god_vol_01",
       "price": 69500,
@@ -544285,6 +544296,26 @@
     }
   ],
   "syncRuns": [
+    {
+      "id": "sync_1798508527",
+      "startedAt": "2026-12-29T01:30:53.000Z",
+      "finishedAt": "2026-12-29T01:42:07.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 643,
+      "productsUpdated": 827,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 674449,
+      "success": true
+    },
     {
       "id": "sync_1798473149",
       "startedAt": "2026-12-28T15:41:21.000Z",
@@ -544663,26 +544694,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 619190,
-      "success": true
-    },
-    {
-      "id": "sync_1797898581",
-      "startedAt": "2026-12-22T00:06:02.000Z",
-      "finishedAt": "2026-12-22T00:16:21.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 629,
-      "productsUpdated": 856,
-      "productsInserted": 0,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 619844,
       "success": true
     }
   ]

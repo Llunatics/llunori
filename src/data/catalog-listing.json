@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-28T15:52:29.000Z",
+  "lastUpdated": "2026-12-29T01:42:07.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -90772,8 +90772,8 @@
       "imprint": null,
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/i-h090lao1.jpg",
       "status": "PREORDER",
-      "availability": "AVAILABLE",
-      "currentPrice": 76500,
+      "availability": "OUT_OF_STOCK",
+      "currentPrice": 85000,
       "originalPrice": 85000,
       "releaseDate": "2027-01-27",
       "isWednesdayRelease": true,
