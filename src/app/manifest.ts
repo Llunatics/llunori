@@ -2,13 +2,14 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'nuvellite — Official Manga & Light Novel Tracker',
-    short_name: 'nuvellite',
-    description: 'Pelacak rilisan Manga dan Light Novel di Indonesia.',
+    name: 'Llunori — Penanda tenang untuk tiap rilis baru',
+    short_name: 'Llunori',
+    description:
+      'Penanda tenang untuk tiap rilis baru manga dan light novel resmi Indonesia.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0B0F17',
-    theme_color: '#0B0F17',
+    background_color: '#09090B',
+    theme_color: '#09090B',
     icons: [
       {
         src: '/icon.svg',

@@ -138,28 +138,28 @@ export function stateBadge(
   switch (s) {
     case 'SPOTTED':
       return {
-        label: 'TERPANTAU · 1 SUMBER',
-        className: 'bg-white/[0.04] text-editorial-muted border-dashed border-white/15',
+        label: 'Terpantau · 1 sumber',
+        className: 'bg-surface text-editorial-muted border-dashed border-border-medium',
       };
     case 'CORROBORATED':
       return {
-        label: `TERKONFIRMASI · ${n} SUMBER`,
-        className: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
+        label: `Terkonfirmasi · ${n} sumber`,
+        className: 'bg-surface-raised text-editorial-body border-border-medium',
       };
     case 'OFFICIALLY_CONFIRMED':
       return {
-        label: 'RESMI PENERBIT',
-        className: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30',
+        label: 'Resmi penerbit',
+        className: 'bg-accent text-accent-fg border-accent',
       };
     case 'DATED_ISBN':
       return {
-        label: 'TERJADWAL · ISBN',
-        className: 'bg-accent/15 text-accent border-accent/30',
+        label: 'Terjadwal · ISBN',
+        className: 'bg-accent text-accent-fg border-accent',
       };
     case 'RELEASED_GRADUATED':
-      return { label: 'SUDAH TERBIT', className: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' };
+      return { label: 'Sudah terbit', className: 'bg-surface-raised text-editorial-body border-border-subtle' };
     case 'STALE_HOLD':
-      return { label: 'BELUM ADA KABAR', className: 'bg-white/[0.03] text-editorial-faint border-white/10' };
+      return { label: 'Belum ada kabar', className: 'bg-surface text-editorial-faint border-border-subtle' };
   }
 }
 

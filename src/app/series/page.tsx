@@ -4,7 +4,7 @@ import { SeriesDirectoryView } from '@/components/series/series-directory-view';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Direktori Seri Manga & Light Novel — nuvellite',
+  title: 'Direktori Seri Manga & Light Novel — Llunori',
   description: 'Daftar lengkap seri komik dan light novel dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia, termasuk arsip terbitan lama dari Database Komunitas Kolektor Komik Indonesia.',
 };
 
@@ -35,7 +35,7 @@ export default function SeriesDirectoryPage() {
   );
 
   return (
-    <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 nuv-view-enter">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 lln-view-enter">
       <SeriesDirectoryView allSeries={allSeries} bindUpSeriesIds={bindUpSeriesIds} />
     </div>
   );

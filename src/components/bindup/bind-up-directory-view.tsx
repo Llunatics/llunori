@@ -12,39 +12,6 @@ interface BindUpDirectoryViewProps {
   publishers: Publisher[];
 }
 
-function LabelPill({ label, className = '' }: { label: string; className?: string }) {
-  return (
-    <span
-      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase whitespace-nowrap border border-white/[0.08] bg-white/[0.03] text-accent ${className}`}
-    >
-      {label}
-    </span>
-  );
-}
-
-function CoverThumb({
-  group,
-  className,
-  iconClassName,
-}: {
-  group: BindUpSeriesGroup;
-  className: string;
-  iconClassName: string;
-}) {
-  return (
-    <div className={`relative shrink-0 aspect-[3/4.2] rounded-xl overflow-hidden bg-surface-sunken cover-depth ${className}`}>
-      <CoverImage
-        src={group.coverImage}
-        alt={group.displayName}
-        width={176}
-        height={234}
-        imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
-        fallbackIconClassName={iconClassName}
-      />
-    </div>
-  );
-}
-
 export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [pubFilter, setPubFilter] = useState<string>('ALL');
@@ -73,51 +40,48 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
   const totalBooks = groups.reduce((n, g) => n + g.volumeCount, 0);
 
   return (
-    <div className="space-y-10 sm:space-y-12 pb-16">
+    <div className="space-y-8 sm:space-y-10 pb-16">
       {/* 1. Header */}
-      <section className="pt-2 sm:pt-4 border-b border-white/[0.06] pb-8 mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-editorial-muted text-[11px] font-mono">
-          <BookCopy className="w-3 h-3 text-accent shrink-0" />
-          <span>Edisi Bind-Up &amp; Omnibus</span>
-        </div>
-
-        <h1 className="mt-4 font-editorial text-3xl sm:text-5xl lg:text-6xl font-normal text-editorial-title tracking-tight leading-[1.12]">
-          Bind-Up &amp; Omnibus Indonesia.
+      <section className="max-w-3xl space-y-3 border-b border-border-subtle pb-7">
+        <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
+          Bind-Up &amp; Omnibus Indonesia
         </h1>
 
-        <p className="mt-4 sm:mt-5 text-sm sm:text-base text-editorial-body leading-[1.7] max-w-2xl font-sans">
-          Beberapa volume original digabung dalam satu buku tebal — hemat rak, hemat kantong.
-          Direktori ini <span className="text-editorial-title font-medium">terdeteksi otomatis</span>: setiap ada
-          rilisan bind-up baru dari Elex Media, m&amp;c!, atau Phoenix Gramedia Indonesia, ia langsung
-          masuk ke sini tanpa perlu didaftarkan manual.
+        <p className="text-sm sm:text-base text-editorial-body leading-relaxed max-w-2xl">
+          Beberapa volume original digabung dalam satu buku tebal. Direktori ini terdeteksi
+          otomatis setiap kali ada rilisan bind-up baru dari Elex Media, m&amp;c!, atau Phoenix
+          Gramedia Indonesia.
         </p>
 
-        <div className="mt-6 sm:mt-7 flex flex-wrap gap-2 text-[11px] font-mono text-editorial-muted">
-          <span className="px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.06]">
-            {groups.length} seri
-          </span>
-          <span className="px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.06]">
-            {totalBooks} buku
-          </span>
-        </div>
+        <dl className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-editorial-muted tabular-nums">
+          <div className="flex items-baseline gap-1.5">
+            <dd className="font-semibold text-editorial-title">{groups.length}</dd>
+            <dd>seri</dd>
+          </div>
+          <span aria-hidden="true" className="text-editorial-faint">·</span>
+          <div className="flex items-baseline gap-1.5">
+            <dd className="font-semibold text-editorial-title">{totalBooks}</dd>
+            <dd>buku</dd>
+          </div>
+        </dl>
       </section>
 
       {/* 2. Search & Filter Bar */}
-      <div className="space-y-2.5">
-        <div className="relative w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div className="relative sm:col-span-6">
           <Search className="w-4 h-4 text-editorial-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari judul seri bind-up..."
-            className="w-full h-10 pl-10 pr-9 rounded-full bg-white/[0.03] hover:bg-white/[0.05] focus:bg-white/[0.06] border border-white/[0.06] focus:border-white/[0.15] text-editorial-title placeholder:text-editorial-faint focus:outline-none transition-all text-xs"
+            placeholder="Cari judul seri bind-up…"
+            className="w-full h-10 pl-10 pr-9 rounded-lg bg-surface border border-border-medium focus:border-border-bold text-editorial-title placeholder:text-editorial-faint focus:outline-none transition-colors text-base sm:text-xs"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-editorial-faint hover:text-editorial-title p-1"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-editorial-muted hover:text-editorial-title p-1"
               aria-label="Hapus kata kunci"
             >
               <X className="w-3.5 h-3.5" />
@@ -125,73 +89,100 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-2 text-xs">
+        <div className="sm:col-span-6 grid grid-cols-2 gap-2 text-xs">
           <div className="relative">
             <select
               value={pubFilter}
               onChange={(e) => setPubFilter(e.target.value)}
-              className="w-full h-full py-2 pl-3.5 pr-8 rounded-full bg-white/[0.03] hover:bg-white/[0.05] border border-white/[0.06] text-editorial-title focus:outline-none text-xs cursor-pointer appearance-none truncate"
+              aria-label="Filter penerbit"
+              className="w-full h-10 pl-3 pr-8 rounded-lg bg-surface hover:bg-surface-raised border border-border-subtle focus:border-border-bold text-editorial-title focus:outline-none text-xs cursor-pointer appearance-none truncate"
             >
-              <option value="ALL" className="bg-surface text-editorial-title">Semua Penerbit</option>
+              <option value="ALL" className="bg-surface text-editorial-title">
+                Semua Penerbit
+              </option>
               {publishers.map((p) => (
                 <option key={p.id} value={p.id} className="bg-surface text-editorial-title">
                   {p.shortName || p.name}
                 </option>
               ))}
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-editorial-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-editorial-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
           <div className="relative">
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full h-full py-2 pl-3.5 pr-8 rounded-full bg-white/[0.03] hover:bg-white/[0.05] border border-white/[0.06] text-editorial-title focus:outline-none text-xs cursor-pointer appearance-none truncate"
+              onChange={(e) => setSortBy(e.target.value as 'name' | 'volumes_high' | 'latest')}
+              aria-label="Urutkan seri bind-up"
+              className="w-full h-10 pl-3 pr-8 rounded-lg bg-surface hover:bg-surface-raised border border-border-subtle focus:border-border-bold text-editorial-title focus:outline-none text-xs cursor-pointer appearance-none truncate"
             >
-              <option value="name" className="bg-surface text-editorial-title">Judul (A-Z)</option>
-              <option value="volumes_high" className="bg-surface text-editorial-title">Vol. Terbanyak</option>
-              <option value="latest" className="bg-surface text-editorial-title">Rilis Terbaru</option>
+              <option value="name" className="bg-surface text-editorial-title">
+                Judul (A–Z)
+              </option>
+              <option value="volumes_high" className="bg-surface text-editorial-title">
+                Vol. Terbanyak
+              </option>
+              <option value="latest" className="bg-surface text-editorial-title">
+                Rilis Terbaru
+              </option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-editorial-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-editorial-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
       </div>
 
       {/* 3. Directory list */}
       {filtered.length === 0 ? (
-        <div className="py-24 text-center rounded-3xl bg-white/[0.02] border border-white/[0.04] space-y-3">
-          <BookCopy className="w-10 h-10 text-editorial-faint mx-auto stroke-1" />
-          <h3 className="text-sm font-medium text-editorial-title">Tidak ada edisi bind-up yang sesuai</h3>
-          <p className="text-xs text-editorial-muted">Coba ubah kata kunci atau bersihkan filter pencarian.</p>
+        <div className="py-20 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
+          <BookCopy className="w-8 h-8 text-editorial-faint mx-auto stroke-[1.5]" />
+          <h3 className="text-sm font-medium text-editorial-title">
+            Tidak ada edisi bind-up yang sesuai
+          </h3>
+          <p className="text-xs text-editorial-muted">
+            Coba ubah kata kunci atau bersihkan filter pencarian.
+          </p>
         </div>
       ) : (
         <section className="space-y-3">
-          <p className="text-[11px] font-mono uppercase tracking-widest text-editorial-faint">
-            Semua seri
-          </p>
-          <div className="rounded-3xl border border-white/[0.04] bg-white/[0.015] divide-y divide-white/[0.04] overflow-hidden">
+          <div className="flex items-center justify-between text-xs font-mono text-editorial-muted tabular-nums">
+            <span>Semua seri</span>
+            <span>{filtered.length} hasil</span>
+          </div>
+
+          <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border-subtle overflow-hidden">
             {filtered.map((group) => {
               const href = group.seriesSlug ? `/series/${group.seriesSlug}` : undefined;
               const row = (
-                <div className="group flex items-center gap-5 p-5 sm:p-6 hover:bg-white/[0.03] transition-colors">
-                  <CoverThumb group={group} className="w-14 sm:w-16 !rounded-xl" iconClassName="w-6 h-6" />
+                <div className="group flex items-center gap-4 sm:gap-5 p-4 sm:p-5 hover:bg-surface-raised transition-colors">
+                  <div className="relative shrink-0 w-12 sm:w-14 aspect-[2/3] rounded-lg overflow-hidden book-cover-frame">
+                    <CoverImage
+                      src={group.coverImage}
+                      alt={group.displayName}
+                      width={56}
+                      height={84}
+                      imgClassName="w-full h-full object-cover"
+                    />
+                  </div>
+
                   <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <LabelPill label={group.label} />
-                      <span className="text-[11px] font-mono text-editorial-muted truncate">
-                        {group.publisherShortName}
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-editorial-muted">
+                      <span className="px-1.5 py-0.5 rounded-md border border-border-medium bg-surface-sunken text-editorial-title text-[10px]">
+                        {group.label}
                       </span>
+                      <span className="truncate">{group.publisherShortName}</span>
                     </div>
-                    <h3 className="mt-2 text-base sm:text-lg font-medium text-editorial-title truncate">
+                    <h3 className="mt-1.5 text-sm sm:text-base font-medium text-editorial-title group-hover:underline underline-offset-4 truncate">
                       {group.displayName}
                     </h3>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-mono text-editorial-muted">
-                      <span>{group.volumeCount} volume terbit dalam edisi bind-up</span>
-                    </div>
+                    <p className="mt-1 text-xs font-mono text-editorial-muted tabular-nums">
+                      {group.volumeCount} volume dalam edisi bind-up
+                    </p>
                   </div>
-                  <ChevronRight className="w-4 h-4 shrink-0 text-editorial-faint group-hover:text-editorial-title group-hover:translate-x-0.5 transition-all" />
+
+                  <ChevronRight className="w-4 h-4 shrink-0 text-editorial-faint group-hover:text-editorial-title transition-colors" />
                 </div>
               );
+
               return href ? (
                 <Link key={group.key} href={href} className="block">
                   {row}
@@ -205,19 +196,22 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
       )}
 
       {/* 4. How it works */}
-      <section className="rounded-3xl bg-white/[0.02] border border-white/[0.04] p-5 sm:p-6 space-y-3">
+      <section className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 space-y-2.5">
         <div className="flex items-center gap-2 text-editorial-title">
-          <Layers className="w-4 h-4 text-accent" />
-          <h2 className="text-sm font-medium">Cara kerja deteksi otomatis</h2>
+          <Layers className="w-4 h-4 text-editorial-muted shrink-0" />
+          <h2 className="text-sm font-semibold">Cara kerja deteksi otomatis</h2>
         </div>
-        <p className="text-xs text-editorial-body leading-relaxed font-sans max-w-3xl">
-          Setiap buku yang masuk katalog dipindai polanya — <span className="font-mono">bind up</span>,{' '}
-          <span className="font-mono">omnibus</span>, <span className="font-mono">complete edition</span>,{' '}
-          <span className="font-mono">ultimate</span>, <span className="font-mono">2-in-1 / 3-in-1</span>,{' '}
-          <span className="font-mono">trilogi</span>, dan <span className="font-mono">edisi koleksi</span>.
-          Setiap ada rilisan bind-up baru dari penerbit, otomatis masuk ke daftar ini saat katalog
-          diperbarui. Edisi bundel biasa (complete set / box set) dan cetak ulang premium
-          sengaja tidak dihitung sebagai bind-up.
+        <p className="text-xs text-editorial-body leading-relaxed max-w-3xl">
+          Setiap buku yang masuk katalog dipindai polanya —{' '}
+          <span className="font-mono text-editorial-title">bind up</span>,{' '}
+          <span className="font-mono text-editorial-title">omnibus</span>,{' '}
+          <span className="font-mono text-editorial-title">complete edition</span>,{' '}
+          <span className="font-mono text-editorial-title">ultimate</span>,{' '}
+          <span className="font-mono text-editorial-title">2-in-1 / 3-in-1</span>,{' '}
+          <span className="font-mono text-editorial-title">trilogi</span>, dan{' '}
+          <span className="font-mono text-editorial-title">edisi koleksi</span>. Edisi bundel
+          biasa (complete set / box set) dan cetak ulang premium sengaja tidak dihitung sebagai
+          bind-up.
         </p>
       </section>
     </div>

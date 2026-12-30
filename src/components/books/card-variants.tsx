@@ -7,157 +7,135 @@ import { Book, Series } from '@/lib/types';
 import { formatRupiah, formatDateWIB } from '@/lib/formatters';
 import { useCollection } from '@/hooks/use-collection';
 import { cleanStorySynopsis } from '@/lib/data/synopsis-cleaner';
-import { Bookmark, Check, Plus, BookOpen, Sparkles, Layers, ArrowRight } from 'lucide-react';
+import { Bookmark, Check, Plus, ArrowRight } from 'lucide-react';
 
 interface FeaturedReleaseCardProps {
   book: Book;
 }
 
-export const FeaturedReleaseCard = React.memo(function FeaturedReleaseCard({ book }: FeaturedReleaseCardProps) {
+export const FeaturedReleaseCard = React.memo(function FeaturedReleaseCard({
+  book,
+}: FeaturedReleaseCardProps) {
   const { isOwned, isWishlisted, toggleOwned, toggleWishlist, isLoaded } = useCollection();
   const owned = isLoaded && isOwned(book.id);
   const wishlisted = isLoaded && isWishlisted(book.id);
+  const hasDiscount = Boolean(book.originalPrice && book.originalPrice > book.currentPrice);
+  const discountPct = hasDiscount
+    ? Math.round(((book.originalPrice! - book.currentPrice) / book.originalPrice!) * 100)
+    : null;
 
   return (
-    <div className="relative z-10 overflow-hidden rounded-[28px] border border-white/[0.07] bg-surface/85 backdrop-blur-2xl p-5 sm:p-6 lg:p-7 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6)]">
-      {/* Ambient cover glow (Round 3, D.2) */}
-      <div
-        className="absolute -right-20 -top-20 w-[500px] h-[500px] bg-cover bg-center rounded-full blur-3xl opacity-10 pointer-events-none -z-10"
-        style={{ backgroundImage: book.coverImage ? `url(${book.coverImage})` : undefined }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-[216px_1fr] lg:grid-cols-[224px_1fr] gap-6 lg:gap-8 items-center">
-        {/* Cover column with ambient glow strictly behind cover container */}
-        <div className="relative shrink-0 z-0 mx-auto md:mx-0 w-[192px] sm:w-[216px] lg:w-[224px]">
-          <div
-            className="absolute -inset-4 bg-cover bg-center rounded-full blur-3xl opacity-15 pointer-events-none -z-10"
-            style={{ backgroundImage: book.coverImage ? `url(${book.coverImage})` : undefined }}
-            aria-hidden="true"
-          />
+    <div className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-7">
+      <div className="grid grid-cols-1 md:grid-cols-[196px_1fr] lg:grid-cols-[216px_1fr] gap-6 lg:gap-8 items-center">
+        {/* Cover */}
+        <div className="mx-auto md:mx-0 w-[168px] sm:w-[196px] lg:w-[216px] shrink-0">
           <Link
             href={`/books/${book.slug}`}
-            className="group/cover relative block aspect-[2/3] w-full rounded-2xl overflow-hidden book-cover-elevated focus-visible:ring-2 focus-visible:ring-accent"
+            className="group/cover relative block aspect-[2/3] w-full rounded-xl overflow-hidden book-cover-frame"
           >
             <CoverImage
               src={book.coverImage}
               alt={book.title}
-              width={224}
-              height={336}
-              sizes="(max-width: 640px) 192px, (max-width: 1024px) 216px, 224px"
+              width={216}
+              height={324}
+              sizes="(max-width: 640px) 168px, (max-width: 1024px) 196px, 216px"
               priority
-              imgClassName="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/cover:scale-[1.03]"
-              fallbackIconClassName="w-12 h-12 text-editorial-faint"
+              imgClassName="w-full h-full object-cover transition-transform duration-200 ease-out group-hover/cover:scale-[1.02]"
             />
-            {/* Floating cover badges (Round 3, D.2 / S-05) */}
-            <span className="absolute top-2.5 left-2.5 z-10 backdrop-blur-md bg-black/65 text-white border border-white/15 rounded-full px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider">
-              {book.category}
-            </span>
-            {book.volume !== null && book.volume !== undefined && (
-              <span className="absolute top-2.5 right-2.5 z-10 backdrop-blur-md bg-black/65 text-white border border-white/15 rounded-full px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider">
+            {book.volume != null && (
+              <span className="pointer-events-none absolute top-2 right-2 z-10 px-2 py-0.5 rounded-md bg-black/80 text-zinc-100 border border-white/10 text-[10px] font-mono tabular-nums">
                 Vol. {book.volume}
               </span>
             )}
             {book.status === 'PREORDER' && (
-              <span className="absolute bottom-2.5 left-2.5 z-10 backdrop-blur-md bg-accent text-white border border-white/15 rounded-full px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider">
+              <span className="pointer-events-none absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-950 text-[10px] font-mono font-semibold">
                 Pre-Order
               </span>
             )}
           </Link>
         </div>
 
-        {/* Editorial Content */}
-        <div className="flex-1 text-left w-full">
-          <div>
-            {/* Tier 1 — Eyebrow Badge (SOROTAN UTAMA) */}
-            <div className="flex items-center">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/12 text-accent text-[10px] font-mono font-semibold tracking-[0.12em] uppercase border border-accent/25">
-                <Sparkles className="w-3 h-3 shrink-0" />
-                <span>SOROTAN UTAMA</span>
-              </span>
-            </div>
-
-            {/* Tier 2 — Publisher & Date Line */}
-            <div
-              data-testid="featured-meta-line"
-              className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono"
-            >
-              <span className="font-semibold text-editorial-title">
-                {book.publisherName}
-              </span>
-              {book.releaseDate && (
-                <>
-                  <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
-                  <span className="text-editorial-muted">
-                    {formatDateWIB(book.releaseDate)}
-                  </span>
-                </>
-              )}
-            </div>
-
-            {/* Title */}
-            <div className="mt-2.5">
-              <Link
-                href={`/books/${book.slug}`}
-                className="group/title inline-block focus-visible:outline-none"
-              >
-                <h2 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-normal text-editorial-title group-hover/title:text-accent transition-colors duration-200 leading-[1.18] tracking-tight">
-                  {book.title}
-                </h2>
-              </Link>
-            </div>
-
-            {book.authors?.length > 0 && (
-              <p className="mt-3 text-xs sm:text-sm text-editorial-muted">
-                Karya <span className="text-editorial-title font-medium">{book.authors.join(', ')}</span>
-              </p>
+        {/* Content */}
+        <div className="min-w-0 flex-1">
+          <div
+            data-testid="featured-meta-line"
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-editorial-muted"
+          >
+            <span className="font-medium text-editorial-title">{book.publisherName}</span>
+            <span className="text-editorial-faint" aria-hidden="true">·</span>
+            <span>{book.category}</span>
+            {book.releaseDate && (
+              <>
+                <span className="text-editorial-faint" aria-hidden="true">·</span>
+                <span className="tabular-nums">{formatDateWIB(book.releaseDate)}</span>
+              </>
             )}
           </div>
 
+          <h2 className="mt-2.5 text-2xl sm:text-3xl font-semibold text-editorial-title tracking-[-0.025em] leading-[1.18]">
+            <Link
+              href={`/books/${book.slug}`}
+              className="hover:underline underline-offset-4 decoration-border-bold"
+            >
+              {book.title}
+            </Link>
+          </h2>
+
+          {book.authors?.length > 0 && (
+            <p className="mt-2 text-xs sm:text-sm text-editorial-muted">
+              Karya <span className="text-editorial-title">{book.authors.join(', ')}</span>
+            </p>
+          )}
+
           {book.synopsis && (
-            <p className="mt-4 text-xs sm:text-sm text-editorial-body/90 line-clamp-3 leading-[1.65] font-sans max-w-2xl">
+            <p className="mt-3.5 text-xs sm:text-sm text-editorial-body line-clamp-3 leading-relaxed max-w-[65ch]">
               {cleanStorySynopsis(book.synopsis)}
             </p>
           )}
 
-          {/* Pricing & Actions Bar */}
-          <div className="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4">
-            {/* Pricing */}
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-editorial-muted font-medium block">
-                {book.originalPrice && book.originalPrice > book.currentPrice ? 'HARGA PROMO' : 'HARGA NORMAL'}
+          {/* Price + Actions */}
+          <div className="mt-6 pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
+            <div className="font-mono tabular-nums">
+              <span className="text-[11px] text-editorial-muted block">
+                {hasDiscount ? 'Harga promo' : 'Harga resmi'}
               </span>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="font-mono text-2xl sm:text-3xl font-bold text-editorial-title tracking-tight">
+                <span className="text-xl sm:text-2xl font-semibold text-editorial-title tracking-tight">
                   {formatRupiah(book.currentPrice)}
                 </span>
-                {book.originalPrice && book.originalPrice > book.currentPrice && (
-                  <span className="text-xs font-mono text-editorial-faint line-through">
-                    {formatRupiah(book.originalPrice)}
-                  </span>
+                {hasDiscount && (
+                  <>
+                    <span className="text-xs text-editorial-faint line-through">
+                      {formatRupiah(book.originalPrice!)}
+                    </span>
+                    {discountPct && (
+                      <span className="text-xs font-semibold text-danger">
+                        -{discountPct}%
+                      </span>
+                    )}
+                  </>
                 )}
               </div>
             </div>
 
-            {/* Actions */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => toggleOwned(book.id, book.seriesId || undefined)}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 h-9 text-xs font-medium border transition-colors ${
                   owned
-                    ? 'bg-accent/15 text-accent border border-accent/30'
-                    : 'bg-white/[0.07] hover:bg-white/[0.12] text-editorial-title border border-white/[0.09]'
+                    ? 'bg-accent text-accent-fg border-accent'
+                    : 'bg-surface-raised hover:bg-border-subtle text-editorial-title border-border-medium'
                 }`}
               >
                 {owned ? (
                   <>
-                    <Check className="w-4 h-4 text-accent shrink-0" />
+                    <Check className="w-3.5 h-3.5 shrink-0" />
                     <span>Dimiliki</span>
                   </>
                 ) : (
                   <>
-                    <Plus className="w-4 h-4 text-accent shrink-0" />
+                    <Plus className="w-3.5 h-3.5 shrink-0" />
                     <span>Koleksi</span>
                   </>
                 )}
@@ -166,16 +144,24 @@ export const FeaturedReleaseCard = React.memo(function FeaturedReleaseCard({ boo
               <button
                 type="button"
                 onClick={() => toggleWishlist(book.id, book.seriesId || undefined)}
-                className={`h-10 w-10 rounded-full flex items-center justify-center transition-all duration-200 active:scale-95 border ${
+                className={`h-9 w-9 rounded-lg flex items-center justify-center border transition-colors ${
                   wishlisted
-                    ? 'bg-accent/20 text-accent border-accent/40 shadow-xs'
-                    : 'bg-white/[0.07] hover:bg-white/[0.12] text-editorial-muted hover:text-editorial-title border-white/[0.09]'
+                    ? 'bg-accent text-accent-fg border-accent'
+                    : 'bg-surface-raised hover:bg-border-subtle text-editorial-muted hover:text-editorial-title border-border-medium'
                 }`}
                 aria-label={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
                 title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
               >
-                <Bookmark className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
+                <Bookmark className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
               </button>
+
+              <Link
+                href={`/books/${book.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 h-9 text-xs font-medium text-editorial-muted hover:text-editorial-title border border-border-subtle hover:border-border-medium transition-colors"
+              >
+                <span>Detail</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>
@@ -189,39 +175,44 @@ interface SeriesProgressionCardProps {
   ownedCount: number;
 }
 
-export const SeriesProgressionCard = React.memo(function SeriesProgressionCard({ series, ownedCount }: SeriesProgressionCardProps) {
-  const percent = series.totalVolumes > 0 ? Math.min(100, Math.round((ownedCount / series.totalVolumes) * 100)) : 0;
+export const SeriesProgressionCard = React.memo(function SeriesProgressionCard({
+  series,
+  ownedCount,
+}: SeriesProgressionCardProps) {
+  const percent =
+    series.totalVolumes > 0
+      ? Math.min(100, Math.round((ownedCount / series.totalVolumes) * 100))
+      : 0;
 
   return (
     <Link
       href={`/series/${series.slug}`}
-      className="group p-4 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.04] hover:border-white/[0.08] transition-all duration-200 block space-y-3"
+      className="group p-4 rounded-xl bg-surface hover:bg-surface-raised border border-border-subtle hover:border-border-medium transition-colors block space-y-3"
     >
       <div className="flex items-center gap-3">
-        <div className="relative aspect-[3/4] w-12 rounded-xl overflow-hidden bg-surface-sunken shrink-0 cover-depth">
+        <div className="relative aspect-[2/3] w-12 rounded-lg overflow-hidden shrink-0 book-cover-frame">
           <CoverImage
             src={series.coverImage}
             alt={series.name}
             width={48}
-            height={64}
+            height={72}
             imgClassName="w-full h-full object-cover"
-            fallbackIconClassName="w-5 h-5 text-editorial-faint"
           />
         </div>
 
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5 text-[9px] font-mono text-editorial-faint mb-0.5">
-            <span className="font-semibold text-editorial-muted">{series.publisherName}</span>
-            <span>•</span>
-            <span className={series.type === 'LIGHT_NOVEL' ? 'text-amber-300' : 'text-sky-300'}>
+          <div className="flex items-center gap-1.5 text-[10px] font-mono text-editorial-muted mb-0.5">
+            <span className="truncate">{series.publisherName}</span>
+            <span className="text-editorial-faint">·</span>
+            <span className="shrink-0">
               {series.type === 'LIGHT_NOVEL' ? 'Light Novel' : 'Manga'}
             </span>
           </div>
-          <h4 className="text-xs font-medium text-editorial-title group-hover:text-accent transition-colors truncate">
+          <h4 className="text-sm font-medium text-editorial-title group-hover:underline underline-offset-4 truncate">
             {series.name}
           </h4>
-          <span className="text-[10px] font-mono text-editorial-muted block mt-0.5">
-            {ownedCount} dari {series.totalVolumes} Volume ({percent}%)
+          <span className="text-[11px] font-mono text-editorial-muted block mt-0.5 tabular-nums">
+            {ownedCount} / {series.totalVolumes} vol ({percent}%)
           </span>
         </div>
       </div>

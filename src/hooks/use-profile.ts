@@ -2,12 +2,10 @@
 
 import { useSyncExternalStore } from 'react';
 
-// Local Collector Profile (Round 3, B.2): Nuvellite is a zero-backend,
-// privacy-first app — "signing in" creates a local profile stored on the
-// device (nuvellite_profile_v1), completely separate from the collection
-// store (nuvellite_collection_v2) so signing out never touches the user's
-// books. The useProfile() surface is shaped so a real OAuth provider can
-// replace the local implementation later without changing the menu.
+// Local Collector Profile: Llunori is a zero-backend, privacy-first app —
+// "signing in" creates a local profile stored on the device (llunori_profile_v1),
+// migrating seamlessly from legacy nuvellite_profile_v1 if present, and staying
+// separate from the collection store so signing out never touches saved books.
 
 export interface LocalProfile {
   name: string;
@@ -15,7 +13,8 @@ export interface LocalProfile {
   signedInAt: string;
 }
 
-const PROFILE_KEY = 'nuvellite_profile_v1';
+const PROFILE_KEY = 'llunori_profile_v1';
+const LEGACY_PROFILE_KEY = 'nuvellite_profile_v1';
 
 let profile: LocalProfile | null = null;
 let initialized = false;
@@ -25,11 +24,16 @@ function initFromStorage(): LocalProfile | null {
   if (initialized || typeof window === 'undefined') return profile;
   initialized = true;
   try {
-    const raw = window.localStorage.getItem(PROFILE_KEY);
+    const raw =
+      window.localStorage.getItem(PROFILE_KEY) ??
+      window.localStorage.getItem(LEGACY_PROFILE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as LocalProfile;
       if (parsed && typeof parsed.name === 'string' && parsed.name.trim()) {
         profile = parsed;
+        if (!window.localStorage.getItem(PROFILE_KEY)) {
+          window.localStorage.setItem(PROFILE_KEY, raw);
+        }
       }
     }
   } catch {
@@ -78,6 +82,7 @@ export function useProfile() {
     initialized = true;
     try {
       window.localStorage.removeItem(PROFILE_KEY);
+      window.localStorage.removeItem(LEGACY_PROFILE_KEY);
     } catch {
       // Best-effort.
     }

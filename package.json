@@ -1,8 +1,8 @@
 {
-  "name": "nuvellite",
-  "version": "1.0.0",
+  "name": "llunori",
+  "version": "2.0.0",
   "private": true,
-  "description": "Nuvellite — Clean, focused official Manga & Light Novel release tracker for Elex Media Komputindo, m&c!, and Phoenix Gramedia Indonesia",
+  "description": "Llunori — Penanda tenang untuk tiap rilis baru manga & light novel resmi Indonesia (Elex Media Komputindo, m&c!, Phoenix Gramedia Indonesia)",
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",

@@ -1,10 +1,10 @@
-# nuvellite
+# Llunori
 
-**Live:** https://nuvellite.llunaticsys.web.id
+*Penanda tenang untuk tiap rilis baru.*
 
 Pelacak rilisan resmi Manga dan Light Novel berlisensi di Indonesia untuk tiga penerbit utama: **Elex Media Komputindo** (termasuk Level Comics), **m&c! Publishing** (termasuk Akasha dan Koloni), serta **Phoenix Gramedia Indonesia (PGI / Kadokawa)**.
 
-Nuvellite dirancang sebagai katalog editorial yang berfokus pada kelengkapan data kolektor, keakuratan riwayat harga, dan pengalaman membaca informasi yang rapi tanpa gangguan barang non-buku.
+Llunori (luna + shiori, penanda buku) dirancang sebagai katalog tenang yang berfokus pada kelengkapan data kolektor, keakuratan riwayat harga, dan pengalaman membaca informasi yang rapi tanpa gangguan barang non-buku.
 
 ---
 
@@ -41,10 +41,10 @@ Tracker rilis harus memetakan seluruh semesta rilis resmi, bukan hanya produk ya
 - Bundel biasa (*complete set* / *box set*), cetak ulang *premium*/*new edition*, dan antologi cerita sengaja tidak dihitung sebagai bind-up.
 - Daftar terkurasi minimal (`CURATED_BIND_UPS`) hanya untuk rilisan terverifikasi yang judul tokonya tidak membawa penanda sama sekali (mis. Uzumaki Akasha 3-in-1).
 
-### 7. Desain Editorial & Liquid Glass
-- **Header Adaptif**: Menyatu tanpa batas (*integrated*) di bagian atas halaman, lalu bertransisi mulus menjadi bilah kaca mengapung (*liquid-glass pill*) saat halaman digulir.
-- **Palet Tema**: Pilihan aksen warna dinamis (Vermilion, Gold, Indigo, Emerald, Azure, Rose) yang tersimpan di penyimpanan lokal.
-- **Tipografi Terkurasi**: Perpaduan serif editorial untuk judul dan sans modern untuk keterbacaan data teknis.
+### 7. Desain Tenang & Monokrom
+- **Kanvas Near-Black & Aksen Monokrom**: Permukaan gelap `#09090B` dengan aksen putih-abu bersih, merah khusus untuk indikator semantik (diskon, celah volume, aksi destruktif), dan batas tipis 1px ber-kontras rendah.
+- **Tipografi Bersih**: Perpaduan Plus Jakarta Sans untuk antarmuka dan JetBrains Mono untuk data angka, tanggal, dan ISBN (`tabular-nums`).
+- **Mobile-First & Ringan**: Navigasi bawah 4-tab terstruktur pada layar ponsel, pencarian cepat `⌘K` / `/`, dan penyimpanan lokal tanpa login (bermigrasi otomatis dari kunci lama).
 - **Sinopsis Bersih**: Pembersih teks otomatis membuang disclaimer toko, spesifikasi fisik, dan kalimat promosi belanja dari sinopsis resmi.
 
 ---
@@ -52,7 +52,7 @@ Tracker rilis harus memetakan seluruh semesta rilis resmi, bukan hanya produk ya
 ## Struktur Folder
 
 ```
-nuvellite/
+llunori/
 ├── scripts/               # Pipeline sinkronisasi & adapter sumber resmi
 │   ├── adapters/          # Adapter vendor Gramedia (Elex, m&c!, PGI)
 │   └── auto-sync-catalog.py

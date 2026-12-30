@@ -11,15 +11,10 @@ import { formatRupiah, formatDateWIB } from '@/lib/formatters';
 import {
   ArrowLeft,
   CheckCircle2,
-  AlertCircle,
-  Layers,
-  Sparkles,
   ExternalLink,
-  Bookmark,
   Check,
   Plus,
   BookOpen,
-  Info,
   X,
 } from 'lucide-react';
 
@@ -38,32 +33,35 @@ interface VolumeSlot {
   book?: Book;
 }
 
-export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kkiEnrichment, crossLink }: SeriesDetailProps) {
-  const { isOwned, isWishlisted, toggleOwned, toggleWishlist, isLoaded } = useCollection();
+export const SeriesDetail = React.memo(function SeriesDetail({
+  series,
+  books,
+  kkiEnrichment,
+  crossLink,
+}: SeriesDetailProps) {
+  const { isOwned, toggleOwned, isLoaded } = useCollection();
   const [activeTab, setActiveTab] = useState<'ALL' | 'MISSING' | 'SPECIAL'>('ALL');
   const [selectedSlot, setSelectedSlot] = useState<VolumeSlot | null>(null);
   const [expandedGapRuns, setExpandedGapRuns] = useState<Set<string>>(new Set());
 
-  // Sort books by volume number
   const sortedBooks = useMemo(() => {
     return [...books].sort((a, b) => (a.volume ?? 0) - (b.volume ?? 0));
   }, [books]);
 
-  // Owned books in this series
   const ownedBookIds = useMemo(() => {
     if (!isLoaded) return new Set<string>();
     return new Set(sortedBooks.filter((b) => isOwned(b.id)).map((b) => b.id));
   }, [sortedBooks, isOwned, isLoaded]);
 
-  // Missing volumes detection in user's collection
   const missingFromCollection = useMemo(() => {
     if (!isLoaded || sortedBooks.length === 0) return [];
     return sortedBooks.filter((b) => !isOwned(b.id));
   }, [sortedBooks, isOwned, isLoaded]);
 
-  // Special edition variants
   const specialEditions = useMemo(() => {
-    return sortedBooks.filter((b) => b.isSetVariant || (b.editionType && b.editionType !== 'REGULAR'));
+    return sortedBooks.filter(
+      (b) => b.isSetVariant || (b.editionType && b.editionType !== 'REGULAR'),
+    );
   }, [sortedBooks]);
 
   const displayedBooks = useMemo(() => {
@@ -74,7 +72,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
 
   const progressPercent = Math.min(
     100,
-    sortedBooks.length > 0 ? Math.round((ownedBookIds.size / sortedBooks.length) * 100) : 0
+    sortedBooks.length > 0 ? Math.round((ownedBookIds.size / sortedBooks.length) * 100) : 0,
   );
 
   // Gap Recovery Matrix: Calculate sequence from 1 to max volume
@@ -83,13 +81,17 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
     let maxVol = 0;
 
     const isVariant = (b: Book) =>
-      b.isSetVariant || (b.editionType && b.editionType !== 'REGULAR') || !Number.isInteger(b.volume ?? 0);
+      b.isSetVariant ||
+      (b.editionType && b.editionType !== 'REGULAR') ||
+      !Number.isInteger(b.volume ?? 0);
     for (const b of sortedBooks) {
       if (typeof b.volume === 'number' && b.volume > 0) {
         const existing = volMap.get(b.volume);
-        // Only overwrite when the new book is owned, or the stored entry was
-        // a special/decimal variant that a regular volume should replace.
-        if (!existing || (isLoaded && isOwned(b.id)) || (isVariant(existing) && !isVariant(b))) {
+        if (
+          !existing ||
+          (isLoaded && isOwned(b.id)) ||
+          (isVariant(existing) && !isVariant(b))
+        ) {
           volMap.set(b.volume, b);
         }
         if (b.volume > maxVol) maxVol = b.volume;
@@ -110,7 +112,6 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
         }
         slots.push({ volNum: v, state, book });
       } else {
-        // Gap in numbering
         slots.push({ volNum: v, state: 'UNKNOWN_GAP' });
       }
     }
@@ -121,12 +122,10 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
     return volumeMatrix.filter((s) => s.state === 'UNKNOWN_GAP');
   }, [volumeMatrix]);
 
-  // Render list for the matrix: when there are many gaps, long contiguous
-  // UNKNOWN_GAP runs collapse into a single expandable summary chip instead
-  // of a wall of individual red buttons (Block 6).
   type MatrixItem =
     | { kind: 'slot'; slot: VolumeSlot }
     | { kind: 'gaprun'; start: number; end: number; count: number };
+
   const matrixItems = useMemo<MatrixItem[]>(() => {
     if (gapSlots.length <= 12) {
       return volumeMatrix.map((slot) => ({ kind: 'slot' as const, slot }));
@@ -140,7 +139,12 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
         while (j + 1 < volumeMatrix.length && volumeMatrix[j + 1].state === 'UNKNOWN_GAP') j++;
         const runLength = j - i + 1;
         if (runLength >= 5) {
-          items.push({ kind: 'gaprun', start: slot.volNum, end: volumeMatrix[j].volNum, count: runLength });
+          items.push({
+            kind: 'gaprun',
+            start: slot.volNum,
+            end: volumeMatrix[j].volNum,
+            count: runLength,
+          });
         } else {
           for (let k = i; k <= j; k++) items.push({ kind: 'slot', slot: volumeMatrix[k] });
         }
@@ -162,73 +166,57 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
     });
   };
 
-  // §5.5 Volume Matrix Drawer Live Sync: derive active slot from live volumeMatrix state
   const activeSlot = useMemo(() => {
     if (!selectedSlot) return null;
     return volumeMatrix.find((s) => s.volNum === selectedSlot.volNum) ?? selectedSlot;
   }, [selectedSlot, volumeMatrix]);
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16">
+    <div className="space-y-10 sm:space-y-14 pb-16">
       {/* 1. Back Navigation */}
-      <div>
+      <div className="border-b border-border-subtle pb-3">
         <Link
           href="/series"
-          className="inline-flex items-center gap-1.5 text-xs text-editorial-muted hover:text-editorial-title transition-colors group"
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-editorial-muted hover:text-editorial-title transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           <span>Direktori Seri</span>
         </Link>
       </div>
 
-      {/* 2. Series Editorial Header — unboxed, directly on the canvas (F-01) */}
-      <div className="relative overflow-hidden rounded-3xl bg-surface-elevated/40 border border-white/[0.06] p-5 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-xl">
-        <div
-          className="absolute -right-20 -top-20 w-[500px] h-[500px] bg-cover bg-center rounded-full blur-3xl opacity-10 pointer-events-none"
-          style={{ backgroundImage: series.coverImage ? `url(${series.coverImage})` : undefined }}
-        />
-        <div className="relative flex flex-col md:flex-row gap-8 lg:gap-10 items-start">
-          {/* Series Cover */}
-          <div className="relative aspect-[3/4.2] w-40 sm:w-48 shrink-0 rounded-2xl overflow-hidden book-cover-elevated">
+      {/* 2. Series Architectural Header */}
+      <div className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-8 lg:p-10">
+        <div className="flex flex-col md:flex-row gap-7 lg:gap-10 items-start">
+          {/* Cover */}
+          <div className="relative aspect-[2/3] w-40 sm:w-48 shrink-0 rounded-xl overflow-hidden book-cover-frame mx-auto md:mx-0">
             <CoverImage
               src={series.coverImage}
               alt={series.name}
               width={192}
-              height={256}
+              height={288}
               imgClassName="w-full h-full object-cover"
-              fallbackIconClassName="w-8 h-8 text-editorial-faint"
             />
-            <span
-              className={`absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-medium tracking-wide uppercase bg-black/60 backdrop-blur-md border border-white/10 ${
-                series.type === 'LIGHT_NOVEL' ? 'text-amber-300' : 'text-sky-300'
-              }`}
-            >
+            <span className="pointer-events-none absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-black/80 text-zinc-100 border border-white/10">
               {series.type === 'LIGHT_NOVEL' ? 'Light Novel' : 'Manga'}
             </span>
           </div>
 
-          {/* Series Editorial Information */}
-          <div className="flex-1 space-y-5">
+          {/* Series Info */}
+          <div className="flex-1 min-w-0 space-y-5 w-full">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-editorial-muted mb-2">
-                <span className="font-semibold text-editorial-title">{series.publisherName}</span>
-                <span className="text-editorial-faint/60">•</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-editorial-muted">
+                <span className="font-medium text-editorial-title">{series.publisherName}</span>
+                <span className="text-editorial-faint">·</span>
                 <span>{series.type === 'LIGHT_NOVEL' ? 'Light Novel' : 'Manga'}</span>
-                <span className="text-editorial-faint/60">•</span>
-                <span
-                  className={`px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase font-semibold ${
-                    series.status === 'COMPLETED'
-                      ? 'bg-accent/15 text-accent border border-accent/25'
-                      : 'bg-white/[0.06] text-editorial-title border border-white/10'
-                  }`}
-                >
+                <span className="text-editorial-faint">·</span>
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-surface-raised border border-border-medium text-editorial-title">
                   {series.status === 'COMPLETED' ? 'Tamat' : 'Berjalan'}
                 </span>
-                <span className="text-editorial-faint/60">•</span>
-                <span>{sortedBooks.length} Volume Terdata</span>
+                <span className="text-editorial-faint">·</span>
+                <span className="tabular-nums">{sortedBooks.length} Volume Terdata</span>
               </div>
 
-              <h1 className="mt-3 text-2xl sm:text-4xl lg:text-5xl font-editorial font-normal text-editorial-title tracking-tight leading-[1.15]">
+              <h1 className="mt-3 text-2xl sm:text-4xl font-semibold text-editorial-title tracking-[-0.025em] leading-[1.15]">
                 {series.name}
               </h1>
 
@@ -239,13 +227,13 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
               )}
 
               {series.author && (
-                <p className="text-xs text-editorial-muted mt-2.5 font-sans">
+                <p className="text-xs text-editorial-muted mt-2.5">
                   Pengarang: <span className="text-editorial-title font-medium">{series.author}</span>
                 </p>
               )}
 
               {series.description && (
-                <p className="text-xs sm:text-sm text-editorial-body/90 mt-4 line-clamp-3 leading-[1.7] max-w-2xl font-sans">
+                <p className="text-xs sm:text-sm text-editorial-body mt-4 line-clamp-3 leading-[1.7] max-w-2xl">
                   {series.description}
                 </p>
               )}
@@ -256,9 +244,9 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                 <div className="mt-4">
                   <Link
                     href={crossLink.href}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-editorial-title transition-all active:scale-95"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-surface-raised hover:bg-border-subtle border border-border-medium text-editorial-title transition-colors"
                   >
-                    <BookOpen className="w-3.5 h-3.5" />
+                    <BookOpen className="w-3.5 h-3.5 text-editorial-muted" />
                     <span>{crossLink.label}</span>
                   </Link>
                 </div>
@@ -266,50 +254,51 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
             </div>
 
             {/* Collection Progress & Gap Recovery Matrix */}
-            <div className="pt-4 border-t border-white/[0.06] space-y-4">
+            <div className="pt-5 border-t border-border-subtle space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
                 <span className="font-mono text-editorial-title font-medium flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-editorial-muted" />
                   <span>Koleksi Seri Ini</span>
                 </span>
-                <span className="font-mono text-xs text-editorial-muted">
-                  <strong className="text-editorial-title font-semibold">{ownedBookIds.size}</strong> dari {sortedBooks.length} Volume ({progressPercent}%)
+                <span className="font-mono text-xs text-editorial-muted tabular-nums">
+                  <strong className="text-editorial-title font-semibold">
+                    {ownedBookIds.size}
+                  </strong>{' '}
+                  dari {sortedBooks.length} volume ({progressPercent}%)
                 </span>
               </div>
 
-              {/* Minimal Progress Bar */}
               <div className="w-full h-1.5 rounded-full bg-surface-sunken overflow-hidden">
                 <div
-                  className="h-full bg-accent transition-all duration-500 rounded-full"
+                  className="h-full bg-accent transition-all duration-300 rounded-full"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
 
-              {/* 3. VISUAL GAP RECOVERY TIMELINE & SEQUENCE */}
+              {/* Volume Sequence Matrix */}
               {volumeMatrix.length > 0 && (
-                <div className="space-y-2 pt-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-editorial-faint">
-                    <span>DAFTAR VOLUME:</span>
-                    <div className="flex items-center gap-3">
+                <div className="space-y-2.5 pt-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-editorial-muted">
+                    <span>Urutan volume</span>
+                    <div className="flex flex-wrap items-center gap-3 text-[10px]">
                       <span className="flex items-center gap-1">
-                        <span className="text-accent font-bold">●</span> Dimiliki
+                        <span className="text-editorial-title font-bold">●</span> Dimiliki
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="text-editorial-muted font-bold">○</span> Terbit
+                        <span className="text-editorial-muted">○</span> Terbit
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="text-red-400 font-bold">◌</span> Pre-order
+                        <span className="text-editorial-title">◌</span> Pre-order
                       </span>
                       {gapSlots.length > 0 && (
                         <span className="flex items-center gap-1">
-                          <span className="text-red-400/80 font-bold">—</span> Belum Terdata
+                          <span className="text-danger font-bold">—</span> Belum terdata
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Volume Matrix Chips (long gap runs collapse into one chip) */}
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {matrixItems.map((item) => {
                       if (item.kind === 'gaprun') {
                         const runKey = `${item.start}-${item.end}`;
@@ -326,12 +315,12 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                                       key={slot.volNum}
                                       type="button"
                                       onClick={() => setSelectedSlot(slot)}
-                                      className={`min-w-7 h-7 px-1.5 rounded-lg text-xs font-mono transition-all flex items-center justify-center gap-1 active:scale-95 ${
+                                      className={`min-w-7 h-7 px-1.5 rounded-md text-xs font-mono tabular-nums transition-colors flex items-center justify-center gap-1 ${
                                         isSelected
-                                          ? 'ring-1 ring-accent text-accent bg-accent/10'
-                                          : 'bg-red-500/10 text-red-300 border border-red-500/25 hover:bg-red-500/20'
+                                          ? 'ring-1 ring-accent bg-surface-raised text-editorial-title'
+                                          : 'bg-danger/10 text-danger border border-danger/25 hover:bg-danger/15'
                                       }`}
-                                      title={`Vol. ${slot.volNum} (${slot.state}) - Klik untuk informasi`}
+                                      title={`Vol. ${slot.volNum} (${slot.state})`}
                                     >
                                       <span className="text-[10px]">—</span>
                                       <span className="font-semibold">{slot.volNum}</span>
@@ -341,7 +330,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                               <button
                                 type="button"
                                 onClick={() => toggleGapRun(runKey)}
-                                className="h-7 px-2 rounded-lg text-[10px] font-mono bg-white/[0.04] text-editorial-muted border border-white/[0.08] hover:bg-white/[0.08] transition-all active:scale-95"
+                                className="h-7 px-2 rounded-md text-[10px] font-mono bg-surface-raised text-editorial-muted border border-border-subtle hover:text-editorial-title transition-colors"
                               >
                                 Ringkas ↑
                               </button>
@@ -353,12 +342,14 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                             key={runKey}
                             type="button"
                             onClick={() => toggleGapRun(runKey)}
-                            className="h-7 px-2.5 rounded-lg text-[11px] font-mono bg-red-500/10 text-red-300 border border-red-500/25 border-dashed hover:bg-red-500/20 transition-all flex items-center gap-1.5 active:scale-95"
-                            title={`${item.count} volume belum ada di katalog — klik untuk lihat`}
+                            className="h-7 px-2.5 rounded-md text-[11px] font-mono tabular-nums bg-danger/10 text-danger border border-danger/25 border-dashed hover:bg-danger/15 transition-colors flex items-center gap-1.5"
+                            title={`${item.count} volume belum ada di katalog`}
                           >
                             <span>—</span>
-                            <span className="font-semibold">Vol. {item.start}–{item.end}</span>
-                            <span className="text-red-300/70">(Arsip Lama · Klik untuk lihat)</span>
+                            <span className="font-semibold">
+                              Vol. {item.start}–{item.end}
+                            </span>
+                            <span className="opacity-75">(Belum terdata · Lihat)</span>
                           </button>
                         );
                       }
@@ -370,18 +361,18 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                           key={slot.volNum}
                           type="button"
                           onClick={() => setSelectedSlot(slot)}
-                          className={`min-w-7 h-7 px-1.5 rounded-lg text-xs font-mono transition-all flex items-center justify-center gap-1 active:scale-95 ${
+                          className={`min-w-7 h-7 px-1.5 rounded-md text-xs font-mono tabular-nums transition-colors flex items-center justify-center gap-1 ${
                             isSelected
-                              ? 'ring-1 ring-accent text-accent bg-accent/10'
+                              ? 'ring-1 ring-accent bg-surface-raised text-editorial-title'
                               : slot.state === 'OWNED'
-                              ? 'bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25'
-                              : slot.state === 'UPCOMING'
-                              ? 'bg-red-500/10 text-red-300 border border-red-500/30 border-dashed hover:bg-red-500/20'
-                              : slot.state === 'UNKNOWN_GAP'
-                              ? 'bg-red-500/10 text-red-300 border border-red-500/25 hover:bg-red-500/20'
-                              : 'bg-white/[0.04] text-editorial-body border border-white/[0.08] hover:bg-white/[0.08]'
+                                ? 'bg-accent text-accent-fg font-semibold'
+                                : slot.state === 'UPCOMING'
+                                  ? 'bg-surface-raised text-editorial-title border border-dashed border-border-bold'
+                                  : slot.state === 'UNKNOWN_GAP'
+                                    ? 'bg-danger/10 text-danger border border-danger/25 hover:bg-danger/15'
+                                    : 'bg-surface-sunken text-editorial-body border border-border-subtle hover:border-border-medium'
                           }`}
-                          title={`Vol. ${slot.volNum} (${slot.state}) - Klik untuk informasi`}
+                          title={`Vol. ${slot.volNum} (${slot.state})`}
                         >
                           <span className="text-[10px]">
                             {slot.state === 'OWNED' && '●'}
@@ -397,44 +388,42 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                 </div>
               )}
 
-              {/* Contextual Drawer for Selected Volume in Matrix */}
+              {/* Contextual Panel for Selected Volume */}
               {activeSlot && (
-                <div className="mt-3 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in duration-150">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-editorial-title">
+                <div className="mt-3 p-4 rounded-xl bg-surface-sunken border border-border-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 lln-view-enter">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-mono font-semibold text-editorial-title tabular-nums">
                         Volume {activeSlot.volNum}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[9px] font-mono font-semibold ${
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-mono ${
                           activeSlot.state === 'OWNED'
-                            ? 'bg-accent/20 text-accent'
-                            : activeSlot.state === 'UPCOMING'
-                            ? 'bg-red-500/20 text-red-400'
+                            ? 'bg-accent text-accent-fg font-medium'
                             : activeSlot.state === 'UNKNOWN_GAP'
-                            ? 'bg-red-500/20 text-red-400'
-                            : 'bg-white/10 text-editorial-muted'
+                              ? 'bg-danger/15 text-danger'
+                              : 'bg-surface-raised text-editorial-muted border border-border-subtle'
                         }`}
                       >
-                        {activeSlot.state === 'OWNED' && 'Sudah Dimiliki'}
-                        {activeSlot.state === 'RELEASED' && 'Sudah Rilis (Belum Dimiliki)'}
-                        {activeSlot.state === 'UPCOMING' && 'Pre-order / Segera Terbit'}
-                        {activeSlot.state === 'UNKNOWN_GAP' && 'Belum Terdata di Katalog'}
+                        {activeSlot.state === 'OWNED' && 'Sudah dimiliki'}
+                        {activeSlot.state === 'RELEASED' && 'Sudah rilis (belum dimiliki)'}
+                        {activeSlot.state === 'UPCOMING' && 'Pre-order'}
+                        {activeSlot.state === 'UNKNOWN_GAP' && 'Belum terdata di katalog'}
                       </span>
                     </div>
 
                     {activeSlot.book ? (
                       <div className="text-xs text-editorial-muted space-y-0.5">
                         <p className="text-editorial-title font-medium">{activeSlot.book.title}</p>
-                        <div className="flex items-center gap-2 text-[11px] font-mono text-editorial-faint">
-                          <span>Harga: {formatRupiah(activeSlot.book.currentPrice)}</span>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono text-editorial-faint tabular-nums">
+                          <span>{formatRupiah(activeSlot.book.currentPrice)}</span>
                           {activeSlot.book.releaseDate && (
                             <>
-                              <span>•</span>
-                              <span>Rilis: {formatDateWIB(activeSlot.book.releaseDate)}</span>
+                              <span>·</span>
+                              <span>{formatDateWIB(activeSlot.book.releaseDate)}</span>
                             </>
                           )}
-                          <span>•</span>
+                          <span>·</span>
                           <span>{activeSlot.book.publisherShortName}</span>
                         </div>
                       </div>
@@ -451,10 +440,10 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                         <button
                           type="button"
                           onClick={() => toggleOwned(activeSlot.book!.id, series.id)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 active:scale-95 ${
+                          className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 border ${
                             isLoaded && isOwned(activeSlot.book.id)
-                              ? 'bg-accent/20 text-accent border border-accent/30'
-                              : 'bg-white/[0.08] hover:bg-white/[0.12] text-editorial-title'
+                              ? 'bg-accent text-accent-fg border-accent'
+                              : 'bg-surface-raised hover:bg-border-subtle text-editorial-title border-border-medium'
                           }`}
                         >
                           {isLoaded && isOwned(activeSlot.book.id) ? (
@@ -472,10 +461,10 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
 
                         <Link
                           href={`/books/${activeSlot.book.slug}`}
-                          className="px-3 py-1.5 rounded-full bg-white text-black text-xs font-medium hover:bg-slate-100 transition-all flex items-center gap-1"
+                          className="h-8 px-3 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1"
                         >
-                          <span>Buka Detail</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Detail</span>
+                          <ExternalLink className="w-3 h-3" />
                         </Link>
                       </>
                     )}
@@ -483,7 +472,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
                     <button
                       type="button"
                       onClick={() => setSelectedSlot(null)}
-                      className="p-1.5 rounded-full text-editorial-muted hover:text-editorial-title hover:bg-white/10"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
                       aria-label="Tutup info"
                     >
                       <X className="w-4 h-4" />
@@ -496,14 +485,14 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
         </div>
       </div>
 
-      {/* 4. Segmented Tabs for Archive */}
-      <div className="flex items-center gap-1 p-0.5 rounded-full bg-white/[0.03] border border-white/[0.06] w-fit text-xs">
+      {/* 4. Segmented Tabs */}
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-surface border border-border-subtle text-xs">
         <button
           type="button"
           onClick={() => setActiveTab('ALL')}
-          className={`px-4 py-1.5 rounded-full font-medium transition-all ${
+          className={`px-3.5 py-1.5 rounded-md font-mono tabular-nums transition-colors ${
             activeTab === 'ALL'
-              ? 'bg-white/[0.1] text-editorial-title font-semibold shadow-xs'
+              ? 'bg-accent text-accent-fg font-medium'
               : 'text-editorial-muted hover:text-editorial-title'
           }`}
         >
@@ -514,9 +503,9 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
           <button
             type="button"
             onClick={() => setActiveTab('MISSING')}
-            className={`px-4 py-1.5 rounded-full font-medium transition-all ${
+            className={`px-3.5 py-1.5 rounded-md font-mono tabular-nums transition-colors ${
               activeTab === 'MISSING'
-                ? 'bg-white/[0.1] text-editorial-title font-semibold shadow-xs'
+                ? 'bg-accent text-accent-fg font-medium'
                 : 'text-editorial-muted hover:text-editorial-title'
             }`}
           >
@@ -528,9 +517,9 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
           <button
             type="button"
             onClick={() => setActiveTab('SPECIAL')}
-            className={`px-4 py-1.5 rounded-full font-medium transition-all ${
+            className={`px-3.5 py-1.5 rounded-md font-mono tabular-nums transition-colors ${
               activeTab === 'SPECIAL'
-                ? 'bg-white/[0.1] text-editorial-title font-semibold shadow-xs'
+                ? 'bg-accent text-accent-fg font-medium'
                 : 'text-editorial-muted hover:text-editorial-title'
             }`}
           >
@@ -539,18 +528,18 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
         )}
       </div>
 
-      {/* 5. Volume Bookshelf Grid */}
+      {/* 5. Volume Grid */}
       <div>
         {displayedBooks.length === 0 ? (
-          <div className="py-20 text-center rounded-3xl bg-white/[0.02] border border-white/[0.04] space-y-2">
-            <CheckCircle2 className="w-8 h-8 text-accent mx-auto" />
+          <div className="py-16 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2">
+            <CheckCircle2 className="w-7 h-7 text-editorial-title mx-auto stroke-[1.5]" />
             <h3 className="text-sm font-medium text-editorial-title">
               Semua volume di tab ini sudah terkumpul
             </h3>
             <p className="text-xs text-editorial-muted">Koleksi untuk seri ini sudah lengkap.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8 gap-x-4 sm:gap-x-6 gap-y-9 sm:gap-y-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
             {displayedBooks.map((book) => (
               <ReleaseCard key={book.id} book={book} />
             ))}
@@ -563,22 +552,25 @@ export const SeriesDetail = React.memo(function SeriesDetail({ series, books, kk
 
 export function SeriesDetailSkeleton() {
   return (
-    <div className="space-y-12 pb-16 animate-pulse">
-      <div className="h-4 w-28 bg-white/[0.05] rounded" />
-      <div className="relative overflow-hidden rounded-3xl bg-surface-elevated/40 border border-white/[0.06] p-5 sm:p-8 lg:p-10 shadow-2xl">
-        <div className="flex flex-col md:flex-row gap-8 lg:gap-10 items-start">
-          <div className="aspect-[3/4.2] w-40 sm:w-48 shrink-0 mx-auto md:mx-0 rounded-2xl border border-white/[0.06] bg-white/[0.03]" />
+    <div className="space-y-10 pb-16">
+      <div className="h-4 w-28 cover-skeleton-flat rounded" />
+      <div className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-8 lg:p-10">
+        <div className="flex flex-col md:flex-row gap-8 items-start">
+          <div className="aspect-[2/3] w-40 sm:w-48 shrink-0 mx-auto md:mx-0 rounded-xl border border-border-subtle cover-skeleton-flat" />
           <div className="flex-1 space-y-4 w-full">
-            <div className="h-4 w-32 bg-white/[0.06] rounded" />
-            <div className="h-8 w-64 bg-white/[0.08] rounded" />
-            <div className="h-4 w-48 bg-white/[0.05] rounded" />
-            <div className="h-20 w-full bg-white/[0.04] rounded mt-4" />
+            <div className="h-4 w-36 cover-skeleton-flat rounded" />
+            <div className="h-9 w-64 max-w-full cover-skeleton-flat rounded-lg" />
+            <div className="h-4 w-48 cover-skeleton-flat rounded" />
+            <div className="h-20 w-full cover-skeleton-flat rounded-xl mt-4" />
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
         {Array.from({ length: 12 }).map((_, i) => (
-          <div key={i} className="aspect-[3/4.2] rounded-2xl bg-white/[0.04]" />
+          <div
+            key={i}
+            className="aspect-[2/3] rounded-xl border border-border-subtle cover-skeleton-flat"
+          />
         ))}
       </div>
     </div>

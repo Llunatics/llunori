@@ -16,18 +16,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const series = getSeriesBySlug(slug);
   if (series) {
     return {
-      title: `${series.name} — Pelacak Volume nuvellite`,
+      title: `${series.name} — Pelacak Volume Llunori`,
       description: `Kelengkapan volume dan pelacak koleksi seri ${series.name} terbitan ${series.publisherName}.`,
     };
   }
   const archiveSeries = getArchiveSeriesBySlug(slug);
   if (archiveSeries) {
     return {
-      title: `${archiveSeries.name} (Arsip) — nuvellite`,
+      title: `${archiveSeries.name} (Arsip) — Llunori`,
       description: `Arsip seri ${archiveSeries.name} terbitan ${archiveSeries.publisherName} — tidak tersedia di Gramedia.`,
     };
   }
-  return { title: 'Seri Tidak Ditemukan — nuvellite' };
+  return { title: 'Seri Tidak Ditemukan — Llunori' };
 }
 
 export default async function SeriesDetailPage({ params }: PageProps) {
@@ -79,7 +79,7 @@ export default async function SeriesDetailPage({ params }: PageProps) {
     }
 
     return (
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 nuv-view-enter">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 lln-view-enter">
         <Suspense fallback={<SeriesDetailSkeleton />}>
           <SeriesDetail
             series={series}
@@ -95,7 +95,7 @@ export default async function SeriesDetailPage({ params }: PageProps) {
   const archiveSeries = getArchiveSeriesBySlug(slug);
   if (archiveSeries) {
     return (
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 nuv-view-enter">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 lln-view-enter">
         <ArchiveSeriesDetail series={archiveSeries} />
       </div>
     );

@@ -8,21 +8,18 @@ import { useProfile } from '@/hooks/use-profile';
 import { ReleaseCard } from '@/components/books/release-card';
 import { SeriesProgressionCard } from '@/components/books/card-variants';
 import {
-  BookMarked,
   Bookmark,
   Layers,
   Download,
   Upload,
   Trash2,
-  Sparkles,
   BookOpen,
-  ArrowRight,
+  AlertCircle,
+  CheckCircle2,
   Table as TableIcon,
   LayoutGrid,
+  ArrowUpDown,
 } from 'lucide-react';
-import { EmptyState } from '@/components/arc/empty-state/empty-state';
-import { SortableDataTable, type DataColumn } from '@/components/arc/sortable-data-table/sortable-data-table';
-import { Button } from '@/components/arc/button/button';
 import { formatRupiah } from '@/lib/formatters';
 
 interface LibraryViewProps {
@@ -30,92 +27,77 @@ interface LibraryViewProps {
   allSeries: Series[];
 }
 
-export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries }: LibraryViewProps) {
-  const {
-    items,
-    ownedItems,
-    wishlistItems,
-    isLoaded,
-    exportJSON,
-    importJSON,
-    clearAll,
-  } = useCollection();
+type LibrarySortKey = 'title' | 'publisher' | 'category' | 'volume' | 'price';
+
+function LibraryEmpty({
+  icon,
+  title,
+  description,
+  ctaHref,
+  ctaLabel,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  ctaHref: string;
+  ctaLabel: string;
+}) {
+  return (
+    <div className="py-20 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-3">
+      <div className="w-10 h-10 rounded-xl bg-surface-raised border border-border-subtle flex items-center justify-center mx-auto text-editorial-muted">
+        {icon}
+      </div>
+      <h3 className="text-sm font-medium text-editorial-title">{title}</h3>
+      <p className="text-xs text-editorial-muted max-w-sm mx-auto leading-relaxed">
+        {description}
+      </p>
+      <div className="pt-2">
+        <Link
+          href={ctaHref}
+          className="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:opacity-90 transition-opacity"
+        >
+          {ctaLabel}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export const LibraryView = React.memo(function LibraryView({
+  allBooks,
+  allSeries,
+}: LibraryViewProps) {
+  const { items, ownedItems, wishlistItems, isLoaded, exportJSON, importJSON, clearAll } =
+    useCollection();
   const { profile } = useProfile();
 
   const [activeTab, setActiveTab] = useState<'OWNED' | 'WISHLIST' | 'SERIES' | 'MISSING'>('OWNED');
   const [formatFilter, setFormatFilter] = useState<'ALL' | 'Manga' | 'Light Novel'>('ALL');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
-  const [importStatus, setImportStatus] = useState<string | null>(null);
+  const [importStatus, setImportStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [sortKey, setSortKey] = useState<LibrarySortKey>('title');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
 
-  interface LibraryTableRow extends Record<string, unknown> {
-    id: string;
-    slug: string;
-    title: string;
-    publisher: string;
-    category: string;
-    volume: string;
-    price: number;
-    priceFormatted: string;
-  }
+  const toggleSort = (key: LibrarySortKey) => {
+    if (sortKey === key) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir('asc');
+    }
+  };
 
-  const tableColumns: DataColumn<LibraryTableRow>[] = useMemo(
-    () => [
-      {
-        key: 'title',
-        label: 'Judul Buku',
-        sortable: true,
-        render: (_val, row) => (
-          <Link href={`/books/${row.slug}`} className="hover:text-accent font-medium text-editorial-title block truncate">
-            {row.title}
-          </Link>
-        ),
-      },
-      {
-        key: 'publisher',
-        label: 'Penerbit',
-        sortable: true,
-        width: 140,
-        render: (_val, row) => <span className="font-mono text-xs text-editorial-muted">{row.publisher}</span>,
-      },
-      {
-        key: 'category',
-        label: 'Kategori',
-        sortable: true,
-        width: 130,
-        render: (_val, row) => <span className="text-xs text-editorial-muted">{row.category}</span>,
-      },
-      {
-        key: 'volume',
-        label: 'Vol',
-        sortable: true,
-        width: 90,
-        render: (_val, row) => <span className="font-mono text-xs text-editorial-title">{row.volume}</span>,
-      },
-      {
-        key: 'price',
-        label: 'Harga',
-        numeric: true,
-        sortable: true,
-        width: 130,
-        render: (_val, row) => (
-          <span className="font-mono text-xs font-semibold text-editorial-title">{row.priceFormatted}</span>
-        ),
-      },
-    ],
-    [],
-  );
-
-  const getTableRows = (books: Book[]): LibraryTableRow[] =>
-    books.map((b) => ({
-      id: b.id,
-      slug: b.slug,
-      title: b.title,
-      publisher: b.publisherShortName || 'Penerbit',
-      category: b.category,
-      volume: b.volume != null ? `Vol. ${b.volume}` : '—',
-      price: b.currentPrice,
-      priceFormatted: formatRupiah(b.currentPrice),
-    }));
+  const sortBooks = (books: Book[]) => {
+    const mul = sortDir === 'asc' ? 1 : -1;
+    return [...books].sort((a, b) => {
+      if (sortKey === 'price') return (a.currentPrice - b.currentPrice) * mul;
+      if (sortKey === 'volume') return ((a.volume ?? 0) - (b.volume ?? 0)) * mul;
+      if (sortKey === 'publisher')
+        return (a.publisherShortName || '').localeCompare(b.publisherShortName || '') * mul;
+      if (sortKey === 'category') return a.category.localeCompare(b.category) * mul;
+      return a.title.localeCompare(b.title) * mul;
+    });
+  };
 
   // Map book IDs to Book objects
   const bookMap = useMemo(() => {
@@ -140,17 +122,21 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
       .filter((b) => (formatFilter === 'ALL' ? true : b.category === formatFilter));
   }, [wishlistItems, bookMap, formatFilter]);
 
-  // Series where user owns at least 1 book
   const trackedSeries = useMemo(() => {
     const ownedSeriesIds = new Set(
-      ownedItems.map((i) => i.seriesId).filter((s): s is string => Boolean(s))
+      ownedItems.map((i) => i.seriesId).filter((s): s is string => Boolean(s)),
     );
     return allSeries
       .filter((s) => ownedSeriesIds.has(s.id))
-      .filter((s) => (formatFilter === 'ALL' ? true : (formatFilter === 'Manga' ? s.type === 'MANGA' : s.type === 'LIGHT_NOVEL')));
+      .filter((s) =>
+        formatFilter === 'ALL'
+          ? true
+          : formatFilter === 'Manga'
+            ? s.type === 'MANGA'
+            : s.type === 'LIGHT_NOVEL',
+      );
   }, [ownedItems, allSeries, formatFilter]);
 
-  // Missing volumes across tracked series
   const missingBooks = useMemo(() => {
     if (!isLoaded || trackedSeries.length === 0) return [];
     const ownedBookIdSet = new Set(ownedItems.map((i) => i.bookId));
@@ -174,7 +160,7 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `nuvellite-koleksi-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `llunori-koleksi-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -186,50 +172,134 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
     reader.onload = (event) => {
       const content = event.target?.result as string;
       if (content && importJSON(content)) {
-        setImportStatus('Koleksi berhasil dipulihkan!');
+        setImportStatus({ ok: true, text: 'Koleksi berhasil dipulihkan.' });
         setTimeout(() => setImportStatus(null), 3000);
       } else {
-        setImportStatus('Gagal mengimpor: format file JSON tidak valid.');
-        setTimeout(() => setImportStatus(null), 3000);
+        setImportStatus({ ok: false, text: 'Gagal mengimpor: format file JSON tidak valid.' });
+        setTimeout(() => setImportStatus(null), 3500);
       }
     };
     reader.readAsText(file);
   };
 
-  return (
-    <div className="space-y-12 pb-16">
-      {/* 1. Header Banner */}
-      <section className="pt-2 sm:pt-4 border-b border-white/[0.06] pb-8 mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-editorial-muted text-[11px] font-mono">
-              <BookMarked className="w-3 h-3 text-accent shrink-0" />
-              <span>Rak Buku Lokal{profile ? ` • ${profile.name}` : ''}</span>
-            </div>
+  const renderTable = (books: Book[], caption: string) => {
+    const sorted = sortBooks(books);
+    return (
+      <div className="w-full overflow-x-auto rounded-2xl border border-border-subtle bg-surface">
+        <table className="w-full text-left border-collapse text-xs">
+          <caption className="sr-only">{caption}</caption>
+          <thead>
+            <tr className="border-b border-border-subtle text-editorial-muted font-mono">
+              <th className="py-3 px-4 font-medium">
+                <button
+                  type="button"
+                  onClick={() => toggleSort('title')}
+                  className="inline-flex items-center gap-1 hover:text-editorial-title"
+                >
+                  <span>Judul Buku</span>
+                  <ArrowUpDown className="w-3 h-3" />
+                </button>
+              </th>
+              <th className="py-3 px-4 font-medium whitespace-nowrap">
+                <button
+                  type="button"
+                  onClick={() => toggleSort('publisher')}
+                  className="inline-flex items-center gap-1 hover:text-editorial-title"
+                >
+                  <span>Penerbit</span>
+                  <ArrowUpDown className="w-3 h-3" />
+                </button>
+              </th>
+              <th className="py-3 px-4 font-medium whitespace-nowrap">
+                <button
+                  type="button"
+                  onClick={() => toggleSort('category')}
+                  className="inline-flex items-center gap-1 hover:text-editorial-title"
+                >
+                  <span>Format</span>
+                  <ArrowUpDown className="w-3 h-3" />
+                </button>
+              </th>
+              <th className="py-3 px-4 font-medium whitespace-nowrap">
+                <button
+                  type="button"
+                  onClick={() => toggleSort('volume')}
+                  className="inline-flex items-center gap-1 hover:text-editorial-title"
+                >
+                  <span>Vol</span>
+                  <ArrowUpDown className="w-3 h-3" />
+                </button>
+              </th>
+              <th className="py-3 px-4 font-medium text-right whitespace-nowrap">
+                <button
+                  type="button"
+                  onClick={() => toggleSort('price')}
+                  className="inline-flex items-center gap-1 hover:text-editorial-title ml-auto"
+                >
+                  <span>Harga</span>
+                  <ArrowUpDown className="w-3 h-3" />
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border-subtle">
+            {sorted.map((b) => (
+              <tr key={b.id} className="hover:bg-surface-raised/60 transition-colors">
+                <td className="py-3 px-4 max-w-xs">
+                  <Link
+                    href={`/books/${b.slug}`}
+                    className="font-medium text-editorial-title hover:underline underline-offset-4 block truncate"
+                  >
+                    {b.title}
+                  </Link>
+                </td>
+                <td className="py-3 px-4 font-mono text-editorial-muted whitespace-nowrap">
+                  {b.publisherShortName || 'Penerbit'}
+                </td>
+                <td className="py-3 px-4 text-editorial-muted whitespace-nowrap">{b.category}</td>
+                <td className="py-3 px-4 font-mono text-editorial-title whitespace-nowrap tabular-nums">
+                  {b.volume != null ? `Vol. ${b.volume}` : '—'}
+                </td>
+                <td className="py-3 px-4 text-right font-mono font-semibold text-editorial-title whitespace-nowrap tabular-nums">
+                  {formatRupiah(b.currentPrice)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  };
 
-            <h1 className="mt-4 font-editorial text-3xl sm:text-5xl lg:text-6xl font-normal text-editorial-title tracking-tight leading-[1.12]">
-              Perpustakaan &amp; Koleksi Saya.
+  return (
+    <div className="space-y-8 sm:space-y-10 pb-16">
+      {/* 1. Header */}
+      <section className="space-y-6 border-b border-border-subtle pb-7">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-3">
+            <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
+              {profile ? `Koleksi ${profile.name}` : 'Koleksi & Rak Buku'}
             </h1>
 
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base text-editorial-body leading-[1.7] max-w-2xl font-sans">
-              Koleksi tersimpan aman secara lokal di perangkat ini, tanpa perlu login.
-              Cadangkan data ke format JSON dan pulihkan kapan saja.
+            <p className="text-sm sm:text-base text-editorial-body leading-relaxed">
+              Koleksi tersimpan lokal di perangkat ini tanpa perlu login. Cadangkan ke JSON dan
+              pulihkan kapan saja.
             </p>
           </div>
 
           {/* Backup & Restore Controls */}
-          <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+          <div className="flex items-center gap-2 shrink-0 self-start sm:self-end">
             <button
               type="button"
               onClick={handleExport}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-editorial-muted hover:text-editorial-title text-xs font-mono transition-all active:scale-95 border border-white/[0.06]"
+              className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg bg-surface hover:bg-surface-raised text-editorial-muted hover:text-editorial-title text-xs font-mono transition-colors border border-border-medium"
               title="Cadangkan koleksi ke file JSON"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Ekspor JSON</span>
             </button>
 
-            <label className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-editorial-muted hover:text-editorial-title text-xs font-mono transition-all cursor-pointer active:scale-95 border border-white/[0.06]">
+            <label className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg bg-surface hover:bg-surface-raised text-editorial-muted hover:text-editorial-title text-xs font-mono transition-colors cursor-pointer border border-border-medium">
               <Upload className="w-3.5 h-3.5" />
               <span>Impor</span>
               <input type="file" accept=".json" onChange={handleImportFile} className="hidden" />
@@ -243,8 +313,9 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
                     clearAll();
                   }
                 }}
-                className="w-8 h-8 rounded-full flex items-center justify-center bg-white/[0.02] hover:bg-rose-500/20 text-editorial-faint hover:text-rose-400 transition-all border border-white/[0.04]"
+                className="w-9 h-9 rounded-lg flex items-center justify-center bg-surface hover:bg-danger/10 text-editorial-muted hover:text-danger transition-colors border border-border-subtle hover:border-danger/30"
                 title="Kosongkan data koleksi"
+                aria-label="Kosongkan data koleksi"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -253,45 +324,47 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
         </div>
 
         {importStatus && (
-          <div className="p-3 rounded-2xl bg-accent/15 border border-accent/25 text-accent text-xs font-mono">
-            {importStatus}
+          <div
+            className={`p-3 rounded-xl border text-xs font-mono ${
+              importStatus.ok
+                ? 'bg-surface-raised border-border-medium text-editorial-title'
+                : 'bg-danger/10 border-danger/25 text-danger'
+            }`}
+          >
+            {importStatus.text}
           </div>
         )}
 
         {/* 4 Stats Metrics */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-editorial-faint block">
-              Buku Dimiliki
-            </span>
-            <span className="text-xl sm:text-2xl font-mono font-bold text-editorial-title mt-1 block">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
+          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
+            <span className="text-[11px] text-editorial-muted block">Buku dimiliki</span>
+            <span className="text-2xl font-semibold text-editorial-title mt-1 block">
               {ownedBooks.length}
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-editorial-faint block">
-              Wishlist
-            </span>
-            <span className="text-xl sm:text-2xl font-mono font-bold text-accent mt-1 block">
+          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
+            <span className="text-[11px] text-editorial-muted block">Wishlist</span>
+            <span className="text-2xl font-semibold text-editorial-title mt-1 block">
               {wishlistBooks.length}
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-editorial-faint block">
-              Seri Diikuti
-            </span>
-            <span className="text-xl sm:text-2xl font-mono font-bold text-editorial-title mt-1 block">
+          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
+            <span className="text-[11px] text-editorial-muted block">Seri diikuti</span>
+            <span className="text-2xl font-semibold text-editorial-title mt-1 block">
               {trackedSeries.length}
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-editorial-faint block">
-              Volume Terlewat
-            </span>
-            <span className="text-xl sm:text-2xl font-mono font-bold text-editorial-title mt-1 block">
+          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
+            <span className="text-[11px] text-editorial-muted block">Volume terlewat</span>
+            <span
+              className={`text-2xl font-semibold mt-1 block ${
+                missingBooks.length > 0 ? 'text-danger' : 'text-editorial-title'
+              }`}
+            >
               {missingBooks.length}
             </span>
           </div>
@@ -299,75 +372,79 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
       </section>
 
       {/* 2. Tabs & Format Filter Toolbar */}
-      <div className="space-y-3 mb-8 text-xs">
-        {/* Navigation Pills — full width, equal columns */}
-        <div className="grid grid-cols-2 sm:flex items-stretch gap-2 p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+      <div className="space-y-3 text-xs">
+        <div className="grid grid-cols-2 sm:flex items-stretch gap-1 p-1 rounded-xl bg-surface border border-border-subtle">
           <button
             type="button"
             onClick={() => setActiveTab('OWNED')}
-            className={`flex flex-1 items-center justify-center gap-1.5 px-2 py-2 rounded-xl font-medium transition-all text-center ${
+            className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
               activeTab === 'OWNED'
-                ? 'bg-white/[0.1] text-editorial-title font-semibold shadow-xs'
+                ? 'bg-accent text-accent-fg font-medium'
                 : 'text-editorial-muted hover:text-editorial-title'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Dimiliki ({ownedBooks.length})</span>
+            <span className="truncate font-mono tabular-nums">Dimiliki ({ownedBooks.length})</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('WISHLIST')}
-            className={`flex flex-1 items-center justify-center gap-1.5 px-2 py-2 rounded-xl font-medium transition-all text-center ${
+            className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
               activeTab === 'WISHLIST'
-                ? 'bg-white/[0.1] text-editorial-title font-semibold shadow-xs'
+                ? 'bg-accent text-accent-fg font-medium'
                 : 'text-editorial-muted hover:text-editorial-title'
             }`}
           >
             <Bookmark className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Wishlist ({wishlistBooks.length})</span>
+            <span className="truncate font-mono tabular-nums">
+              Wishlist ({wishlistBooks.length})
+            </span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('SERIES')}
-            className={`flex flex-1 items-center justify-center gap-1.5 px-2 py-2 rounded-xl font-medium transition-all text-center ${
+            className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
               activeTab === 'SERIES'
-                ? 'bg-white/[0.1] text-editorial-title font-semibold shadow-xs'
+                ? 'bg-accent text-accent-fg font-medium'
                 : 'text-editorial-muted hover:text-editorial-title'
             }`}
           >
             <Layers className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Progres Seri ({trackedSeries.length})</span>
+            <span className="truncate font-mono tabular-nums">
+              Progres Seri ({trackedSeries.length})
+            </span>
           </button>
 
           {missingBooks.length > 0 && (
             <button
               type="button"
               onClick={() => setActiveTab('MISSING')}
-              className={`flex flex-1 items-center justify-center gap-1.5 px-2 py-2 rounded-xl font-medium transition-all text-center ${
+              className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
                 activeTab === 'MISSING'
-                  ? 'bg-amber-400/20 text-amber-300 font-semibold shadow-xs'
+                  ? 'bg-danger/15 text-danger border border-danger/30 font-medium'
                   : 'text-editorial-muted hover:text-editorial-title'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 shrink-0 text-amber-400" />
-              <span className="truncate">Terlewat ({missingBooks.length})</span>
+              <AlertCircle className="w-3.5 h-3.5 shrink-0 text-danger" />
+              <span className="truncate font-mono tabular-nums">
+                Terlewat ({missingBooks.length})
+              </span>
             </button>
           )}
         </div>
 
-        {/* Format Filter & View Mode Toggle */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.06] flex-1">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-surface border border-border-subtle flex-1 sm:max-w-xs">
             {(['ALL', 'Manga', 'Light Novel'] as const).map((fmt) => (
               <button
                 key={fmt}
                 type="button"
                 onClick={() => setFormatFilter(fmt)}
-                className={`py-2 rounded-full font-medium transition-all text-center truncate ${
+                className={`py-1.5 rounded-md transition-colors text-center truncate ${
                   formatFilter === fmt
-                    ? 'bg-white/[0.1] text-editorial-title font-semibold shadow-xs'
+                    ? 'bg-surface-raised text-editorial-title font-medium'
                     : 'text-editorial-muted hover:text-editorial-title'
                 }`}
               >
@@ -376,30 +453,36 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
             ))}
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.06] self-end sm:self-auto shrink-0">
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-full transition-all ${
-                viewMode === 'grid' ? 'bg-white/[0.12] text-editorial-title' : 'text-editorial-muted hover:text-editorial-title'
-              }`}
-              title="Tampilan Grid"
-              aria-label="Tampilan Grid"
-            >
-              <LayoutGrid className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('table')}
-              className={`p-1.5 rounded-full transition-all ${
-                viewMode === 'table' ? 'bg-white/[0.12] text-editorial-title' : 'text-editorial-muted hover:text-editorial-title'
-              }`}
-              title="Tampilan Tabel (Arc)"
-              aria-label="Tampilan Tabel"
-            >
-              <TableIcon className="w-4 h-4" />
-            </button>
-          </div>
+          {activeTab !== 'SERIES' && (
+            <div className="flex items-center gap-1 p-1 rounded-lg bg-surface border border-border-subtle self-end sm:self-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className={`p-1.5 rounded-md transition-colors ${
+                  viewMode === 'grid'
+                    ? 'bg-surface-raised text-editorial-title'
+                    : 'text-editorial-muted hover:text-editorial-title'
+                }`}
+                title="Tampilan Grid"
+                aria-label="Tampilan Grid"
+              >
+                <LayoutGrid className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                className={`p-1.5 rounded-md transition-colors ${
+                  viewMode === 'table'
+                    ? 'bg-surface-raised text-editorial-title'
+                    : 'text-editorial-muted hover:text-editorial-title'
+                }`}
+                title="Tampilan Tabel"
+                aria-label="Tampilan Tabel"
+              >
+                <TableIcon className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -407,28 +490,15 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
       {activeTab === 'OWNED' && (
         <div>
           {ownedBooks.length === 0 ? (
-            <EmptyState
-              title="Belum Ada Buku di Koleksi"
+            <LibraryEmpty
+              icon={<BookOpen className="w-5 h-5" />}
+              title="Belum ada buku di koleksi"
               description="Tekan tombol (+) di kartu buku untuk menandai volume yang sudah dimiliki."
-              icon={<BookOpen className="w-8 h-8 text-editorial-muted" />}
-              action={
-                <Link href="/">
-                  <Button variant="primary" size="md">
-                    Jelajahi Katalog
-                  </Button>
-                </Link>
-              }
+              ctaHref="/"
+              ctaLabel="Jelajahi Katalog"
             />
           ) : viewMode === 'table' ? (
-            <div className="w-full overflow-x-auto min-w-0 rounded-2xl border border-white/[0.06] bg-surface-sunken/40">
-              <SortableDataTable<LibraryTableRow>
-                rows={getTableRows(ownedBooks)}
-                columns={tableColumns}
-                rowKey="id"
-                defaultSort={{ key: 'title', direction: 'asc' }}
-                caption="Daftar Koleksi Buku Dimiliki"
-              />
-            </div>
+            renderTable(ownedBooks, 'Daftar Koleksi Buku Dimiliki')
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
               {ownedBooks.map((book) => (
@@ -442,28 +512,15 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
       {activeTab === 'WISHLIST' && (
         <div>
           {wishlistBooks.length === 0 ? (
-            <EmptyState
-              title="Belum Ada Buku di Wishlist"
-              description="Tekan ikon bookmark di kartu buku untuk menyimpan judul incaran."
-              icon={<Bookmark className="w-8 h-8 text-editorial-muted" />}
-              action={
-                <Link href="/">
-                  <Button variant="primary" size="md">
-                    Cari Buku Incaran
-                  </Button>
-                </Link>
-              }
+            <LibraryEmpty
+              icon={<Bookmark className="w-5 h-5" />}
+              title="Belum ada buku di wishlist"
+              description="Tekan ikon penanda di kartu buku untuk menyimpan judul incaran."
+              ctaHref="/"
+              ctaLabel="Cari Buku Incaran"
             />
           ) : viewMode === 'table' ? (
-            <div className="w-full overflow-x-auto min-w-0 rounded-2xl border border-white/[0.06] bg-surface-sunken/40">
-              <SortableDataTable<LibraryTableRow>
-                rows={getTableRows(wishlistBooks)}
-                columns={tableColumns}
-                rowKey="id"
-                defaultSort={{ key: 'title', direction: 'asc' }}
-                caption="Daftar Wishlist Buku"
-              />
-            </div>
+            renderTable(wishlistBooks, 'Daftar Wishlist Buku')
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
               {wishlistBooks.map((book) => (
@@ -477,20 +534,15 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
       {activeTab === 'SERIES' && (
         <div>
           {trackedSeries.length === 0 ? (
-            <EmptyState
-              title="Belum Ada Seri Terlacak"
+            <LibraryEmpty
+              icon={<Layers className="w-5 h-5" />}
+              title="Belum ada seri terlacak"
               description="Seri muncul di sini setelah ada volume yang ditandai dimiliki."
-              icon={<Layers className="w-8 h-8 text-editorial-muted" />}
-              action={
-                <Link href="/series">
-                  <Button variant="primary" size="md">
-                    Buka Direktori Seri
-                  </Button>
-                </Link>
-              }
+              ctaHref="/series"
+              ctaLabel="Buka Direktori Seri"
             />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {trackedSeries.map((series) => {
                 const ownedInSeries = ownedItems.filter((i) => i.seriesId === series.id).length;
                 return (
@@ -509,34 +561,22 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
       {activeTab === 'MISSING' && (
         <div>
           {missingBooks.length === 0 ? (
-            <EmptyState
-              title="Koleksi Serimu Lengkap!"
+            <LibraryEmpty
+              icon={<CheckCircle2 className="w-5 h-5" />}
+              title="Koleksi serimu lengkap"
               description="Tidak ada volume yang terlewat dari seri yang kamu ikuti."
-              icon={<Sparkles className="w-8 h-8 text-accent" />}
-              action={
-                <Link href="/">
-                  <Button variant="primary" size="md">
-                    Jelajahi Rilisan Baru
-                  </Button>
-                </Link>
-              }
+              ctaHref="/"
+              ctaLabel="Jelajahi Rilisan Baru"
             />
           ) : viewMode === 'table' ? (
-            <div className="w-full overflow-x-auto min-w-0 rounded-2xl border border-white/[0.06] bg-surface-sunken/40">
-              <SortableDataTable<LibraryTableRow>
-                rows={getTableRows(missingBooks)}
-                columns={tableColumns}
-                rowKey="id"
-                defaultSort={{ key: 'title', direction: 'asc' }}
-                caption="Daftar Volume Terlewat"
-              />
-            </div>
+            renderTable(missingBooks, 'Daftar Volume Terlewat')
           ) : (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 font-sans">
-                <span className="font-semibold">Daftar Volume Terlewat: </span>
+              <div className="p-4 rounded-xl bg-danger/10 border border-danger/25 text-xs text-danger flex items-center gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>
-                  Volume yang sudah terbit tapi belum ada di koleksimu.
+                  <strong className="font-semibold">Volume terlewat:</strong> volume yang sudah
+                  terbit dari seri yang kamu ikuti, tetapi belum ditandai dimiliki.
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
@@ -554,26 +594,25 @@ export const LibraryView = React.memo(function LibraryView({ allBooks, allSeries
 
 export function LibraryViewSkeleton() {
   return (
-    <div className="space-y-8 animate-pulse">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.04] pb-6">
-        <div className="space-y-2">
-          <div className="h-4 w-28 bg-white/[0.05] rounded" />
-          <div className="h-8 w-60 bg-white/[0.08] rounded" />
-          <div className="h-3.5 w-72 bg-white/[0.04] rounded" />
-        </div>
-        <div className="flex gap-2">
-          <div className="h-8 w-20 bg-white/[0.05] rounded-full" />
-          <div className="h-8 w-20 bg-white/[0.05] rounded-full" />
+    <div className="space-y-8">
+      <div className="space-y-4 border-b border-border-subtle pb-7">
+        <div className="h-9 w-64 cover-skeleton-flat rounded-lg" />
+        <div className="h-4 w-80 max-w-full cover-skeleton-flat rounded" />
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-20 rounded-xl border border-border-subtle cover-skeleton-flat"
+            />
+          ))}
         </div>
       </div>
-      <div className="flex gap-2">
-        <div className="h-8 w-24 bg-white/[0.06] rounded-full" />
-        <div className="h-8 w-24 bg-white/[0.06] rounded-full" />
-        <div className="h-8 w-24 bg-white/[0.06] rounded-full" />
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8">
         {Array.from({ length: 12 }).map((_, i) => (
-          <div key={i} className="aspect-[3/4.2] rounded-2xl bg-white/[0.04]" />
+          <div
+            key={i}
+            className="aspect-[2/3] rounded-xl border border-border-subtle cover-skeleton-flat"
+          />
         ))}
       </div>
     </div>

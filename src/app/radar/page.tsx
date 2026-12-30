@@ -8,7 +8,7 @@ import {
 import { RadarList } from '@/components/radar/radar-list';
 
 export const metadata: Metadata = {
-  title: 'Radar Lisensi — Nuvellite',
+  title: 'Radar Lisensi — Llunori',
   description:
     'Pengumuman lisensi manga & light novel baru dari PGI, m&c!, dan Elex Media, lengkap dengan tautan sumbernya.',
 };
@@ -22,16 +22,13 @@ export default function RadarPage() {
   );
 
   return (
-    <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-8 nuv-view-enter">
-      <header className="pt-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-          RADAR LISENSI
-        </p>
-        <h1 className="mt-4 font-editorial text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.12] text-editorial-title">
-          Pengumuman Baru dari Penerbit
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 lln-view-enter">
+      <header className="max-w-3xl space-y-3 border-b border-border-subtle pb-7">
+        <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] text-editorial-title text-balance">
+          Radar Lisensi Penerbit
         </h1>
-        <p className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base text-editorial-body leading-[1.7] font-sans">
-          Lisensi manga &amp; light novel yang diumumkan PGI, m&amp;c!, dan Elex Media — dari panggung Comifuro, teaser PDKT, sampai pendaftaran ISBN, lengkap dengan tautan sumbernya.
+        <p className="text-sm sm:text-base text-editorial-body leading-relaxed max-w-2xl">
+          Pengumuman manga &amp; light novel baru dari PGI, m&amp;c!, dan Elex Media — dari panggung acara, teaser resmi, sampai pendaftaran ISBN, lengkap dengan tautan sumbernya.
         </p>
       </header>
 
