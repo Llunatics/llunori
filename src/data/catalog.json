@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-29T23:19:41.000Z",
+  "lastUpdated": "2026-12-30T05:17:58.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -48840,7 +48840,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 110000,
       "isBindUp": true,
       "bindUpKind": "CURATED",
@@ -69458,7 +69458,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 48000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -82302,7 +82302,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 32000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -96019,7 +96019,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2019-04-03",
       "isWednesdayRelease": false,
       "currentPrice": 32000,
@@ -96120,7 +96120,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "https://cdn.gramedia.com/uploads/items/9786230000119_Cov_Hanako_04.jpg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2019-06-26",
       "isWednesdayRelease": false,
       "currentPrice": 19200,
@@ -105744,6 +105744,120 @@
       "bindUpLabel": null
     },
     {
+      "id": "pub_blue_lock_episode_nagi_vol_07",
+      "slug": "blue-lock-episode-nagi-vol-07",
+      "title": "Blue Lock - Episode Nagi vol. 07",
+      "originalTitle": "Blue Lock - Episode Nagi",
+      "seriesId": "ser_blue-lock-episode-nagi",
+      "seriesName": "Blue Lock - Episode Nagi",
+      "volume": 7,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_elex",
+      "publisherName": "Elex Media Komputindo",
+      "publisherShortName": "Elex Media",
+      "imprint": null,
+      "categorySlugs": "buku/komik/manga",
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/0ilo-i0vv-.jpg",
+      "status": "PUBLISHED",
+      "availability": "OUT_OF_STOCK",
+      "releaseDate": "2026-12-28",
+      "isWednesdayRelease": false,
+      "currentPrice": 45000,
+      "originalPrice": 45000,
+      "authors": [
+        "Muneyuki Kaneshiro"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "isbn13": "9786230081095",
+      "synopsis": "Final “Rivalry Battle” memasuki klimaks besar dengan perebutan satu gol terakhir! Menghadapi sepak bola yang berlandaskan “realita” dengan Karasu si analis sebagai pusatnya, Nagi dkk mempertaruhkan segalanya pada strategi untuk menang dengan “mimpi”! Di tengah pertandingan sengit tersebut, “perasaan” baru yang mulai tumbuh terhadap Reo akankah memengaruhi takdir sang genius!? Lalu, ke manakah gol penentu kemenangan akan bergulir!? Draf asli karya Kaneshiro-sensei untuk komik orisinil sebagai bonus bagi penonton bioskop juga dimuat secara spesial!! Inilah final “Rivalry Battle”! Raihlah, tempat “panas” yang belum diketahui!!\n\nSelling Point:\n\nSide story dari komik bestseller BLUE LOCK. Cerita sepak bola dengan berbagai taktik dan keseruan dalam pertandingan.",
+      "gramediaUrl": "https://www.gramedia.com/products/blue-lock-episode-nagi-vol-07",
+      "classificationStatus": "ACCEPTED",
+      "classificationConfidence": 0.95,
+      "classificationReason": "Verified Manga from Elex Media",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null
+    },
+    {
+      "id": "pub_akasha_shin_masked_rider_shocker_side_04",
+      "slug": "akasha-shin-masked-rider-shocker-side-04",
+      "title": "Akasha : Shin Masked Rider - Shocker Side 04",
+      "originalTitle": "Shin Masked Rider - Shocker Side",
+      "seriesId": "ser_shin-masked-rider-shocker-side",
+      "seriesName": "Shin Masked Rider - Shocker Side",
+      "volume": 4,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_mnc",
+      "publisherName": "m&c! Publishing",
+      "publisherShortName": "m&c!",
+      "imprint": null,
+      "categorySlugs": "buku/komik/manga/petualangan",
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/-in4s4h5sd.jpeg",
+      "status": "PUBLISHED",
+      "availability": "OUT_OF_STOCK",
+      "releaseDate": "2026-12-28",
+      "isWednesdayRelease": false,
+      "currentPrice": 55000,
+      "originalPrice": 55000,
+      "authors": [
+        "Kyuri Yamada / Akeji Fujimura / Shotaro Ishinomori"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "isbn13": "9786230320781",
+      "synopsis": "Untuk menyatukan SHOCKER, Ichiro dan rekan-rekannya dari “Kelompok Putus Asa” cabang Jepang mengunjungi Vision City, tempat cabang Amerika berada. Di saat mereka kewalahan menghadapi “si kembar Kai”, AI yang memanipulasi kemalangan, Sasori tersingkir dari garis depan. Tak hanya itu, Ichiro yang melepaskan energi prana pun mengalami kejanggalan…\n\nSelling Point:\n\nTelah diadaptasi jadi movie yang tayang di CGV, punya fanbase yang cukup besar",
+      "gramediaUrl": "https://www.gramedia.com/products/akasha-shin-masked-rider-shocker-side-04",
+      "classificationStatus": "ACCEPTED",
+      "classificationConfidence": 0.95,
+      "classificationReason": "Verified Manga from m&c!",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null
+    },
+    {
+      "id": "pub_akasha_kamen_rider_913_vol_4",
+      "slug": "akasha-kamen-rider-913-vol-4",
+      "title": "Akasha : Kamen Rider 913 Vol. 4",
+      "originalTitle": "Kamen Rider 913",
+      "seriesId": "ser_kamen-rider-913",
+      "seriesName": "Kamen Rider 913",
+      "volume": 4,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_mnc",
+      "publisherName": "m&c! Publishing",
+      "publisherShortName": "m&c!",
+      "imprint": null,
+      "categorySlugs": "buku/komik/manga/petualangan",
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/0lkm9x1rma.jpeg",
+      "status": "PUBLISHED",
+      "availability": "OUT_OF_STOCK",
+      "releaseDate": "2026-12-28",
+      "isWednesdayRelease": false,
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "authors": [
+        "Inoue Toshiki"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "isbn13": "9786230320552",
+      "synopsis": "Pertarungan semakin memanas saat Masato Kusaka berhadapan dengan Jugo Hibiki, salah satu Orphnoch dari Lucky Clover, kelompok pembunuh yang berada di bawah naungan Smart Brain. Di tengah sengitnya pertempuran, Hibiki mengungkap sebuah fakta mengejutkan mengenai latar belakang berdirinya Perguruan Ryusei...\n\nSelling Point:\n\n- Bagian dari salah satu franchise tokusatsu yang populer di Indonesia.\n\n- Ilustrasi detail dan modern.\n\n- Kisahnya seru, penuh aksi, dan membuat pembaca penasaran.\n\n- Serial Kamen Rider lain yang diterbitkan m&c (Futo Detective dan Shin Masked Rider – Shocker Side) masuk dalam daftar judul-judul yang ditunggu pembaca.",
+      "gramediaUrl": "https://www.gramedia.com/products/akasha-kamen-rider-913-vol-4",
+      "classificationStatus": "ACCEPTED",
+      "classificationConfidence": 0.95,
+      "classificationReason": "Verified Manga from m&c!",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null
+    },
+    {
       "id": "pub_akasha_mountain_ghost_stories",
       "slug": "akasha-mountain-ghost-stories",
       "title": "Akasha : Mountain Ghost Stories",
@@ -112194,14 +112308,15 @@
       "author": "Muneyuki Kaneshiro",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 6,
-      "latestVolume": 6,
+      "totalVolumes": 7,
+      "latestVolume": 7,
       "availableVolumes": [
         1,
         2,
         4,
         5,
-        6
+        6,
+        7
       ],
       "missingVolumes": [
         3
@@ -116711,12 +116826,13 @@
       "author": "Inoue Toshiki",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 3,
-      "latestVolume": 3,
+      "totalVolumes": 4,
+      "latestVolume": 4,
       "availableVolumes": [
         1,
         2,
-        3
+        3,
+        4
       ],
       "missingVolumes": [],
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/-hv9od4r-3.png",
@@ -121390,12 +121506,13 @@
       "author": "Kyuri Yamada / Akeji Fujimura / Shotaro Ishinomori",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 3,
-      "latestVolume": 3,
+      "totalVolumes": 4,
+      "latestVolume": 4,
       "availableVolumes": [
         1,
         2,
-        3
+        3,
+        4
       ],
       "missingVolumes": [],
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/vnaeea-8me.jpeg",
@@ -277567,6 +277684,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_akasha__neon_genesis_evangelion__collectors_edition_06_1798607525",
+      "bookId": "pub_akasha__neon_genesis_evangelion__collectors_edition_06",
+      "price": 77000,
+      "currentPrice": 77000,
+      "originalPrice": 110000,
+      "previousPrice": 77000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-30",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_akasha__neon_genesis_evangelion__collectors_edition_05_edisi_revisi_init",
       "bookId": "pub_akasha__neon_genesis_evangelion__collectors_edition_05_edisi_revisi",
       "price": 99000,
@@ -369406,6 +369534,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_mieruko_chan_the_girl_that_sees_02_1798607616",
+      "bookId": "pub_mieruko_chan_the_girl_that_sees_02",
+      "price": 28800,
+      "currentPrice": 28800,
+      "originalPrice": 48000,
+      "previousPrice": 28800,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-30",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_komi_sulit_berkomunikasi_16_init",
       "bookId": "pub_komi_sulit_berkomunikasi_16",
       "price": 28800,
@@ -439536,6 +439675,17 @@
       "previousPrice": 32000,
       "availability": "AVAILABLE",
       "observedAt": "2026-12-29",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_the_promised_neverland_12_1798607675",
+      "bookId": "pub_the_promised_neverland_12",
+      "price": 32000,
+      "currentPrice": 32000,
+      "originalPrice": 32000,
+      "previousPrice": 32000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-30",
       "source": "gramedia_api_refresh"
     },
     {
@@ -526353,6 +526503,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_hanako_si_arwah_penasaran_02_1798607727",
+      "bookId": "pub_hanako_si_arwah_penasaran_02",
+      "price": 32000,
+      "currentPrice": 32000,
+      "originalPrice": 32000,
+      "previousPrice": 32000,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-30",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_hanako_si_arwah_penasaran_03_init",
       "bookId": "pub_hanako_si_arwah_penasaran_03",
       "price": 20800,
@@ -526766,6 +526927,17 @@
       "previousPrice": 20800,
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-24",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_hanako_si_arwah_penasaran_04_1798607727",
+      "bookId": "pub_hanako_si_arwah_penasaran_04",
+      "price": 19200,
+      "currentPrice": 19200,
+      "originalPrice": 32000,
+      "previousPrice": 19200,
+      "availability": "AVAILABLE",
+      "observedAt": "2026-12-30",
       "source": "gramedia_api_refresh"
     },
     {
@@ -544326,9 +544498,59 @@
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-28",
       "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_blue_lock_episode_nagi_vol_07_init",
+      "bookId": "pub_blue_lock_episode_nagi_vol_07",
+      "price": 45000,
+      "currentPrice": 45000,
+      "originalPrice": 45000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-28",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_akasha_shin_masked_rider_shocker_side_04_init",
+      "bookId": "pub_akasha_shin_masked_rider_shocker_side_04",
+      "price": 55000,
+      "currentPrice": 55000,
+      "originalPrice": 55000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-28",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_akasha_kamen_rider_913_vol_4_init",
+      "bookId": "pub_akasha_kamen_rider_913_vol_4",
+      "price": 50000,
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-28",
+      "source": "gramedia_api"
     }
   ],
   "syncRuns": [
+    {
+      "id": "sync_1798607878",
+      "startedAt": "2026-12-30T05:08:13.000Z",
+      "finishedAt": "2026-12-30T05:17:58.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 642,
+      "productsUpdated": 825,
+      "productsInserted": 5,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 585271,
+      "success": true
+    },
     {
       "id": "sync_1798586381",
       "startedAt": "2026-12-29T23:09:10.000Z",
@@ -544707,26 +544929,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 623551,
-      "success": true
-    },
-    {
-      "id": "sync_1798002364",
-      "startedAt": "2026-12-23T04:56:18.000Z",
-      "finishedAt": "2026-12-23T05:06:04.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 630,
-      "productsUpdated": 839,
-      "productsInserted": 2,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 586281,
       "success": true
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-29T23:19:41.000Z",
+  "lastUpdated": "2026-12-30T05:17:58.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -40955,7 +40955,7 @@
       "publisherShortName": "m&c!",
       "coverImage": "https://cdn.gramedia.com/uploads/products/-a-nozai6n.jpeg",
       "status": "RELEASED",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "currentPrice": 77000,
       "originalPrice": 110000,
       "releaseDate": "2025-02-04",
@@ -58900,7 +58900,7 @@
       "publisherShortName": "m&c!",
       "coverImage": "https://cdn.gramedia.com/uploads/picture_meta/2023/5/24/6unch9kh32gnag8hehn4ex.jpg",
       "status": "RELEASED",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "currentPrice": 28800,
       "originalPrice": 48000,
       "releaseDate": "2023-05-24",
@@ -70306,7 +70306,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "https://cdn.gramedia.com/uploads/items/9786230016769_cover_The_Promised_Neverland_12.jpg",
       "status": "RELEASED",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "currentPrice": 32000,
       "originalPrice": 32000,
       "releaseDate": "2020-08-26",
@@ -82587,7 +82587,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 32000,
       "originalPrice": 32000,
       "releaseDate": "2019-04-03",
@@ -82653,7 +82653,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "https://cdn.gramedia.com/uploads/items/9786230000119_Cov_Hanako_04.jpg",
       "status": "RELEASED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "currentPrice": 19200,
       "originalPrice": 32000,
       "releaseDate": "2019-06-26",
@@ -91030,6 +91030,108 @@
       "gramediaUrl": "https://www.gramedia.com/products/level-comic-bungo-stray-dogs-20"
     },
     {
+      "id": "pub_blue_lock_episode_nagi_vol_07",
+      "slug": "blue-lock-episode-nagi-vol-07",
+      "title": "Blue Lock - Episode Nagi vol. 07",
+      "originalTitle": "Blue Lock - Episode Nagi",
+      "isbn13": "9786230081095",
+      "volume": 7,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_elex",
+      "publisherName": "Elex Media Komputindo",
+      "publisherShortName": "Elex Media",
+      "imprint": null,
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/0ilo-i0vv-.jpg",
+      "status": "PUBLISHED",
+      "availability": "OUT_OF_STOCK",
+      "currentPrice": 45000,
+      "originalPrice": 45000,
+      "releaseDate": "2026-12-28",
+      "isWednesdayRelease": false,
+      "seriesId": "ser_blue-lock-episode-nagi",
+      "seriesName": "Blue Lock - Episode Nagi",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null,
+      "authors": [
+        "Muneyuki Kaneshiro"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "classificationStatus": "ACCEPTED",
+      "gramediaUrl": "https://www.gramedia.com/products/blue-lock-episode-nagi-vol-07"
+    },
+    {
+      "id": "pub_akasha_shin_masked_rider_shocker_side_04",
+      "slug": "akasha-shin-masked-rider-shocker-side-04",
+      "title": "Akasha : Shin Masked Rider - Shocker Side 04",
+      "originalTitle": "Shin Masked Rider - Shocker Side",
+      "isbn13": "9786230320781",
+      "volume": 4,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_mnc",
+      "publisherName": "m&c! Publishing",
+      "publisherShortName": "m&c!",
+      "imprint": null,
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/-in4s4h5sd.jpeg",
+      "status": "PUBLISHED",
+      "availability": "OUT_OF_STOCK",
+      "currentPrice": 55000,
+      "originalPrice": 55000,
+      "releaseDate": "2026-12-28",
+      "isWednesdayRelease": false,
+      "seriesId": "ser_shin-masked-rider-shocker-side",
+      "seriesName": "Shin Masked Rider - Shocker Side",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null,
+      "authors": [
+        "Kyuri Yamada / Akeji Fujimura / Shotaro Ishinomori"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "classificationStatus": "ACCEPTED",
+      "gramediaUrl": "https://www.gramedia.com/products/akasha-shin-masked-rider-shocker-side-04"
+    },
+    {
+      "id": "pub_akasha_kamen_rider_913_vol_4",
+      "slug": "akasha-kamen-rider-913-vol-4",
+      "title": "Akasha : Kamen Rider 913 Vol. 4",
+      "originalTitle": "Kamen Rider 913",
+      "isbn13": "9786230320552",
+      "volume": 4,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_mnc",
+      "publisherName": "m&c! Publishing",
+      "publisherShortName": "m&c!",
+      "imprint": null,
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/0lkm9x1rma.jpeg",
+      "status": "PUBLISHED",
+      "availability": "OUT_OF_STOCK",
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "releaseDate": "2026-12-28",
+      "isWednesdayRelease": false,
+      "seriesId": "ser_kamen-rider-913",
+      "seriesName": "Kamen Rider 913",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null,
+      "authors": [
+        "Inoue Toshiki"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "classificationStatus": "ACCEPTED",
+      "gramediaUrl": "https://www.gramedia.com/products/akasha-kamen-rider-913-vol-4"
+    },
+    {
       "id": "pub_akasha_mountain_ghost_stories",
       "slug": "akasha-mountain-ghost-stories",
       "title": "Akasha : Mountain Ghost Stories",
@@ -96620,14 +96722,15 @@
       "author": "Muneyuki Kaneshiro",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 6,
-      "latestVolume": 6,
+      "totalVolumes": 7,
+      "latestVolume": 7,
       "availableVolumes": [
         1,
         2,
         4,
         5,
-        6
+        6,
+        7
       ],
       "missingVolumes": [
         3
@@ -101137,12 +101240,13 @@
       "author": "Inoue Toshiki",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 3,
-      "latestVolume": 3,
+      "totalVolumes": 4,
+      "latestVolume": 4,
       "availableVolumes": [
         1,
         2,
-        3
+        3,
+        4
       ],
       "missingVolumes": [],
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/-hv9od4r-3.png",
@@ -105816,12 +105920,13 @@
       "author": "Kyuri Yamada / Akeji Fujimura / Shotaro Ishinomori",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 3,
-      "latestVolume": 3,
+      "totalVolumes": 4,
+      "latestVolume": 4,
       "availableVolumes": [
         1,
         2,
-        3
+        3,
+        4
       ],
       "missingVolumes": [],
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/vnaeea-8me.jpeg",
