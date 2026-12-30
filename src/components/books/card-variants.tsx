@@ -2,11 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import { CoverImage } from './cover-image';
 import { Book, Series } from '@/lib/types';
 import { formatRupiah, formatDateWIB } from '@/lib/formatters';
 import { useCollection } from '@/hooks/use-collection';
 import { cleanStorySynopsis } from '@/lib/data/synopsis-cleaner';
+import { EASE_OUT } from '@/lib/ease';
 import { Bookmark, Check, Plus, ArrowRight } from 'lucide-react';
 
 interface FeaturedReleaseCardProps {
@@ -40,7 +42,7 @@ export const FeaturedReleaseCard = React.memo(function FeaturedReleaseCard({
               height={324}
               sizes="(max-width: 640px) 168px, (max-width: 1024px) 196px, 216px"
               priority
-              imgClassName="w-full h-full object-cover transition-transform duration-200 ease-out group-hover/cover:scale-[1.02]"
+              imgClassName="w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cover:scale-[1.03]"
             />
             {book.volume != null && (
               <span className="pointer-events-none absolute top-2 right-2 z-10 px-2 py-0.5 rounded-md bg-black/80 text-zinc-100 border border-white/10 text-[10px] font-mono tabular-nums">
@@ -122,7 +124,7 @@ export const FeaturedReleaseCard = React.memo(function FeaturedReleaseCard({
               <button
                 type="button"
                 onClick={() => toggleOwned(book.id, book.seriesId || undefined)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 h-9 text-xs font-medium border transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 h-9 text-xs font-medium border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.96] ${
                   owned
                     ? 'bg-accent text-accent-fg border-accent'
                     : 'bg-surface-raised hover:bg-border-subtle text-editorial-title border-border-medium'
@@ -144,7 +146,7 @@ export const FeaturedReleaseCard = React.memo(function FeaturedReleaseCard({
               <button
                 type="button"
                 onClick={() => toggleWishlist(book.id, book.seriesId || undefined)}
-                className={`h-9 w-9 rounded-lg flex items-center justify-center border transition-colors ${
+                className={`h-9 w-9 rounded-lg flex items-center justify-center border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.94] ${
                   wishlisted
                     ? 'bg-accent text-accent-fg border-accent'
                     : 'bg-surface-raised hover:bg-border-subtle text-editorial-muted hover:text-editorial-title border-border-medium'
@@ -152,15 +154,15 @@ export const FeaturedReleaseCard = React.memo(function FeaturedReleaseCard({
                 aria-label={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
                 title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
               >
-                <Bookmark className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
+                <Bookmark className={`w-3.5 h-3.5 transition-transform duration-200 ${wishlisted ? 'fill-current scale-105' : ''}`} />
               </button>
 
               <Link
                 href={`/books/${book.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 h-9 text-xs font-medium text-editorial-muted hover:text-editorial-title border border-border-subtle hover:border-border-medium transition-colors"
+                className="group/detail inline-flex items-center gap-1.5 rounded-lg px-3.5 h-9 text-xs font-medium text-editorial-muted hover:text-editorial-title border border-border-subtle hover:border-border-medium transition-[color,border-color,transform] duration-150 active:scale-[0.97]"
               >
                 <span>Detail</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/detail:translate-x-0.5" />
               </Link>
             </div>
           </div>
@@ -218,9 +220,11 @@ export const SeriesProgressionCard = React.memo(function SeriesProgressionCard({
       </div>
 
       <div className="w-full h-1 rounded-full bg-surface-sunken overflow-hidden">
-        <div
-          className="h-full bg-accent transition-all duration-300 rounded-full"
-          style={{ width: `${percent}%` }}
+        <motion.div
+          className="h-full bg-accent rounded-full"
+          initial={{ width: 0 }}
+          animate={{ width: `${percent}%` }}
+          transition={{ duration: 0.45, ease: EASE_OUT }}
         />
       </div>
     </Link>

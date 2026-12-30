@@ -2,11 +2,14 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Book, Series } from '@/lib/types';
 import { useCollection } from '@/hooks/use-collection';
 import { useProfile } from '@/hooks/use-profile';
 import { ReleaseCard } from '@/components/books/release-card';
 import { SeriesProgressionCard } from '@/components/books/card-variants';
+import { SegmentedTabs, type SegmentedTabOption } from '@/components/motion/segmented-tabs';
+import { EASE_OUT } from '@/lib/ease';
 import {
   Bookmark,
   Layers,
@@ -77,6 +80,7 @@ export const LibraryView = React.memo(function LibraryView({
   const [importStatus, setImportStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [sortKey, setSortKey] = useState<LibrarySortKey>('title');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const reduce = useReducedMotion();
 
   const toggleSort = (key: LibrarySortKey) => {
     if (sortKey === key) {
@@ -373,221 +377,201 @@ export const LibraryView = React.memo(function LibraryView({
 
       {/* 2. Tabs & Format Filter Toolbar */}
       <div className="space-y-3 text-xs">
-        <div className="grid grid-cols-2 sm:flex items-stretch gap-1 p-1 rounded-xl bg-surface border border-border-subtle">
-          <button
-            type="button"
-            onClick={() => setActiveTab('OWNED')}
-            className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
-              activeTab === 'OWNED'
-                ? 'bg-accent text-accent-fg font-medium'
-                : 'text-editorial-muted hover:text-editorial-title'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate font-mono tabular-nums">Dimiliki ({ownedBooks.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('WISHLIST')}
-            className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
-              activeTab === 'WISHLIST'
-                ? 'bg-accent text-accent-fg font-medium'
-                : 'text-editorial-muted hover:text-editorial-title'
-            }`}
-          >
-            <Bookmark className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate font-mono tabular-nums">
-              Wishlist ({wishlistBooks.length})
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('SERIES')}
-            className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
-              activeTab === 'SERIES'
-                ? 'bg-accent text-accent-fg font-medium'
-                : 'text-editorial-muted hover:text-editorial-title'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate font-mono tabular-nums">
-              Progres Seri ({trackedSeries.length})
-            </span>
-          </button>
-
-          {missingBooks.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setActiveTab('MISSING')}
-              className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-center ${
-                activeTab === 'MISSING'
-                  ? 'bg-danger/15 text-danger border border-danger/30 font-medium'
-                  : 'text-editorial-muted hover:text-editorial-title'
-              }`}
-            >
-              <AlertCircle className="w-3.5 h-3.5 shrink-0 text-danger" />
-              <span className="truncate font-mono tabular-nums">
-                Terlewat ({missingBooks.length})
-              </span>
-            </button>
-          )}
-        </div>
+        {(() => {
+          const tabOptions: SegmentedTabOption<'OWNED' | 'WISHLIST' | 'SERIES' | 'MISSING'>[] = [
+            {
+              value: 'OWNED',
+              icon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
+              label: <span className="font-mono tabular-nums">Dimiliki ({ownedBooks.length})</span>,
+            },
+            {
+              value: 'WISHLIST',
+              icon: <Bookmark className="w-3.5 h-3.5 shrink-0" />,
+              label: <span className="font-mono tabular-nums">Wishlist ({wishlistBooks.length})</span>,
+            },
+            {
+              value: 'SERIES',
+              icon: <Layers className="w-3.5 h-3.5 shrink-0" />,
+              label: <span className="font-mono tabular-nums">Progres Seri ({trackedSeries.length})</span>,
+            },
+          ];
+          if (missingBooks.length > 0) {
+            tabOptions.push({
+              value: 'MISSING',
+              icon: <AlertCircle className="w-3.5 h-3.5 shrink-0 text-danger" />,
+              label: <span className="font-mono tabular-nums">Terlewat ({missingBooks.length})</span>,
+              tone: 'danger',
+            });
+          }
+          return (
+            <SegmentedTabs
+              ariaLabel="Kategori koleksi"
+              value={activeTab}
+              onChange={(tab) => setActiveTab(tab)}
+              className="rounded-xl !grid-flow-row grid-cols-2 sm:!grid-flow-col sm:grid-cols-none sm:auto-cols-fr gap-1"
+              buttonClassName="py-2 px-3 rounded-lg"
+              indicatorClassName="rounded-lg"
+              options={tabOptions}
+            />
+          );
+        })()}
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-surface border border-border-subtle flex-1 sm:max-w-xs">
-            {(['ALL', 'Manga', 'Light Novel'] as const).map((fmt) => (
-              <button
-                key={fmt}
-                type="button"
-                onClick={() => setFormatFilter(fmt)}
-                className={`py-1.5 rounded-md transition-colors text-center truncate ${
-                  formatFilter === fmt
-                    ? 'bg-surface-raised text-editorial-title font-medium'
-                    : 'text-editorial-muted hover:text-editorial-title'
-                }`}
-              >
-                {fmt === 'ALL' ? 'Semua' : fmt}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            ariaLabel="Filter format koleksi"
+            variant="surface"
+            value={formatFilter}
+            onChange={(fmt) => setFormatFilter(fmt)}
+            className="flex-1 sm:max-w-xs"
+            options={[
+              { value: 'ALL', label: 'Semua' },
+              { value: 'Manga', label: 'Manga' },
+              { value: 'Light Novel', label: 'Light Novel' },
+            ]}
+          />
 
           {activeTab !== 'SERIES' && (
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-surface border border-border-subtle self-end sm:self-auto shrink-0">
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-md transition-colors ${
-                  viewMode === 'grid'
-                    ? 'bg-surface-raised text-editorial-title'
-                    : 'text-editorial-muted hover:text-editorial-title'
-                }`}
-                title="Tampilan Grid"
-                aria-label="Tampilan Grid"
-              >
-                <LayoutGrid className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('table')}
-                className={`p-1.5 rounded-md transition-colors ${
-                  viewMode === 'table'
-                    ? 'bg-surface-raised text-editorial-title'
-                    : 'text-editorial-muted hover:text-editorial-title'
-                }`}
-                title="Tampilan Tabel"
-                aria-label="Tampilan Tabel"
-              >
-                <TableIcon className="w-4 h-4" />
-              </button>
-            </div>
+            <SegmentedTabs
+              ariaLabel="Mode tampilan daftar"
+              variant="surface"
+              layout="inline"
+              value={viewMode}
+              onChange={(mode) => setViewMode(mode)}
+              className="self-end sm:self-auto shrink-0"
+              buttonClassName="p-1.5"
+              options={[
+                {
+                  value: 'grid',
+                  label: '',
+                  icon: <LayoutGrid className="w-4 h-4" />,
+                  ariaLabel: 'Tampilan Grid',
+                  title: 'Tampilan Grid',
+                },
+                {
+                  value: 'table',
+                  label: '',
+                  icon: <TableIcon className="w-4 h-4" />,
+                  ariaLabel: 'Tampilan Tabel',
+                  title: 'Tampilan Tabel',
+                },
+              ]}
+            />
           )}
         </div>
       </div>
 
       {/* 3. Tab Views */}
-      {activeTab === 'OWNED' && (
-        <div>
-          {ownedBooks.length === 0 ? (
-            <LibraryEmpty
-              icon={<BookOpen className="w-5 h-5" />}
-              title="Belum ada buku di koleksi"
-              description="Tekan tombol (+) di kartu buku untuk menandai volume yang sudah dimiliki."
-              ctaHref="/"
-              ctaLabel="Jelajahi Katalog"
-            />
-          ) : viewMode === 'table' ? (
-            renderTable(ownedBooks, 'Daftar Koleksi Buku Dimiliki')
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
-              {ownedBooks.map((book) => (
-                <ReleaseCard key={book.id} book={book} />
-              ))}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`${activeTab}-${viewMode}`}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+          transition={{ duration: reduce ? 0.12 : 0.2, ease: EASE_OUT }}
+        >
+          {activeTab === 'OWNED' && (
+            <div>
+              {ownedBooks.length === 0 ? (
+                <LibraryEmpty
+                  icon={<BookOpen className="w-5 h-5" />}
+                  title="Belum ada buku di koleksi"
+                  description="Tekan tombol (+) di kartu buku untuk menandai volume yang sudah dimiliki."
+                  ctaHref="/"
+                  ctaLabel="Jelajahi Katalog"
+                />
+              ) : viewMode === 'table' ? (
+                renderTable(ownedBooks, 'Daftar Koleksi Buku Dimiliki')
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+                  {ownedBooks.map((book) => (
+                    <ReleaseCard key={book.id} book={book} />
+                  ))}
+                </div>
+              )}
             </div>
           )}
-        </div>
-      )}
 
-      {activeTab === 'WISHLIST' && (
-        <div>
-          {wishlistBooks.length === 0 ? (
-            <LibraryEmpty
-              icon={<Bookmark className="w-5 h-5" />}
-              title="Belum ada buku di wishlist"
-              description="Tekan ikon penanda di kartu buku untuk menyimpan judul incaran."
-              ctaHref="/"
-              ctaLabel="Cari Buku Incaran"
-            />
-          ) : viewMode === 'table' ? (
-            renderTable(wishlistBooks, 'Daftar Wishlist Buku')
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
-              {wishlistBooks.map((book) => (
-                <ReleaseCard key={book.id} book={book} />
-              ))}
+          {activeTab === 'WISHLIST' && (
+            <div>
+              {wishlistBooks.length === 0 ? (
+                <LibraryEmpty
+                  icon={<Bookmark className="w-5 h-5" />}
+                  title="Belum ada buku di wishlist"
+                  description="Tekan ikon penanda di kartu buku untuk menyimpan judul incaran."
+                  ctaHref="/"
+                  ctaLabel="Cari Buku Incaran"
+                />
+              ) : viewMode === 'table' ? (
+                renderTable(wishlistBooks, 'Daftar Wishlist Buku')
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+                  {wishlistBooks.map((book) => (
+                    <ReleaseCard key={book.id} book={book} />
+                  ))}
+                </div>
+              )}
             </div>
           )}
-        </div>
-      )}
 
-      {activeTab === 'SERIES' && (
-        <div>
-          {trackedSeries.length === 0 ? (
-            <LibraryEmpty
-              icon={<Layers className="w-5 h-5" />}
-              title="Belum ada seri terlacak"
-              description="Seri muncul di sini setelah ada volume yang ditandai dimiliki."
-              ctaHref="/series"
-              ctaLabel="Buka Direktori Seri"
-            />
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {trackedSeries.map((series) => {
-                const ownedInSeries = ownedItems.filter((i) => i.seriesId === series.id).length;
-                return (
-                  <SeriesProgressionCard
-                    key={series.id}
-                    series={series}
-                    ownedCount={ownedInSeries}
-                  />
-                );
-              })}
+          {activeTab === 'SERIES' && (
+            <div>
+              {trackedSeries.length === 0 ? (
+                <LibraryEmpty
+                  icon={<Layers className="w-5 h-5" />}
+                  title="Belum ada seri terlacak"
+                  description="Seri muncul di sini setelah ada volume yang ditandai dimiliki."
+                  ctaHref="/series"
+                  ctaLabel="Buka Direktori Seri"
+                />
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                  {trackedSeries.map((series) => {
+                    const ownedInSeries = ownedItems.filter((i) => i.seriesId === series.id).length;
+                    return (
+                      <SeriesProgressionCard
+                        key={series.id}
+                        series={series}
+                        ownedCount={ownedInSeries}
+                      />
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
-        </div>
-      )}
 
-      {activeTab === 'MISSING' && (
-        <div>
-          {missingBooks.length === 0 ? (
-            <LibraryEmpty
-              icon={<CheckCircle2 className="w-5 h-5" />}
-              title="Koleksi serimu lengkap"
-              description="Tidak ada volume yang terlewat dari seri yang kamu ikuti."
-              ctaHref="/"
-              ctaLabel="Jelajahi Rilisan Baru"
-            />
-          ) : viewMode === 'table' ? (
-            renderTable(missingBooks, 'Daftar Volume Terlewat')
-          ) : (
-            <div className="space-y-6">
-              <div className="p-4 rounded-xl bg-danger/10 border border-danger/25 text-xs text-danger flex items-center gap-2.5">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>
-                  <strong className="font-semibold">Volume terlewat:</strong> volume yang sudah
-                  terbit dari seri yang kamu ikuti, tetapi belum ditandai dimiliki.
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
-                {missingBooks.map((book) => (
-                  <ReleaseCard key={book.id} book={book} />
-                ))}
-              </div>
+          {activeTab === 'MISSING' && (
+            <div>
+              {missingBooks.length === 0 ? (
+                <LibraryEmpty
+                  icon={<CheckCircle2 className="w-5 h-5" />}
+                  title="Koleksi serimu lengkap"
+                  description="Tidak ada volume yang terlewat dari seri yang kamu ikuti."
+                  ctaHref="/"
+                  ctaLabel="Jelajahi Rilisan Baru"
+                />
+              ) : viewMode === 'table' ? (
+                renderTable(missingBooks, 'Daftar Volume Terlewat')
+              ) : (
+                <div className="space-y-6">
+                  <div className="p-4 rounded-xl bg-danger/10 border border-danger/25 text-xs text-danger flex items-center gap-2.5">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>
+                      <strong className="font-semibold">Volume terlewat:</strong> volume yang sudah
+                      terbit dari seri yang kamu ikuti, tetapi belum ditandai dimiliki.
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+                    {missingBooks.map((book) => (
+                      <ReleaseCard key={book.id} book={book} />
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
-        </div>
-      )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 });

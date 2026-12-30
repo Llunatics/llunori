@@ -148,12 +148,12 @@ export function RadarCard({
   return (
     <article
       data-testid="radar-card"
-      className="group relative flex items-start gap-4 sm:gap-5 rounded-2xl border border-border-subtle bg-surface hover:border-border-medium p-4 sm:p-5 transition-colors duration-150"
+      className="group relative flex items-start gap-4 sm:gap-5 rounded-2xl border border-border-subtle bg-surface hover:border-border-medium hover:bg-surface-raised/40 p-4 sm:p-5 transition-[border-color,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
     >
       {/* Left: Cover Thumbnail */}
       <div
         data-testid="radar-card-cover"
-        className="relative aspect-[2/3] w-20 sm:w-24 shrink-0 rounded-xl overflow-hidden book-cover-frame"
+        className="relative aspect-[2/3] w-20 sm:w-24 shrink-0 rounded-xl overflow-hidden book-cover-frame group-hover:-translate-y-0.5"
       >
         <CoverImage
           src={item.coverUrl || item.coverImage || undefined}
@@ -161,7 +161,7 @@ export function RadarCard({
           width={96}
           height={144}
           sizes="(max-width: 640px) 80px, 96px"
-          imgClassName="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
+          imgClassName="w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
         />
       </div>
 

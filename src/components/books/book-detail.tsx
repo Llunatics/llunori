@@ -174,7 +174,7 @@ export const BookDetail = React.memo(function BookDetail({
                 href={gramediaProductUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-1.5 h-10 px-3 rounded-lg text-xs font-semibold bg-accent text-accent-fg hover:opacity-90 transition-opacity"
+                className="flex-1 flex items-center justify-center gap-1.5 h-10 px-3 rounded-lg text-xs font-semibold bg-accent text-accent-fg hover:opacity-90 active:scale-[0.97] transition-[opacity,transform] duration-150"
               >
                 <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">Beli di Gramedia</span>
@@ -184,7 +184,7 @@ export const BookDetail = React.memo(function BookDetail({
               <button
                 type="button"
                 onClick={() => toggleOwned(book.id, book.seriesId || undefined)}
-                className={`w-10 h-10 shrink-0 rounded-lg flex items-center justify-center border transition-colors ${
+                className={`w-10 h-10 shrink-0 rounded-lg flex items-center justify-center border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.92] ${
                   owned
                     ? 'bg-accent text-accent-fg border-accent'
                     : 'bg-surface-raised hover:bg-border-subtle text-editorial-muted hover:text-editorial-title border-border-medium'
@@ -198,7 +198,7 @@ export const BookDetail = React.memo(function BookDetail({
               <button
                 type="button"
                 onClick={() => toggleWishlist(book.id, book.seriesId || undefined)}
-                className={`w-10 h-10 shrink-0 rounded-lg flex items-center justify-center border transition-colors ${
+                className={`w-10 h-10 shrink-0 rounded-lg flex items-center justify-center border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.92] ${
                   wishlisted
                     ? 'bg-accent text-accent-fg border-accent'
                     : 'bg-surface-raised hover:bg-border-subtle text-editorial-muted hover:text-editorial-title border-border-medium'
@@ -206,7 +206,7 @@ export const BookDetail = React.memo(function BookDetail({
                 aria-label={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
                 title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
               >
-                <Bookmark className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
+                <Bookmark className={`w-4 h-4 transition-transform duration-200 ${wishlisted ? 'fill-current scale-105' : ''}`} />
               </button>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { LlunoriLogo } from '@/components/brand/llunori-logo';
 
 const PUBLISHERS = [
   { href: '/?publisher=pub_elex', label: 'Elex Media' },
@@ -20,10 +21,10 @@ export function Footer() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           {/* Brand */}
-          <div className="space-y-1.5">
-            <span className="text-base font-semibold tracking-[-0.025em] text-editorial-title block">
-              llunori
-            </span>
+          <div className="space-y-2">
+            <Link href="/" className="group inline-flex" aria-label="Llunori Beranda">
+              <LlunoriLogo markClassName="w-[18px] h-[18px]" wordmarkClassName="text-base" />
+            </Link>
             <p className="text-xs text-editorial-muted leading-relaxed max-w-xs">
               Penanda tenang untuk tiap rilis baru manga &amp; light novel resmi Indonesia.
             </p>

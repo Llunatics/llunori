@@ -18,9 +18,12 @@ describe('Llunori — Lightweight Showcase, Header & Opaque Popover Surfaces', (
     expect(feedCode).toContain('lln-view-enter');
   });
 
-  it('sticky header stays flat and flush on the top edge', () => {
+  it('sticky header transitions smoothly on scroll inside a fixed-height slot (zero layout shift)', () => {
     expect(headerCode).toContain('data-testid="header-bar"');
-    expect(headerCode).toContain('sticky top-0 z-40 w-full bg-background/95 border-b border-border-subtle');
+    expect(headerCode).toContain('data-scrolled={isScrolled');
+    expect(headerCode).toContain('lln-header-bar');
+    expect(headerCode).toContain('sticky top-0 z-40 w-full h-16');
+    expect(globalsCss).toContain('.lln-header-bar[data-scrolled="true"]');
   });
 
   it('.lln-popover uses solid opaque surface tokens with hairline border in dark and light modes', () => {

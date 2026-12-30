@@ -2,9 +2,11 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Book, Publisher } from '@/lib/types';
 import { CoverImage } from '@/components/books/cover-image';
 import { formatDateWIB, getDayNameWIB, formatRupiah } from '@/lib/formatters';
+import { EASE_OUT } from '@/lib/ease';
 import { ChevronDown, ChevronLeft, ChevronRight, BookOpen } from 'lucide-react';
 
 interface CalendarViewProps {
@@ -65,6 +67,8 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
   const [selected, setSelected] = useState<string>(initial);
   const [viewYear, setViewYear] = useState(() => Number(initial.slice(0, 4)));
   const [viewMonth, setViewMonth] = useState(() => Number(initial.slice(5, 7)) - 1);
+  const [monthDir, setMonthDir] = useState<1 | -1>(1);
+  const reduce = useReducedMotion();
 
   // Keep selection/month in sync when filters change the available days.
   const prevDatedByDayRef = useRef(datedByDay);
@@ -101,6 +105,7 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
   }, [datedByDay, viewYear, viewMonth]);
 
   const goMonth = (delta: number) => {
+    setMonthDir(delta >= 0 ? 1 : -1);
     const d = new Date(viewYear, viewMonth + delta, 1);
     setViewYear(d.getFullYear());
     setViewMonth(d.getMonth());
@@ -222,63 +227,85 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-1">
-            {cells.map((key, i) => {
-              if (!key) return <div key={`blank-${i}`} />;
-              const dayBooks = datedByDay.get(key);
-              const has = Boolean(dayBooks?.length);
-              const isToday = key === tKey;
-              const isSel = key === selected;
-              const dayNum = Number(key.slice(8, 10));
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={`${viewYear}-${viewMonth}`}
+              layoutRoot
+              initial={reduce ? { opacity: 0 } : { opacity: 0, x: monthDir * 12 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, x: monthDir * -10 }}
+              transition={{ duration: reduce ? 0.12 : 0.2, ease: EASE_OUT }}
+              className="grid grid-cols-7 gap-1"
+            >
+              {cells.map((key, i) => {
+                if (!key) return <div key={`blank-${i}`} />;
+                const dayBooks = datedByDay.get(key);
+                const has = Boolean(dayBooks?.length);
+                const isToday = key === tKey;
+                const isSel = key === selected;
+                const dayNum = Number(key.slice(8, 10));
 
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setSelected(key)}
-                  aria-label={`${dayNum} ${MONTHS[viewMonth]}${has ? `, ${dayBooks!.length} rilisan` : ''}`}
-                  aria-pressed={isSel}
-                  className={`relative flex flex-col items-center justify-start rounded-lg py-2 sm:py-2.5 min-h-[3.25rem] sm:min-h-[3.85rem] border transition-colors ${
-                    isSel
-                      ? 'bg-surface-raised border-border-bold'
-                      : has
-                        ? 'bg-surface-sunken/60 border-border-subtle hover:bg-surface-raised hover:border-border-medium'
-                        : 'bg-transparent border-transparent hover:bg-surface-raised/50'
-                  }`}
-                >
-                  <span
-                    className={`text-xs sm:text-sm font-mono tabular-nums w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center rounded-md ${
-                      isToday
-                        ? 'bg-accent text-accent-fg font-semibold'
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setSelected(key)}
+                    aria-label={`${dayNum} ${MONTHS[viewMonth]}${has ? `, ${dayBooks!.length} rilisan` : ''}`}
+                    aria-pressed={isSel}
+                    className={`relative z-10 flex flex-col items-center justify-start rounded-lg py-2 sm:py-2.5 min-h-[3.25rem] sm:min-h-[3.85rem] border transition-colors duration-150 active:scale-[0.96] ${
+                      isSel
+                        ? 'border-transparent'
                         : has
-                          ? 'text-editorial-title font-medium'
-                          : 'text-editorial-faint'
+                          ? 'bg-surface-sunken/60 border-border-subtle hover:bg-surface-raised hover:border-border-medium'
+                          : 'bg-transparent border-transparent hover:bg-surface-raised/50'
                     }`}
                   >
-                    {dayNum}
-                  </span>
-
-                  <span className="flex items-center justify-center gap-1 h-2 mt-1">
-                    {dayBooks?.slice(0, 3).map((b) => (
-                      <span
-                        key={b.id}
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          b.category === 'Light Novel'
-                            ? 'border border-editorial-body'
-                            : 'bg-editorial-title'
-                        }`}
+                    {isSel && (
+                      <motion.span
+                        layoutId="lln-calendar-selected-day"
+                        aria-hidden="true"
+                        transition={
+                          reduce
+                            ? { duration: 0.01 }
+                            : { type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }
+                        }
+                        className="absolute inset-0 -z-10 rounded-lg bg-surface-raised border border-border-bold"
                       />
-                    ))}
-                    {dayBooks && dayBooks.length > 3 && (
-                      <span className="text-[9px] font-mono text-editorial-muted leading-none tabular-nums">
-                        +{dayBooks.length - 3}
-                      </span>
                     )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    <span
+                      className={`text-xs sm:text-sm font-mono tabular-nums w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center rounded-md ${
+                        isToday
+                          ? 'bg-accent text-accent-fg font-semibold'
+                          : has
+                            ? 'text-editorial-title font-medium'
+                            : 'text-editorial-faint'
+                      }`}
+                    >
+                      {dayNum}
+                    </span>
+
+                    <span className="flex items-center justify-center gap-1 h-2 mt-1">
+                      {dayBooks?.slice(0, 3).map((b) => (
+                        <span
+                          key={b.id}
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            b.category === 'Light Novel'
+                              ? 'border border-editorial-body'
+                              : 'bg-editorial-title'
+                          }`}
+                        />
+                      ))}
+                      {dayBooks && dayBooks.length > 3 && (
+                        <span className="text-[9px] font-mono text-editorial-muted leading-none tabular-nums">
+                          +{dayBooks.length - 3}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-4 mt-3 border-t border-border-subtle text-[11px] font-mono text-editorial-muted tabular-nums">
             <div className="flex items-center gap-4">
@@ -313,68 +340,78 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
             </span>
           </div>
 
-          {selectedBooks.length === 0 ? (
-            <div className="py-14 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
-              <BookOpen className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
-              <p className="text-xs text-editorial-muted max-w-xs mx-auto leading-relaxed">
-                Tidak ada rilisan pada tanggal ini. Ketuk tanggal bertitik di kalender untuk melihat daftar rilis.
-              </p>
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border-subtle overflow-hidden">
-              {selectedBooks.map((book) => {
-                const hasDiscount = Boolean(
-                  book.originalPrice && book.originalPrice > book.currentPrice,
-                );
-                return (
-                  <Link key={book.id} href={`/books/${book.slug}`} className="block group">
-                    <div className="flex items-center gap-3.5 p-3.5 hover:bg-surface-raised transition-colors">
-                      <div className="relative w-11 sm:w-12 shrink-0 aspect-[2/3] rounded-lg overflow-hidden book-cover-frame">
-                        <CoverImage
-                          src={book.coverImage}
-                          alt={book.title}
-                          width={48}
-                          height={72}
-                          imgClassName="w-full h-full object-cover"
-                        />
-                      </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={selected}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              transition={{ duration: reduce ? 0.12 : 0.18, ease: EASE_OUT }}
+            >
+              {selectedBooks.length === 0 ? (
+                <div className="py-14 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
+                  <BookOpen className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
+                  <p className="text-xs text-editorial-muted max-w-xs mx-auto leading-relaxed">
+                    Tidak ada rilisan pada tanggal ini. Ketuk tanggal bertitik di kalender untuk melihat daftar rilis.
+                  </p>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border-subtle overflow-hidden">
+                  {selectedBooks.map((book) => {
+                    const hasDiscount = Boolean(
+                      book.originalPrice && book.originalPrice > book.currentPrice,
+                    );
+                    return (
+                      <Link key={book.id} href={`/books/${book.slug}`} className="block group">
+                        <div className="flex items-center gap-3.5 p-3.5 hover:bg-surface-raised transition-colors duration-150">
+                          <div className="relative w-11 sm:w-12 shrink-0 aspect-[2/3] rounded-lg overflow-hidden book-cover-frame">
+                            <CoverImage
+                              src={book.coverImage}
+                              alt={book.title}
+                              width={48}
+                              height={72}
+                              imgClassName="w-full h-full object-cover"
+                            />
+                          </div>
 
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-editorial-muted">
-                          <span className="text-editorial-title font-medium">
-                            {book.category === 'Light Novel' ? 'LN' : 'Manga'}
-                          </span>
-                          <span className="text-editorial-faint">·</span>
-                          <span className="truncate">{book.publisherShortName}</span>
-                          {book.volume != null && (
-                            <>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5 text-[11px] font-mono text-editorial-muted">
+                              <span className="text-editorial-title font-medium">
+                                {book.category === 'Light Novel' ? 'LN' : 'Manga'}
+                              </span>
                               <span className="text-editorial-faint">·</span>
-                              <span className="shrink-0 tabular-nums">Vol. {book.volume}</span>
-                            </>
-                          )}
-                        </div>
-                        <h4 className="mt-1 text-sm font-medium text-editorial-title group-hover:underline underline-offset-4 truncate">
-                          {book.title}
-                        </h4>
-                        <div className="mt-1 flex items-baseline gap-1.5 text-xs font-mono tabular-nums">
-                          <span className="font-semibold text-editorial-title">
-                            {formatRupiah(book.currentPrice)}
-                          </span>
-                          {hasDiscount && (
-                            <span className="text-[11px] text-editorial-faint line-through">
-                              {formatRupiah(book.originalPrice!)}
-                            </span>
-                          )}
-                        </div>
-                      </div>
+                              <span className="truncate">{book.publisherShortName}</span>
+                              {book.volume != null && (
+                                <>
+                                  <span className="text-editorial-faint">·</span>
+                                  <span className="shrink-0 tabular-nums">Vol. {book.volume}</span>
+                                </>
+                              )}
+                            </div>
+                            <h4 className="mt-1 text-sm font-medium text-editorial-title group-hover:underline underline-offset-4 truncate">
+                              {book.title}
+                            </h4>
+                            <div className="mt-1 flex items-baseline gap-1.5 text-xs font-mono tabular-nums">
+                              <span className="font-semibold text-editorial-title">
+                                {formatRupiah(book.currentPrice)}
+                              </span>
+                              {hasDiscount && (
+                                <span className="text-[11px] text-editorial-faint line-through">
+                                  {formatRupiah(book.originalPrice!)}
+                                </span>
+                              )}
+                            </div>
+                          </div>
 
-                      <ChevronRight className="w-4 h-4 shrink-0 text-editorial-faint group-hover:text-editorial-title transition-colors" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
+                          <ChevronRight className="w-4 h-4 shrink-0 text-editorial-faint group-hover:text-editorial-title group-hover:translate-x-0.5 transition-[color,transform] duration-200" />
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </section>
       </div>
     </div>

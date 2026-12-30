@@ -83,11 +83,12 @@
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.26);
 
     /* Motion */
-    --motion-instant: 90ms;
-    --motion-fast: 140ms;
-    --motion-normal: 180ms;
-    --motion-expand: 220ms;
-    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --motion-instant: 100ms;
+    --motion-fast: 160ms;
+    --motion-normal: 240ms;
+    --motion-expand: 280ms;
+    --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out-sharp: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -190,7 +191,7 @@
 @keyframes lln-view-in {
   from {
     opacity: 0;
-    transform: translateY(3px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -200,7 +201,7 @@
 
 .nuv-view-enter,
 .lln-view-enter {
-  animation: lln-view-in var(--motion-normal) var(--ease-out-quart) both;
+  animation: lln-view-in var(--motion-normal) var(--ease-out-expo) both;
 }
 
 .nuv-collapse,
@@ -208,13 +209,17 @@
 .lln-collapse {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-expand) var(--ease-out-quart);
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-expand) var(--ease-out-expo),
+    opacity var(--motion-normal) var(--ease-out-expo);
 }
 
 .nuv-collapse[data-open="true"],
 .nuv-collapse-grid[data-open="true"],
 .lln-collapse[data-open="true"] {
   grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .nuv-collapse-inner,
@@ -225,7 +230,9 @@
 
 .nuv-cover-img {
   opacity: 0;
-  transition: opacity 160ms var(--ease-out-quart);
+  transition:
+    opacity 240ms var(--ease-out-expo),
+    transform 320ms var(--ease-out-expo);
 }
 
 .nuv-cover-img[data-loaded="true"] {
@@ -249,11 +256,45 @@
   position: relative;
   border: 1px solid var(--border-subtle);
   background-color: rgb(var(--surface-sunken-rgb));
-  transition: border-color var(--motion-fast) var(--ease-out-quart);
+  transition:
+    border-color var(--motion-normal) var(--ease-out-expo),
+    transform var(--motion-normal) var(--ease-out-expo);
 }
 
 .group:hover .book-cover-frame {
   border-color: var(--border-bold);
+}
+
+/* Smooth header scroll surface — restrained monochrome frost on scroll, zero jank */
+.lln-header-bar {
+  transition:
+    height 300ms var(--ease-out-expo),
+    background-color 280ms var(--ease-out-expo),
+    border-color 280ms var(--ease-out-expo),
+    box-shadow 300ms var(--ease-out-expo),
+    backdrop-filter 280ms var(--ease-out-expo);
+  will-change: height, background-color, border-color;
+}
+
+.lln-header-bar[data-scrolled="false"] {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.lln-header-bar[data-scrolled="true"] {
+  background-color: rgba(9, 9, 11, 0.86);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.58);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.light .lln-header-bar[data-scrolled="true"] {
+  background-color: rgba(250, 250, 250, 0.88);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.12);
 }
 
 /* Clean opaque popover surface (zero gloss, zero excessive blur) */

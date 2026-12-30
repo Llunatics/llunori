@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Search, X, BookOpen, ArrowLeft, ChevronDown } from 'lucide-react';
 import { Book } from '@/lib/types';
 import { ReleaseCard } from '@/components/books/release-card';
+import { SegmentedTabs } from '@/components/motion/segmented-tabs';
 
 const PAGE_SIZE = 36;
 
@@ -216,25 +217,20 @@ export function SearchResultsView({ allBooks, popularTags }: SearchResultsViewPr
       {/* 3. Filter Bar */}
       {activeQuery && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 text-xs border-b border-border-subtle pb-4">
-          <div className="lg:col-span-5 grid grid-cols-3 p-1 rounded-lg bg-surface border border-border-subtle">
-            {(['ALL', 'Manga', 'Light Novel'] as const).map((fmt) => (
-              <button
-                key={fmt}
-                type="button"
-                onClick={() => {
-                  setFormatFilter(fmt);
-                  updateUrlParams(activeQuery, fmt, pubFilter, sortBy);
-                }}
-                className={`py-1.5 text-center rounded-md transition-colors text-xs truncate ${
-                  formatFilter === fmt
-                    ? 'bg-accent text-accent-fg font-medium'
-                    : 'text-editorial-muted hover:text-editorial-title'
-                }`}
-              >
-                {fmt === 'ALL' ? 'Semua' : fmt}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            ariaLabel="Filter format hasil pencarian"
+            value={formatFilter}
+            onChange={(fmt) => {
+              setFormatFilter(fmt);
+              updateUrlParams(activeQuery, fmt, pubFilter, sortBy);
+            }}
+            className="lg:col-span-5"
+            options={[
+              { value: 'ALL', label: 'Semua' },
+              { value: 'Manga', label: 'Manga' },
+              { value: 'Light Novel', label: 'Light Novel' },
+            ]}
+          />
 
           <div className="lg:col-span-7 grid grid-cols-2 gap-2">
             <div className="relative">

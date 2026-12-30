@@ -68,7 +68,7 @@ describe('Llunori — profile menu, 4-tab mobile nav, and brand identity', () =>
   it('header renders Llunori mark and ProfileMenu', () => {
     const header = read('src/components/layout/header.tsx');
     expect(header).toContain('LlunoriMark');
-    expect(header).toContain('<ProfileMenu />');
+    expect(header).toContain('<ProfileMenu');
   });
 
   it('mobile nav has exactly 4 tabs and no Koleksi tab', () => {
@@ -101,5 +101,30 @@ describe('Llunori — no glow, no gradient/glass slop, monochrome radar badges',
     expect(read('src/components/ui/price-chart.tsx')).toContain('rounded-xl bg-surface border border-border-subtle');
     expect(read('src/app/books/[slug]/loading.tsx')).toContain('rounded-2xl bg-surface border border-border-subtle');
     expect(read('src/app/radar/loading.tsx')).toContain('rounded-2xl border border-border-subtle');
+  });
+});
+
+describe('Llunori Round 2 — Logo, smooth header scroll, page transitions & animated tabs', () => {
+  it('provides bespoke luna+shiori evenodd monochrome logo across component and icon assets', () => {
+    const logo = read('src/components/brand/llunori-logo.tsx');
+    const appIcon = read('src/app/icon.svg');
+    const publicIcon = read('public/icon.svg');
+    expect(logo).toContain('fillRule="evenodd"');
+    expect(appIcon).toContain('fill-rule="evenodd"');
+    expect(publicIcon).toBe(appIcon);
+    expect(existsSync(join(root, 'src/app/favicon.ico'))).toBe(true);
+    expect(existsSync(join(root, 'public/icon-512.png'))).toBe(true);
+    expect(existsSync(join(root, 'public/apple-touch-icon.png'))).toBe(true);
+  });
+
+  it('wires MotionProvider, smooth App Router page template, and sliding SegmentedTabs', () => {
+    const layout = read('src/app/layout.tsx');
+    const template = read('src/app/template.tsx');
+    const seg = read('src/components/motion/segmented-tabs.tsx');
+    expect(layout).toContain('<MotionProvider>');
+    expect(template).toContain('useReducedMotion');
+    expect(seg).toContain('layoutId={layoutId}');
+    expect(read('src/components/layout/header.tsx')).toContain('lln-desktop-nav-active');
+    expect(read('src/components/layout/mobile-nav.tsx')).toContain('lln-mobile-nav-indicator');
   });
 });

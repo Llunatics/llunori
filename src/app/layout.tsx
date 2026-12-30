@@ -4,6 +4,7 @@ import './globals.css';
 import { Header } from '@/components/layout/header';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { Footer } from '@/components/layout/footer';
+import { MotionProvider } from '@/components/motion/motion-provider';
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -64,10 +65,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-background text-editorial-body flex flex-col">
-        <Header />
-        <main className="flex-1 pb-28 md:pb-20">{children}</main>
-        <Footer />
-        <MobileNav />
+        <MotionProvider>
+          <Header />
+          <main className="flex-1 w-full min-w-0 pb-28 md:pb-20">{children}</main>
+          <Footer />
+          <MobileNav />
+        </MotionProvider>
       </body>
     </html>
   );

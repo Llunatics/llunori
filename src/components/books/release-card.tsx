@@ -2,11 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'motion/react';
 import { Bookmark, Check, Plus } from 'lucide-react';
 import { CoverImage } from './cover-image';
 import { Book } from '@/lib/types';
 import { formatRupiah, formatDateWIB } from '@/lib/formatters';
 import { useCollection } from '@/hooks/use-collection';
+import { EASE_OUT } from '@/lib/ease';
 
 interface ReleaseCardProps {
   book: Book;
@@ -74,7 +76,7 @@ export const ReleaseCard = React.memo(function ReleaseCard({
           <button
             type="button"
             onClick={() => toggleWishlist(book.id, book.seriesId || undefined)}
-            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-colors ${
+            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] ${
               wishlisted
                 ? 'bg-accent text-accent-fg border-accent'
                 : 'border-transparent text-editorial-muted hover:text-editorial-title hover:bg-surface'
@@ -82,12 +84,12 @@ export const ReleaseCard = React.memo(function ReleaseCard({
             aria-label={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
             title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
           >
-            <Bookmark className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
+            <Bookmark className={`w-3.5 h-3.5 transition-transform duration-200 ${wishlisted ? 'fill-current scale-105' : ''}`} />
           </button>
           <button
             type="button"
             onClick={() => toggleOwned(book.id, book.seriesId || undefined)}
-            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-colors ${
+            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] ${
               owned
                 ? 'bg-accent text-accent-fg border-accent'
                 : 'border-transparent text-editorial-muted hover:text-editorial-title hover:bg-surface'
@@ -95,7 +97,18 @@ export const ReleaseCard = React.memo(function ReleaseCard({
             aria-label={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
             title={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
           >
-            {owned ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={owned ? 'owned' : 'add'}
+                initial={{ scale: 0.7, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.7, opacity: 0 }}
+                transition={{ duration: 0.14, ease: EASE_OUT }}
+                className="inline-flex"
+              >
+                {owned ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>
@@ -104,8 +117,8 @@ export const ReleaseCard = React.memo(function ReleaseCard({
 
   return (
     <div className="group flex flex-col">
-      {/* Cover Frame */}
-      <div className="relative aspect-[2/3] w-full rounded-xl overflow-hidden book-cover-frame">
+      {/* Cover Frame — child carries hover lift so pointer target stays stationary */}
+      <div className="relative aspect-[2/3] w-full rounded-xl overflow-hidden book-cover-frame group-hover:-translate-y-0.5">
         <Link
           href={`/books/${book.slug}`}
           className="block w-full h-full"
@@ -118,7 +131,7 @@ export const ReleaseCard = React.memo(function ReleaseCard({
             width={184}
             height={276}
             sizes="(max-width: 640px) 160px, (max-width: 1024px) 190px, 220px"
-            imgClassName="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.025]"
+            imgClassName="w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
           />
         </Link>
 
@@ -142,12 +155,12 @@ export const ReleaseCard = React.memo(function ReleaseCard({
           </span>
         )}
 
-        {/* Quick actions: accessible on mobile when active or subtle tap, hover reveal on desktop */}
+        {/* Quick actions: accessible on mobile when active or subtle tap, smooth rise+fade reveal on desktop */}
         <div
-          className={`absolute bottom-2 right-2 z-20 flex items-center gap-1 transition-opacity duration-150 ${
+          className={`absolute bottom-2 right-2 z-20 flex items-center gap-1 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             owned || wishlisted
-              ? 'opacity-100'
-              : 'opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100'
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-90 translate-y-0 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 focus-within:opacity-100 focus-within:translate-y-0'
           }`}
         >
           <button
@@ -157,7 +170,7 @@ export const ReleaseCard = React.memo(function ReleaseCard({
               e.stopPropagation();
               toggleWishlist(book.id, book.seriesId || undefined);
             }}
-            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-colors ${
+            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] ${
               wishlisted
                 ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
                 : 'bg-black/75 hover:bg-black text-zinc-200 border-white/15'
@@ -165,7 +178,7 @@ export const ReleaseCard = React.memo(function ReleaseCard({
             aria-label={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
             title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
           >
-            <Bookmark className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
+            <Bookmark className={`w-3.5 h-3.5 transition-transform duration-200 ${wishlisted ? 'fill-current scale-105' : ''}`} />
           </button>
           <button
             type="button"
@@ -174,7 +187,7 @@ export const ReleaseCard = React.memo(function ReleaseCard({
               e.stopPropagation();
               toggleOwned(book.id, book.seriesId || undefined);
             }}
-            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-colors ${
+            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] ${
               owned
                 ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
                 : 'bg-black/75 hover:bg-black text-zinc-200 border-white/15'
@@ -182,7 +195,18 @@ export const ReleaseCard = React.memo(function ReleaseCard({
             aria-label={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
             title={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
           >
-            {owned ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={owned ? 'owned' : 'add'}
+                initial={{ scale: 0.7, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.7, opacity: 0 }}
+                transition={{ duration: 0.14, ease: EASE_OUT }}
+                className="inline-flex"
+              >
+                {owned ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>

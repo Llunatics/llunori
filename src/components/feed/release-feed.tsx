@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useRef, useCallback, useEffect, useDeferredValue } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   BookOpen,
   ChevronLeft,
@@ -15,6 +16,8 @@ import { Book, Publisher } from '@/lib/types';
 import { loadPersistedViewState, savePersistedViewState, syncUrlQuery } from '@/lib/filter-persistence';
 import { ReleaseCard } from '@/components/books/release-card';
 import { FeaturedReleaseCard } from '@/components/books/card-variants';
+import { SegmentedTabs } from '@/components/motion/segmented-tabs';
+import { EASE_OUT } from '@/lib/ease';
 
 const PAGE_SIZE = 36;
 
@@ -42,6 +45,8 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
   }, [initialBooks]);
 
   const [activeSpotlightIdx, setActiveSpotlightIdx] = useState(0);
+  const [spotlightDir, setSpotlightDir] = useState<1 | -1>(1);
+  const reduce = useReducedMotion();
   const activeSpotlight = spotlightBooks[activeSpotlightIdx] || initialBooks[0];
 
   const archiveStats = useMemo(() => {
@@ -160,6 +165,7 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
   useEffect(() => {
     if (spotlightBooks.length <= 1 || spotlightPaused) return;
     const timer = setInterval(() => {
+      setSpotlightDir(1);
       setActiveSpotlightIdx((idx) => (idx + 1) % spotlightBooks.length);
     }, 7000);
     return () => clearInterval(timer);
@@ -175,7 +181,8 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
     img.src = next.coverImage;
   }, [activeSpotlightIdx, spotlightBooks]);
 
-  const selectSpotlight = (idx: number) => {
+  const selectSpotlight = (idx: number, dir?: 1 | -1) => {
+    setSpotlightDir(dir ?? (idx >= activeSpotlightIdx ? 1 : -1));
     setActiveSpotlightIdx(idx);
     setSpotlightPaused(true);
     if (spotlightResumeRef.current) clearTimeout(spotlightResumeRef.current);
@@ -335,26 +342,53 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
           onMouseEnter={() => setSpotlightPaused(true)}
           onMouseLeave={() => setSpotlightPaused(false)}
         >
-          <div key={activeSpotlight.id} className="lln-view-enter">
-            <FeaturedReleaseCard book={activeSpotlight} />
+          <div className="relative overflow-hidden rounded-2xl lln-view-enter">
+            <AnimatePresence mode="wait" initial={false} custom={spotlightDir}>
+              <motion.div
+                key={activeSpotlight.id}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: spotlightDir * 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, x: spotlightDir * -10 }}
+                transition={{ duration: reduce ? 0.14 : 0.24, ease: EASE_OUT }}
+              >
+                <FeaturedReleaseCard book={activeSpotlight} />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {spotlightBooks.length > 1 && (
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-1.5">
-                {spotlightBooks.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => selectSpotlight(idx)}
-                    className={`h-1 rounded-full transition-all duration-200 ${
-                      activeSpotlightIdx === idx
-                        ? 'w-6 bg-accent'
-                        : 'w-2 bg-border-medium hover:bg-border-bold'
-                    }`}
-                    aria-label={`Sorotan ${idx + 1}: ${item.title}`}
-                  />
-                ))}
+                {spotlightBooks.map((item, idx) => {
+                  const isCurrent = activeSpotlightIdx === idx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => selectSpotlight(idx)}
+                      className={`relative h-1.5 rounded-full overflow-hidden transition-[width,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        isCurrent
+                          ? 'w-7 bg-border-medium'
+                          : 'w-2 bg-border-subtle hover:bg-border-bold'
+                      }`}
+                      aria-label={`Sorotan ${idx + 1}: ${item.title}`}
+                    >
+                      {isCurrent && (
+                        <motion.span
+                          key={`${item.id}-${spotlightPaused ? 'paused' : 'play'}`}
+                          initial={{ scaleX: spotlightPaused ? 1 : 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={
+                            spotlightPaused || reduce
+                              ? { duration: 0.2, ease: EASE_OUT }
+                              : { duration: 7, ease: 'linear' }
+                          }
+                          className="absolute inset-0 origin-left rounded-full bg-accent"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-[11px] font-mono text-editorial-faint tabular-nums mr-1">
@@ -365,20 +399,21 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
                   onClick={() =>
                     selectSpotlight(
                       (activeSpotlightIdx - 1 + spotlightBooks.length) % spotlightBooks.length,
+                      -1,
                     )
                   }
                   aria-label="Sorotan sebelumnya"
-                  className="w-7 h-7 rounded-lg border border-border-subtle bg-surface hover:bg-surface-raised text-editorial-muted hover:text-editorial-title flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-lg border border-border-subtle bg-surface hover:bg-surface-raised hover:border-border-medium text-editorial-muted hover:text-editorial-title flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.93]"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() =>
-                    selectSpotlight((activeSpotlightIdx + 1) % spotlightBooks.length)
+                    selectSpotlight((activeSpotlightIdx + 1) % spotlightBooks.length, 1)
                   }
                   aria-label="Sorotan berikutnya"
-                  className="w-7 h-7 rounded-lg border border-border-subtle bg-surface hover:bg-surface-raised text-editorial-muted hover:text-editorial-title flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-lg border border-border-subtle bg-surface hover:bg-surface-raised hover:border-border-medium text-editorial-muted hover:text-editorial-title flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.93]"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -554,22 +589,17 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 text-xs">
             {/* Format Segmented Control */}
-            <div className="lg:col-span-5 grid grid-cols-3 p-1 rounded-lg bg-surface border border-border-subtle">
-              {(['ALL', 'Manga', 'Light Novel'] as const).map((fmt) => (
-                <button
-                  key={fmt}
-                  type="button"
-                  onClick={() => setFormatFilter(fmt)}
-                  className={`py-1.5 text-center rounded-md transition-colors text-xs truncate ${
-                    formatFilter === fmt
-                      ? 'bg-accent text-accent-fg font-medium'
-                      : 'text-editorial-muted hover:text-editorial-title'
-                  }`}
-                >
-                  {fmt === 'ALL' ? 'Semua' : fmt}
-                </button>
-              ))}
-            </div>
+            <SegmentedTabs
+              ariaLabel="Filter format katalog"
+              value={formatFilter}
+              onChange={(fmt) => setFormatFilter(fmt)}
+              className="lg:col-span-5"
+              options={[
+                { value: 'ALL', label: 'Semua' },
+                { value: 'Manga', label: 'Manga' },
+                { value: 'Light Novel', label: 'Light Novel' },
+              ]}
+            />
 
             {/* Publisher / Status / Sort Dropdowns */}
             <div className="lg:col-span-7 grid grid-cols-3 gap-2">

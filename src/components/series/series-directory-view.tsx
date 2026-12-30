@@ -3,9 +3,11 @@
 import React, { useState, useMemo, useRef, useEffect, useDeferredValue } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CoverImage } from '../books/cover-image';
 import { Series } from '@/lib/types';
 import { useCollection } from '@/hooks/use-collection';
+import { EASE_OUT } from '@/lib/ease';
 import {
   loadPersistedViewState,
   savePersistedViewState,
@@ -81,6 +83,9 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
   >('ALL');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [activeFilterGroup, setActiveFilterGroup] = useState<string | null>(null);
+  const reduce = useReducedMotion();
+  const [portalMounted, setPortalMounted] = useState(false);
+  useEffect(() => setPortalMounted(true), []);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const hydratedRef = useRef(false);
   const suppressResetRef = useRef(false);
@@ -620,139 +625,167 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
       </div>
 
       {/* 3. Filter Sheet / Dialog */}
-      {isFilterOpen &&
+      {portalMounted &&
         createPortal(
-          <div
-            className="fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
-            onClick={() => {
-              setIsFilterOpen(false);
-              setActiveFilterGroup(null);
-            }}
-          >
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Filter Direktori Seri"
-              data-testid="series-filter-sheet"
-              className="w-full sm:max-w-md max-h-[85vh] overflow-hidden rounded-t-2xl sm:rounded-2xl lln-popover p-5 flex flex-col text-xs text-editorial-title lln-view-enter"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {activeGroupConfig ? (
-                <div
-                  data-testid={`filter-group-popup-${activeGroupConfig.id}`}
-                  className="flex flex-col h-full"
+          <AnimatePresence>
+            {isFilterOpen && (
+              <motion.div
+                key="series-filter-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: EASE_OUT }}
+                className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+                onClick={() => {
+                  setIsFilterOpen(false);
+                  setActiveFilterGroup(null);
+                }}
+              >
+                <motion.div
+                  key="series-filter-panel"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Filter Direktori Seri"
+                  data-testid="series-filter-sheet"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                  className="w-full sm:max-w-md max-h-[85vh] overflow-hidden rounded-t-2xl sm:rounded-2xl lln-popover p-5 flex flex-col text-xs text-editorial-title"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="flex items-center justify-between pb-3 border-b border-border-subtle mb-3">
-                    <button
-                      type="button"
-                      data-testid="filter-popup-back"
-                      onClick={() => setActiveFilterGroup(null)}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-editorial-muted hover:text-editorial-title py-1 px-2 rounded-lg hover:bg-surface-raised transition-colors"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span>Kembali</span>
-                    </button>
-                    <h3 className="text-sm font-semibold text-editorial-title">
-                      {activeGroupConfig.title}
-                    </h3>
-                    <div className="w-16" />
-                  </div>
-
-                  <div className="space-y-1 max-h-[60vh] overflow-y-auto py-1">
-                    {activeGroupConfig.options.map((opt) => {
-                      const selected = opt.value === activeGroupConfig.currentValue;
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          data-testid={`filter-option-${activeGroupConfig.id}-${opt.value}`}
-                          onClick={() => {
-                            activeGroupConfig.setter(opt.value);
-                            setActiveFilterGroup(null);
-                          }}
-                          className={`w-full flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors ${
-                            selected
-                              ? 'bg-surface-raised text-editorial-title font-medium border border-border-medium'
-                              : 'text-editorial-body hover:bg-surface-raised/60 hover:text-editorial-title border border-transparent'
-                          }`}
-                        >
-                          <span>{opt.label}</span>
-                          {selected && <Check className="w-4 h-4 text-editorial-title shrink-0" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-                    <div className="flex items-center gap-2">
-                      <SlidersHorizontal className="h-4 w-4 text-editorial-muted" />
-                      <h2 className="text-base font-semibold text-editorial-title">
-                        Filter Direktori Seri
-                      </h2>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setIsFilterOpen(false)}
-                      className="w-8 h-8 rounded-lg flex items-center justify-center text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
-                      aria-label="Tutup filter"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  <div className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-surface overflow-hidden">
-                    {filterGroups.map((group) => (
-                      <button
-                        key={group.id}
-                        type="button"
-                        data-testid={`filter-group-row-${group.id}`}
-                        onClick={() => setActiveFilterGroup(group.id)}
-                        className="w-full flex items-center justify-between gap-4 px-4 py-3 text-left hover:bg-surface-raised transition-colors"
+                  <AnimatePresence mode="wait" initial={false}>
+                    {activeGroupConfig ? (
+                      <motion.div
+                        key={`group-${activeGroupConfig.id}`}
+                        data-testid={`filter-group-popup-${activeGroupConfig.id}`}
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, x: 14 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, x: 14 }}
+                        transition={{ duration: 0.16, ease: EASE_OUT }}
+                        className="flex flex-col h-full"
                       >
-                        <span className="text-sm font-medium text-editorial-title">
-                          {group.label}
-                        </span>
-                        <span className="inline-flex items-center gap-2 text-xs font-mono text-editorial-muted min-w-0">
-                          <span
-                            className={`truncate max-w-[170px] ${
-                              group.isNonDefault ? 'text-editorial-title font-medium' : ''
+                        <div className="flex items-center justify-between pb-3 border-b border-border-subtle mb-3">
+                          <button
+                            type="button"
+                            data-testid="filter-popup-back"
+                            onClick={() => setActiveFilterGroup(null)}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-editorial-muted hover:text-editorial-title py-1 px-2 rounded-lg hover:bg-surface-raised transition-colors"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                            <span>Kembali</span>
+                          </button>
+                          <h3 className="text-sm font-semibold text-editorial-title">
+                            {activeGroupConfig.title}
+                          </h3>
+                          <div className="w-16" />
+                        </div>
+
+                        <div className="space-y-1 max-h-[60vh] overflow-y-auto py-1">
+                          {activeGroupConfig.options.map((opt) => {
+                            const selected = opt.value === activeGroupConfig.currentValue;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                data-testid={`filter-option-${activeGroupConfig.id}-${opt.value}`}
+                                onClick={() => {
+                                  activeGroupConfig.setter(opt.value);
+                                  setActiveFilterGroup(null);
+                                }}
+                                className={`w-full flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors ${
+                                  selected
+                                    ? 'bg-surface-raised text-editorial-title font-medium border border-border-medium'
+                                    : 'text-editorial-body hover:bg-surface-raised/60 hover:text-editorial-title border border-transparent'
+                                }`}
+                              >
+                                <span>{opt.label}</span>
+                                {selected && <Check className="w-4 h-4 text-editorial-title shrink-0" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="group-root"
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, x: -14 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, x: -14 }}
+                        transition={{ duration: 0.16, ease: EASE_OUT }}
+                        className="flex flex-col gap-4"
+                      >
+                        <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
+                          <div className="flex items-center gap-2">
+                            <SlidersHorizontal className="h-4 w-4 text-editorial-muted" />
+                            <h2 className="text-base font-semibold text-editorial-title">
+                              Filter Direktori Seri
+                            </h2>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setIsFilterOpen(false)}
+                            className="w-8 h-8 rounded-lg flex items-center justify-center text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
+                            aria-label="Tutup filter"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <div className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-surface overflow-hidden">
+                          {filterGroups.map((group) => (
+                            <button
+                              key={group.id}
+                              type="button"
+                              data-testid={`filter-group-row-${group.id}`}
+                              onClick={() => setActiveFilterGroup(group.id)}
+                              className="w-full flex items-center justify-between gap-4 px-4 py-3 text-left hover:bg-surface-raised transition-colors"
+                            >
+                              <span className="text-sm font-medium text-editorial-title">
+                                {group.label}
+                              </span>
+                              <span className="inline-flex items-center gap-2 text-xs font-mono text-editorial-muted min-w-0">
+                                <span
+                                  className={`truncate max-w-[170px] ${
+                                    group.isNonDefault ? 'text-editorial-title font-medium' : ''
+                                  }`}
+                                >
+                                  {group.currentValueLabel}
+                                </span>
+                                <ChevronRight className="w-4 h-4 text-editorial-faint shrink-0" />
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="pt-3 border-t border-border-subtle flex items-center justify-between gap-3">
+                          <button
+                            type="button"
+                            onClick={resetFilters}
+                            disabled={activeFilterCount === 0}
+                            className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors ${
+                              activeFilterCount === 0
+                                ? 'text-editorial-faint cursor-not-allowed opacity-50'
+                                : 'text-editorial-muted hover:text-editorial-title bg-surface hover:bg-surface-raised border border-border-subtle'
                             }`}
                           >
-                            {group.currentValueLabel}
-                          </span>
-                          <ChevronRight className="w-4 h-4 text-editorial-faint shrink-0" />
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="pt-3 border-t border-border-subtle flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={resetFilters}
-                      disabled={activeFilterCount === 0}
-                      className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors ${
-                        activeFilterCount === 0
-                          ? 'text-editorial-faint cursor-not-allowed opacity-50'
-                          : 'text-editorial-muted hover:text-editorial-title bg-surface hover:bg-surface-raised border border-border-subtle'
-                      }`}
-                    >
-                      Reset
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIsFilterOpen(false)}
-                      className="rounded-lg bg-accent text-accent-fg font-semibold px-5 py-2 text-xs hover:opacity-90 transition-opacity"
-                    >
-                      Selesai
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>,
+                            Reset
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setIsFilterOpen(false)}
+                            className="rounded-lg bg-accent text-accent-fg font-semibold px-5 py-2 text-xs hover:opacity-90 active:scale-[0.97] transition-[opacity,transform]"
+                          >
+                            Selesai
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
           document.body,
         )}
 

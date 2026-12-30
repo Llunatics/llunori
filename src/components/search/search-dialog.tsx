@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   BookOpen,
   Calendar,
@@ -17,6 +18,7 @@ import {
 import { getAllBooks } from '@/lib/catalog-service';
 import { getUnifiedSeries } from '@/lib/kki-service';
 import { formatRupiah } from '@/lib/formatters';
+import { EASE_OUT } from '@/lib/ease';
 
 interface SearchDialogProps {
   isOpen: boolean;
@@ -85,9 +87,17 @@ const NAV_ROWS: SearchRow[] = [
   },
 ];
 
+const ROW_SPRING = {
+  type: 'spring' as const,
+  stiffness: 480,
+  damping: 36,
+  mass: 0.65,
+};
+
 export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
   const router = useRouter();
   const inputId = useId();
+  const reduce = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -97,10 +107,11 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
 
   useEffect(() => {
     if (!isOpen) return;
-    inputRef.current?.focus();
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 20);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
     };
   }, [isOpen]);
@@ -209,8 +220,6 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
     return Array.from(map.entries());
   }, [rows]);
 
-  if (!isOpen) return null;
-
   const runRow = (row: SearchRow) => {
     onClose();
     if (row.action) {
@@ -241,120 +250,141 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Pencarian Llunori"
-      className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 md:pt-20"
-    >
-      <div
-        className="fixed inset-0 bg-black/75"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 w-full max-w-xl rounded-xl lln-popover overflow-hidden lln-view-enter">
-        {/* Search input row */}
-        <div className="flex items-center gap-2.5 px-3.5 h-12 border-b border-border-subtle">
-          <Search className="w-4 h-4 text-editorial-muted shrink-0" />
-          <label htmlFor={inputId} className="sr-only">
-            Cari judul, seri, pengarang, atau ISBN
-          </label>
-          <input
-            ref={inputRef}
-            id={inputId}
-            type="text"
-            role="combobox"
-            aria-expanded="true"
-            aria-controls={`${inputId}-list`}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Cari judul komik, seri, pengarang, ISBN…"
-            autoComplete="off"
-            className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-editorial-title placeholder:text-editorial-faint focus:outline-none"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => {
-                setQuery('');
-                inputRef.current?.focus();
-              }}
-              aria-label="Hapus pencarian"
-              className="p-1 rounded-md text-editorial-muted hover:text-editorial-title hover:bg-surface-raised"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-2 py-1 rounded-md border border-border-subtle text-[11px] font-mono text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
-          >
-            Esc
-          </button>
-        </div>
-
-        {/* Results */}
+    <AnimatePresence>
+      {isOpen && (
         <div
-          id={`${inputId}-list`}
-          role="listbox"
-          className="max-h-[60vh] sm:max-h-[380px] overflow-y-auto p-1.5"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pencarian Llunori"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 md:pt-20"
         >
-          {grouped.map(([group, entries]) => (
-            <div key={group} className="py-1">
-              <div className="px-2.5 py-1 text-[11px] font-mono text-editorial-faint">
-                {group}
-              </div>
-              {entries.map(({ row, index }) => {
-                const isActive = index === activeIndex;
-                return (
-                  <button
-                    key={row.id}
-                    type="button"
-                    role="option"
-                    aria-selected={isActive}
-                    onMouseEnter={() => setActiveIndex(index)}
-                    onClick={() => runRow(row)}
-                    className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors ${
-                      isActive
-                        ? 'bg-surface-raised text-editorial-title'
-                        : 'text-editorial-body hover:bg-surface-raised/60'
-                    }`}
-                  >
-                    <span
-                      className={`shrink-0 ${
-                        row.destructive
-                          ? 'text-danger'
-                          : isActive
-                            ? 'text-editorial-title'
-                            : 'text-editorial-muted'
-                      }`}
-                    >
-                      {row.icon}
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span
-                        className={`block text-[13px] truncate ${
-                          row.destructive ? 'text-danger' : 'text-editorial-title font-medium'
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: EASE_OUT }}
+            className="fixed inset-0 bg-black/70 backdrop-blur-[2px]"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+
+          <motion.div
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+            className="relative z-10 w-full max-w-xl rounded-xl lln-popover overflow-hidden"
+          >
+            {/* Search input row */}
+            <div className="flex items-center gap-2.5 px-3.5 h-12 border-b border-border-subtle">
+              <Search className="w-4 h-4 text-editorial-muted shrink-0" />
+              <label htmlFor={inputId} className="sr-only">
+                Cari judul, seri, pengarang, atau ISBN
+              </label>
+              <input
+                ref={inputRef}
+                id={inputId}
+                type="text"
+                role="combobox"
+                aria-expanded="true"
+                aria-controls={`${inputId}-list`}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Cari judul komik, seri, pengarang, ISBN…"
+                autoComplete="off"
+                className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-editorial-title placeholder:text-editorial-faint focus:outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                  aria-label="Hapus pencarian"
+                  className="p-1 rounded-md text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-2 py-1 rounded-md border border-border-subtle text-[11px] font-mono text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
+              >
+                Esc
+              </button>
+            </div>
+
+            {/* Results */}
+            <motion.div
+              layoutRoot
+              id={`${inputId}-list`}
+              role="listbox"
+              className="max-h-[60vh] sm:max-h-[380px] overflow-y-auto p-1.5"
+            >
+              {grouped.map(([group, entries]) => (
+                <div key={group} className="py-1">
+                  <div className="px-2.5 py-1 text-[11px] font-mono text-editorial-faint">
+                    {group}
+                  </div>
+                  {entries.map(({ row, index }) => {
+                    const isActive = index === activeIndex;
+                    return (
+                      <button
+                        key={row.id}
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        onMouseEnter={() => setActiveIndex(index)}
+                        onClick={() => runRow(row)}
+                        className={`relative w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors duration-150 ${
+                          isActive ? 'text-editorial-title' : 'text-editorial-body'
                         }`}
                       >
-                        {row.label}
-                      </span>
-                      {row.meta && (
-                        <span className="block text-[11px] font-mono text-editorial-muted truncate">
-                          {row.meta}
+                        {isActive && (
+                          <motion.span
+                            layoutId="lln-search-active-row"
+                            aria-hidden="true"
+                            transition={reduce ? { duration: 0.01 } : ROW_SPRING}
+                            className="absolute inset-0 -z-10 rounded-lg bg-surface-raised"
+                          />
+                        )}
+                        <span
+                          className={`relative z-10 shrink-0 transition-colors ${
+                            row.destructive
+                              ? 'text-danger'
+                              : isActive
+                                ? 'text-editorial-title'
+                                : 'text-editorial-muted'
+                          }`}
+                        >
+                          {row.icon}
                         </span>
-                      )}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          ))}
+                        <span className="relative z-10 flex-1 min-w-0">
+                          <span
+                            className={`block text-[13px] truncate ${
+                              row.destructive ? 'text-danger' : 'text-editorial-title font-medium'
+                            }`}
+                          >
+                            {row.label}
+                          </span>
+                          {row.meta && (
+                            <span className="block text-[11px] font-mono text-editorial-muted truncate">
+                              {row.meta}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </motion.div>
+          </motion.div>
         </div>
-      </div>
-    </div>
+      )}
+    </AnimatePresence>
   );
 }

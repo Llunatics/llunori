@@ -2,7 +2,10 @@
 
 import { useState, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronDown, Check, Download, Layers, ArrowUpDown } from 'lucide-react';
+import { SegmentedTabs } from '@/components/motion/segmented-tabs';
+import { EASE_OUT } from '@/lib/ease';
 import {
   RadarCard,
   type AnnouncementView,
@@ -49,6 +52,7 @@ export function RadarList({
   const [sortKey, setSortKey] = useState<SortKey>('expectedDate');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [exportSaved, setExportSaved] = useState(false);
+  const reduce = useReducedMotion();
 
   const selectedPublisherLabel =
     PUBLISHER_OPTIONS.find((opt) => opt.value === selectedPublisher)?.label || 'Semua';
@@ -162,18 +166,24 @@ export function RadarList({
         </p>
 
         <div className="flex flex-wrap items-center gap-2 ml-auto">
-          <button
-            type="button"
-            onClick={() => setShowTable((v) => !v)}
-            className="h-9 px-3 rounded-lg border border-border-subtle bg-surface hover:bg-surface-raised text-xs font-mono text-editorial-muted hover:text-editorial-title transition-colors"
-          >
-            {showTable ? 'Lihat Kartu' : 'Lihat Tabel'}
-          </button>
+          <SegmentedTabs
+            ariaLabel="Mode tampilan radar"
+            variant="surface"
+            layout="inline"
+            value={showTable ? 'table' : 'cards'}
+            onChange={(mode) => setShowTable(mode === 'table')}
+            className="h-9 p-0.5"
+            buttonClassName="h-full px-3 py-0 font-mono text-xs"
+            options={[
+              { value: 'cards', label: 'Kartu' },
+              { value: 'table', label: 'Tabel' },
+            ]}
+          />
 
           <button
             type="button"
             onClick={handleExport}
-            className="h-9 px-3 rounded-lg border border-border-subtle bg-surface hover:bg-surface-raised text-xs font-mono text-editorial-muted hover:text-editorial-title inline-flex items-center gap-1.5 transition-colors"
+            className="h-9 px-3 rounded-lg border border-border-subtle bg-surface hover:bg-surface-raised text-xs font-mono text-editorial-muted hover:text-editorial-title inline-flex items-center gap-1.5 transition-[background-color,color,transform] active:scale-[0.97]"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{exportSaved ? 'Tersimpan' : 'Ekspor JSON'}</span>
@@ -187,31 +197,38 @@ export function RadarList({
               aria-haspopup="listbox"
               aria-expanded={isPubPopupOpen}
               onClick={() => setIsPubPopupOpen((v) => !v)}
-              className="h-9 inline-flex items-center gap-2 rounded-lg bg-surface hover:bg-surface-raised border border-border-medium px-3 text-xs font-medium text-editorial-title transition-colors"
+              className="h-9 inline-flex items-center gap-2 rounded-lg bg-surface hover:bg-surface-raised border border-border-medium px-3 text-xs font-medium text-editorial-title transition-[background-color,transform] active:scale-[0.97]"
             >
               <span className="text-editorial-muted font-normal">Penerbit:</span>
               <span>{selectedPublisherLabel}</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-editorial-muted transition-transform duration-150 ${
+                className={`w-3.5 h-3.5 text-editorial-muted transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isPubPopupOpen ? 'rotate-180' : ''
                 }`}
               />
             </button>
 
-            {isPubPopupOpen && (
-              <>
-                {createPortal(
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setIsPubPopupOpen(false)}
-                    aria-hidden="true"
-                  />,
-                  document.body,
-                )}
+            {isPubPopupOpen &&
+              createPortal(
                 <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setIsPubPopupOpen(false)}
+                  aria-hidden="true"
+                />,
+                document.body,
+              )}
+
+            <AnimatePresence>
+              {isPubPopupOpen && (
+                <motion.div
+                  key="radar-pub-popup"
                   role="listbox"
                   data-testid="radar-publisher-popup"
-                  className="absolute right-0 top-full mt-2 z-50 w-52 rounded-xl lln-popover p-1.5 space-y-0.5 lln-view-enter"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -4 }}
+                  transition={{ duration: 0.16, ease: EASE_OUT }}
+                  className="absolute right-0 top-full mt-2 z-50 w-52 rounded-xl lln-popover p-1.5 space-y-0.5 origin-top-right"
                 >
                   {PUBLISHER_OPTIONS.map((opt) => {
                     const activeOpt = selectedPublisher === opt.value;
@@ -237,15 +254,23 @@ export function RadarList({
                       </button>
                     );
                   })}
-                </div>
-              </>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>
 
       {/* 3. Main Content: Card Grid or Compact Sortable Table */}
-      {showTable ? (
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={showTable ? 'radar-table' : 'radar-cards'}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+          transition={{ duration: reduce ? 0.12 : 0.2, ease: EASE_OUT }}
+        >
+          {showTable ? (
         tableRows.length === 0 ? (
           <div className="py-16 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
             <Layers className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
@@ -376,6 +401,8 @@ export function RadarList({
           </button>
         </div>
       )}
+        </motion.div>
+      </AnimatePresence>
 
       {/* 4. Graduated Section */}
       {visibleGraduated.length > 0 && !showTable && (
@@ -407,13 +434,15 @@ export function RadarList({
               {showStale ? 'Ringkas ↑' : `Lihat (${stale.length}) ↓`}
             </span>
           </button>
-          {showStale && (
-            <div className="p-4 sm:p-5 border-t border-border-subtle grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-              {visibleStale.map((v) => (
-                <RadarCard key={v.announcement.id} item={v.announcement} view={v} />
-              ))}
+          <div className="lln-collapse" data-open={showStale ? 'true' : 'false'}>
+            <div className="lln-collapse-inner">
+              <div className="p-4 sm:p-5 border-t border-border-subtle grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+                {visibleStale.map((v) => (
+                  <RadarCard key={v.announcement.id} item={v.announcement} view={v} />
+                ))}
+              </div>
             </div>
-          )}
+          </div>
         </section>
       )}
     </div>
