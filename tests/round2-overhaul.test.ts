@@ -42,7 +42,7 @@ function seriesExists(catalog: CatalogShape, seriesId: string): boolean {
   return catalog.series.some((s) => s.id === seriesId);
 }
 
-/** Protected groupings: seriesId -> exact book count (measured 2026-11-10). */
+/** Protected groupings: seriesId -> exact book count (updated after 2026-12-28 origin/main catalog sync). */
 const PROTECTED_SERIES: Record<string, number> = {
   'ser_naruto-bind-up': 30,
   'ser_naruto': 1,
@@ -50,10 +50,10 @@ const PROTECTED_SERIES: Record<string, number> = {
   'ser_classroom-of-the-elite-manga': 8,
   'ser_classroom-of-the-elite-2nd-year-ln': 4,
   'ser_classroom-of-the-elite-2nd-year-manga': 4,
-  'ser_detektif-conan': 9,
-  'ser_detektif-conan-premium': 27,
+  'ser_detektif-conan': 8,
+  'ser_detektif-conan-premium': 28,
   'ser_detektif-conan-zero-the-enforcer': 2,
-  'ser_bungo-stray-dogs': 22,
+  'ser_bungo-stray-dogs': 23,
 };
 
 describe('Block 10: protected catalog groupings stay intact', () => {

@@ -187,6 +187,9 @@ export interface KkiEnrichment {
   volumesJp?: string | null;
   statusJp?: string | null;
   mangaupdatesUrl?: string | null;
+  muCover?: string | null;
+  muDescriptionEn?: string | null;
+  muDescriptionId?: string | null;
   priceMin?: string | null;
   priceMax?: string | null;
   paperType?: string | null;

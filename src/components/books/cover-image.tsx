@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 
 interface CoverImageProps {
   src?: string | null;
+  fallbackSrc?: string | null;
   alt: string;
   width: number;
   height: number;
@@ -39,8 +40,18 @@ function extractInitials(title: string): string {
     .toUpperCase();
 }
 
+/**
+ * Reliable cover image component:
+ * - Never kills below-the-fold `loading="lazy"` images with a premature mount
+ *   timer or an eager `complete && naturalWidth === 0` failure check.
+ * - Keeps the <img> visible (`opacity-100`) so hydration races never trap a
+ *   loaded cover invisible behind an infinite skeleton.
+ * - Supports a secondary `fallbackSrc` (e.g. series/MangaUpdates cover) before
+ *   rendering a clean typographic initials fallback.
+ */
 export function CoverImage({
   src,
+  fallbackSrc,
   alt,
   width,
   height,
@@ -49,38 +60,49 @@ export function CoverImage({
   compact,
   imgClassName = 'w-full h-full object-cover',
 }: CoverImageProps) {
-  const normalizedSrc = sanitizeSrc(src);
+  const primarySrc = sanitizeSrc(src);
+  const secondarySrc = sanitizeSrc(fallbackSrc);
   const isCompact = compact ?? width <= 64;
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const [stage, setStage] = useState<'primary' | 'secondary' | 'failed'>(() =>
+    primarySrc ? 'primary' : secondarySrc ? 'secondary' : 'failed',
+  );
   const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
 
+  const activeSrc =
+    stage === 'primary' ? primarySrc : stage === 'secondary' ? secondarySrc : undefined;
+
+  // Reset state whenever src or fallbackSrc changes
   useEffect(() => {
     setLoaded(false);
-    setFailed(false);
+    setStage(primarySrc ? 'primary' : secondarySrc ? 'secondary' : 'failed');
+  }, [primarySrc, secondarySrc]);
 
-    const el = imgRef.current;
-    if (el && el.complete) {
-      if (el.naturalWidth > 0) {
-        setLoaded(true);
-        return;
-      }
-      setFailed(true);
-      return;
+  // Synchronously detect already-cached images without falsely failing un-fetched lazy images
+  const handleImgRef = useCallback((el: HTMLImageElement | null) => {
+    imgRef.current = el;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
     }
+  }, []);
 
-    if (!normalizedSrc) return;
-    const timer = setTimeout(() => {
-      setLoaded((prevLoaded) => {
-        if (!prevLoaded) setFailed(true);
-        return prevLoaded;
-      });
-    }, 9000);
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [activeSrc]);
 
-    return () => clearTimeout(timer);
-  }, [normalizedSrc]);
+  const handleError = () => {
+    if (stage === 'primary' && secondarySrc && secondarySrc !== primarySrc) {
+      setLoaded(false);
+      setStage('secondary');
+    } else {
+      setStage('failed');
+    }
+  };
 
-  if (!normalizedSrc || failed) {
+  if (!activeSrc || stage === 'failed') {
     const initials = extractInitials(alt);
     if (isCompact) {
       return (
@@ -108,8 +130,8 @@ export function CoverImage({
     <div className="relative w-full h-full overflow-hidden bg-surface-sunken">
       {!loaded && <div aria-hidden="true" className="absolute inset-0 cover-skeleton-flat" />}
       <Image
-        ref={imgRef}
-        src={normalizedSrc}
+        ref={handleImgRef}
+        src={activeSrc}
         alt={alt}
         width={width}
         height={height}
@@ -119,9 +141,9 @@ export function CoverImage({
         decoding="async"
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
+        onError={handleError}
         data-loaded={loaded ? 'true' : 'false'}
-        className={`${imgClassName} nuv-cover-img`}
+        className={`${imgClassName} relative z-[1] opacity-100 brightness-100`}
       />
     </div>
   );

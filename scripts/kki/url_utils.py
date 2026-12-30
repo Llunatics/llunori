@@ -6,9 +6,13 @@ in the MangaUpdates column for "Api Kehidupan") and blocks non-MU domains from
 being scraped by the MangaUpdates parser.
 """
 
+import re
 import urllib.parse
 
 MU_ALLOWED_HOSTS = {"www.mangaupdates.com", "mangaupdates.com", "Baka-Updates"}
+
+_MU_BASE36_RE = re.compile(r"/series/([0-9a-z]{5,12})(?:/|$|\?)", re.IGNORECASE)
+_MU_QUERY_ID_RE = re.compile(r"(?:^|&)id=(\d+)(?:&|$)")
 
 
 def sanitize_http_url(raw: str | None, allowed_hosts: set[str] | None = None) -> str | None:
@@ -48,3 +52,29 @@ def sanitize_mu_url(raw: str | None) -> str | None:
     if "/series/" not in url and "id=" not in url:
         return None
     return url
+
+
+def extract_mu_series_id(raw: str | None) -> int | None:
+    """
+    Extract the numeric MangaUpdates API v1 series_id from either:
+    - Modern URL: https://www.mangaupdates.com/series/<base36_id>/<slug>
+    - Legacy URL: https://www.mangaupdates.com/series.html?id=<numeric_id>
+    """
+    url = sanitize_mu_url(raw)
+    if not url:
+        return None
+    parsed = urllib.parse.urlsplit(url)
+    m_q = _MU_QUERY_ID_RE.search(parsed.query or "")
+    if m_q:
+        try:
+            return int(m_q.group(1))
+        except ValueError:
+            return None
+    m_p = _MU_BASE36_RE.search(parsed.path or "")
+    if m_p:
+        token = m_p.group(1)
+        try:
+            return int(token, 36)
+        except ValueError:
+            return None
+    return None

@@ -1,11 +1,13 @@
 import domainRules from '@/data/domain-rules.json';
 import listingData from '@/data/catalog-listing.json';
-import { Book, Series, Publisher, CatalogData } from './types';
+import enrichmentData from '@/data/kki-enrichment.json';
+import { Book, Series, Publisher, CatalogData, KkiEnrichment } from './types';
 import { getRelatedReleases as getRelatedReleasesInternal, getYouMayAlsoLike as getYouMayAlsoLikeInternal } from './data/recommendation-service';
 import { groupBindUpBooks, BindUpSeriesGroup, normalizeBindUpSeriesName } from './data/bind-up';
 
 // Listing data (lightweight, no synopsis/heavy fields) — used for grids, cards, search
 const listing = listingData as unknown as CatalogData;
+const kkiEnrichmentMap = enrichmentData as unknown as Record<string, KkiEnrichment>;
 
 // Verified non-manga/non-LN fragments (mirrors KNOWN_NON_MANGA_SERIES in
 // scripts/auto-sync-catalog.py and src/lib/data/classifier.ts). Last line
@@ -14,7 +16,7 @@ const listing = listingData as unknown as CatalogData;
 const KNOWN_NON_MANGA_FRAGMENTS = domainRules.classification.knownNonMangaFragments;
 
 // Filter out any quarantined or non-manga/non-LN items from public catalog
-const publicBooks: Book[] = (listing.books || []).filter((b) => {
+const rawPublicBooks: Book[] = (listing.books || []).filter((b) => {
   const cat = b.category;
   if (cat !== 'Manga' && cat !== 'Light Novel') return false;
   if (!['pub_elex', 'pub_mnc', 'pub_pgi'].includes(b.publisherId)) return false;
@@ -24,10 +26,41 @@ const publicBooks: Book[] = (listing.books || []).filter((b) => {
   return true;
 });
 
-const publicSeries: Series[] = (listing.series || []).filter((s) => {
+const rawPublicSeries: Series[] = (listing.series || []).filter((s) => {
   if (s.type !== 'MANGA' && s.type !== 'LIGHT_NOVEL') return false;
   if (s.publisherId === 'pub_gramedia_catalog' || s.publisherName === 'Penerbit Resmi') return false;
   return true;
+});
+
+// Non-destructive cover fallback map:
+// Series cover -> MangaUpdates cover (via KKI enrichment) -> first book cover in the series.
+const firstBookCoverBySeries = new Map<string, string>();
+for (const b of rawPublicBooks) {
+  const cov = b.coverImage?.trim();
+  if (cov && b.seriesId && !firstBookCoverBySeries.has(b.seriesId)) {
+    firstBookCoverBySeries.set(b.seriesId, cov);
+  }
+}
+
+const resolvedSeriesCover = new Map<string, string>();
+const publicSeries: Series[] = rawPublicSeries.map((s) => {
+  const existing = s.coverImage?.trim();
+  const muCov = kkiEnrichmentMap[s.id]?.muCover?.trim();
+  const bookCov = firstBookCoverBySeries.get(s.id);
+  const cover = existing || muCov || bookCov || undefined;
+  if (cover) resolvedSeriesCover.set(s.id, cover);
+  return cover && cover !== s.coverImage ? { ...s, coverImage: cover } : s;
+});
+
+const publicBooks: Book[] = rawPublicBooks.map((b) => {
+  const existing = b.coverImage?.trim();
+  if (existing) return b;
+  const sid = b.seriesId || '';
+  const fallback =
+    (sid ? resolvedSeriesCover.get(sid) : undefined) ||
+    (sid ? kkiEnrichmentMap[sid]?.muCover?.trim() : undefined) ||
+    undefined;
+  return fallback ? { ...b, coverImage: fallback } : b;
 });
 
 export function getAllBooks(): Book[] {

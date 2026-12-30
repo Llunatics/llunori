@@ -61,6 +61,7 @@ export function ArchiveSeriesDetail({ series }: ArchiveSeriesDetailProps) {
               {cover ? (
                 <CoverImage
                   src={cover}
+                  fallbackSrc={entry?.pranalaCover}
                   alt={series.name}
                   width={208}
                   height={312}

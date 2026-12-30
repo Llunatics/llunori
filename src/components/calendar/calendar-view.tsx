@@ -29,17 +29,59 @@ function todayKey(): string {
   return toKey(n.getFullYear(), n.getMonth(), n.getDate());
 }
 
-/** Nearest date (preferring future) that has releases, for the initial selection. */
+/**
+ * Nearest release day for initial selection and "Hari ini":
+ * 1. Exact today if today has releases.
+ * 2. Nearest upcoming release inside the current month, else most recent
+ *    release inside the current month (prevents jumping into a nearly-empty
+ *    next month on the last days of a busy current month).
+ * 3. Nearest upcoming release overall, else most recent past release overall.
+ */
 function nearestReleaseDay(datedByDay: Map<string, Book[]>): string {
   const t = todayKey();
   if (datedByDay.has(t)) return t;
+
+  const currentMonthPrefix = t.slice(0, 8); // "YYYY-MM-"
+  let monthFuture: string | null = null;
+  let monthPast: string | null = null;
   let future: string | null = null;
   let past: string | null = null;
+
   for (const k of datedByDay.keys()) {
+    if (k.startsWith(currentMonthPrefix)) {
+      if (k > t && (monthFuture === null || k < monthFuture)) monthFuture = k;
+      if (k < t && (monthPast === null || k > monthPast)) monthPast = k;
+    }
     if (k > t && (future === null || k < future)) future = k;
     if (k < t && (past === null || k > past)) past = k;
   }
-  return future ?? past ?? t;
+
+  return monthFuture ?? monthPast ?? future ?? past ?? t;
+}
+
+/** Pick the best release day inside a specific (year, month), if any exists. */
+function bestReleaseDayInMonth(
+  datedByDay: Map<string, Book[]>,
+  year: number,
+  month: number,
+): string | null {
+  const prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
+  const t = todayKey();
+  let firstDay: string | null = null;
+  let upcomingDay: string | null = null;
+  let lastPastDay: string | null = null;
+
+  for (const k of datedByDay.keys()) {
+    if (!k.startsWith(prefix)) continue;
+    if (firstDay === null || k < firstDay) firstDay = k;
+    if (k >= t && (upcomingDay === null || k < upcomingDay)) upcomingDay = k;
+    if (k < t && (lastPastDay === null || k > lastPastDay)) lastPastDay = k;
+  }
+
+  if (t.startsWith(prefix)) {
+    return upcomingDay ?? lastPastDay ?? firstDay;
+  }
+  return firstDay;
 }
 
 export function CalendarView({ books, publishers }: CalendarViewProps) {
@@ -76,12 +118,13 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
     if (prevDatedByDayRef.current === datedByDay) return;
     prevDatedByDayRef.current = datedByDay;
     if (!datedByDay.has(selected)) {
-      const nextDay = nearestReleaseDay(datedByDay);
+      const sameMonth = bestReleaseDayInMonth(datedByDay, viewYear, viewMonth);
+      const nextDay = sameMonth ?? nearestReleaseDay(datedByDay);
       setSelected(nextDay);
       setViewYear(Number(nextDay.slice(0, 4)));
       setViewMonth(Number(nextDay.slice(5, 7)) - 1);
     }
-  }, [datedByDay, selected]);
+  }, [datedByDay, selected, viewYear, viewMonth]);
 
   const selectedBooks = datedByDay.get(selected) ?? [];
 
@@ -107,16 +150,28 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
   const goMonth = (delta: number) => {
     setMonthDir(delta >= 0 ? 1 : -1);
     const d = new Date(viewYear, viewMonth + delta, 1);
-    setViewYear(d.getFullYear());
-    setViewMonth(d.getMonth());
+    const nextYear = d.getFullYear();
+    const nextMonth = d.getMonth();
+    setViewYear(nextYear);
+    setViewMonth(nextMonth);
+    const match = bestReleaseDayInMonth(datedByDay, nextYear, nextMonth);
+    if (match) {
+      setSelected(match);
+    } else {
+      setSelected(toKey(nextYear, nextMonth, 1));
+    }
   };
 
   const goToday = () => {
-    const n = new Date();
-    setViewYear(n.getFullYear());
-    setViewMonth(n.getMonth());
-    const t = todayKey();
-    setSelected(datedByDay.has(t) ? t : nearestReleaseDay(datedByDay));
+    const nextDay = nearestReleaseDay(datedByDay);
+    const targetYear = Number(nextDay.slice(0, 4));
+    const targetMonth = Number(nextDay.slice(5, 7)) - 1;
+    const currentIndex = viewYear * 12 + viewMonth;
+    const targetIndex = targetYear * 12 + targetMonth;
+    setMonthDir(targetIndex >= currentIndex ? 1 : -1);
+    setViewYear(targetYear);
+    setViewMonth(targetMonth);
+    setSelected(nextDay);
   };
 
   const tKey = todayKey();

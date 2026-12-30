@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
 """
-Cover-only MangaUpdates bulk fetch for KKI archive entries.
+Cover + description MangaUpdates bulk fetch for KKI archive entries via
+the official MangaUpdates REST API v1 (https://api.mangaupdates.com/v1/series/{id}).
 
-Fixes:
-1. Validates URLs via sanitize_mu_url() and puts urllib.request.Request inside try/except.
-2. Skips entries already marked "blocked", "fetch-failed", "parse-empty", or "invalid-url"
-   unless --retry-blocked is passed.
-3. Exits with code 0 on 429 circuit-break (logging a warning) so sync-kki.py
-   always proceeds to pranala_cover.py.
+Upgraded from HTML scraping (which suffered 100% 429 blocks) to the public
+API v1 while preserving CLI compatibility with scripts/sync-kki.py.
 """
 
 import argparse
 import json
-import re
 import sys
 import threading
 import time
-import urllib.request
-import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -26,37 +20,11 @@ KKI_DIR = REPO / "scripts" / "kki"
 ARCHIVE_JSON = REPO / "src" / "data" / "kki-archive.json"
 
 sys.path.insert(0, str(KKI_DIR))
-from url_utils import sanitize_mu_url
-
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
-
-IMG_RE = re.compile(r'<img[^>]+src="(https://cdn\.mangaupdates\.com[^"]+)"')
-IMG_ANY_RE = re.compile(r'(https://cdn\.mangaupdates\.com/image[s]?/[^"\\\s]+)')
+from url_utils import sanitize_mu_url, extract_mu_series_id
+from mu_enrich import fetch_mu_api
 
 stop_event = threading.Event()
 save_lock = threading.Lock()
-
-
-def fetch_cover(url: str, timeout: int = 25) -> str | None:
-    try:
-        req = urllib.request.Request(url, headers={
-            "User-Agent": UA,
-            "Accept": "text/html,application/xhtml+xml",
-            "Accept-Language": "en-US,en;q=0.9",
-        })
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status != 200:
-                return None
-            html = resp.read(400_000).decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as e:
-        if e.code == 429:
-            return "BLOCKED"
-        return None
-    except Exception:
-        return None
-    m = IMG_RE.search(html) or IMG_ANY_RE.search(html)
-    return m.group(1) if m else None
 
 
 def main() -> int:
@@ -64,15 +32,22 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--retry-blocked", action="store_true")
-    ap.add_argument("--workers", type=int, default=1)
-    ap.add_argument("--delay", type=float, default=3.0)
+    ap.add_argument("--retry-failed", action="store_true")
+    ap.add_argument("--fill-descriptions", action="store_true",
+                    help="Also fetch entries that have a pranalaCover but still lack MU cover/description")
+    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--delay", type=float, default=0.35)
     args = ap.parse_args()
 
     entries = json.load(open(ARCHIVE_JSON, encoding="utf-8"))
 
-    def effective_cover(e):
+    def needs_mu(e):
         mu = e.get("mu") or {}
-        return mu.get("cover") or e.get("pranalaCover")
+        if mu.get("status") == "ok" and mu.get("cover") and mu.get("descriptionEn"):
+            return False
+        if not args.fill_descriptions and (mu.get("cover") or e.get("pranalaCover")):
+            return False
+        return True
 
     pending = []
     for e in entries:
@@ -82,18 +57,23 @@ def main() -> int:
                 e["mangaupdatesUrl"] = None
             continue
         e["mangaupdatesUrl"] = clean_url
-        if effective_cover(e):
+        if not needs_mu(e):
             continue
         status = (e.get("mu") or {}).get("status")
-        if status in ("fetch-failed", "parse-empty", "invalid-url"):
+        if status == "invalid-url":
+            continue
+        if status in ("fetch-failed", "parse-empty") and not args.retry_failed:
             continue
         if status == "blocked" and not args.retry_blocked:
             continue
-        pending.append(e)
+        mu_id = extract_mu_series_id(clean_url)
+        if not mu_id:
+            continue
+        pending.append((e, mu_id))
 
     if not args.all and args.limit:
         pending = pending[: args.limit]
-    print(f"pending MU-cover entries: {len(pending)}", flush=True)
+    print(f"pending MU-API entries: {len(pending)}", flush=True)
     if not pending:
         return 0
 
@@ -105,33 +85,41 @@ def main() -> int:
             with open(ARCHIVE_JSON, "w", encoding="utf-8") as f:
                 json.dump(entries, f, ensure_ascii=False, indent=1)
 
-    def work(e):
+    def work(pair):
+        e, mu_id = pair
         if stop_event.is_set():
             return
-        url = e["mangaupdatesUrl"]
-        cover = fetch_cover(url)
-        if cover == "BLOCKED":
+        status, parsed = fetch_mu_api(mu_id)
+        if status == "blocked":
             stop_event.set()
             e["mu"] = {"status": "blocked", "fetchedAt": time.strftime("%Y-%m-%d")}
             done["blocked"] += 1
-            print("  !! 429 from MangaUpdates — stopping gracefully", flush=True)
+            print("  !! 429 from MangaUpdates API — stopping gracefully", flush=True)
             return
         mu = e.setdefault("mu", {})
-        if cover:
-            mu["cover"] = cover
+        if status == "ok" and (parsed.get("cover") or parsed.get("description_en")):
+            if parsed.get("cover"):
+                mu["cover"] = parsed["cover"]
+            if parsed.get("description_en"):
+                mu["descriptionEn"] = parsed["description_en"]
             mu["status"] = "ok"
             done["ok"] += 1
+        elif status == "ok":
+            mu["status"] = "parse-empty"
+            done["miss"] += 1
         else:
             mu["status"] = mu.get("status") or "fetch-failed"
             done["miss"] += 1
         mu["fetchedAt"] = time.strftime("%Y-%m-%d")
-        counter["n"] += 1
-        if counter["n"] % 20 == 0:
+        with save_lock:
+            counter["n"] += 1
+            n = counter["n"]
+        if n % 40 == 0:
             save()
-            print(f"  ... {counter['n']}/{len(pending)} (ok={done['ok']} miss={done['miss']})", flush=True)
+            print(f"  ... {n}/{len(pending)} (ok={done['ok']} miss={done['miss']})", flush=True)
         time.sleep(args.delay)
 
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
         list(ex.map(work, pending))
     save()
     print(f"done: ok={done['ok']} miss={done['miss']} blocked={done['blocked']} of {len(pending)}", flush=True)

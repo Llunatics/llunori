@@ -8,7 +8,6 @@ import { useCollection } from '@/hooks/use-collection';
 import { useProfile } from '@/hooks/use-profile';
 import { ReleaseCard } from '@/components/books/release-card';
 import { SeriesProgressionCard } from '@/components/books/card-variants';
-import { SegmentedTabs, type SegmentedTabOption } from '@/components/motion/segmented-tabs';
 import { EASE_OUT } from '@/lib/ease';
 import {
   Bookmark,
@@ -30,7 +29,15 @@ interface LibraryViewProps {
   allSeries: Series[];
 }
 
+type LibraryTab = 'OWNED' | 'WISHLIST' | 'SERIES' | 'MISSING';
 type LibrarySortKey = 'title' | 'publisher' | 'category' | 'volume' | 'price';
+
+const TAB_SPRING = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 34,
+  mass: 0.72,
+};
 
 function LibraryEmpty({
   icon,
@@ -46,8 +53,8 @@ function LibraryEmpty({
   ctaLabel: string;
 }) {
   return (
-    <div className="py-20 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-3">
-      <div className="w-10 h-10 rounded-xl bg-surface-raised border border-border-subtle flex items-center justify-center mx-auto text-editorial-muted">
+    <div className="py-20 px-4 text-center border-b border-border-subtle space-y-3">
+      <div className="w-10 h-10 rounded-xl border border-border-subtle flex items-center justify-center mx-auto text-editorial-muted">
         {icon}
       </div>
       <h3 className="text-sm font-medium text-editorial-title">{title}</h3>
@@ -74,7 +81,7 @@ export const LibraryView = React.memo(function LibraryView({
     useCollection();
   const { profile } = useProfile();
 
-  const [activeTab, setActiveTab] = useState<'OWNED' | 'WISHLIST' | 'SERIES' | 'MISSING'>('OWNED');
+  const [activeTab, setActiveTab] = useState<LibraryTab>('OWNED');
   const [formatFilter, setFormatFilter] = useState<'ALL' | 'Manga' | 'Light Novel'>('ALL');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [importStatus, setImportStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -186,6 +193,36 @@ export const LibraryView = React.memo(function LibraryView({
     reader.readAsText(file);
   };
 
+  const categoryTabs = useMemo(() => {
+    const list: Array<{
+      value: LibraryTab;
+      label: string;
+      mobileLabel: string;
+      count: number;
+      tone?: 'danger';
+    }> = [
+      { value: 'OWNED', label: 'Dimiliki', mobileLabel: 'Dimiliki', count: ownedBooks.length },
+      { value: 'WISHLIST', label: 'Wishlist', mobileLabel: 'Wishlist', count: wishlistBooks.length },
+      { value: 'SERIES', label: 'Progres Seri', mobileLabel: 'Seri', count: trackedSeries.length },
+    ];
+    if (missingBooks.length > 0) {
+      list.push({
+        value: 'MISSING',
+        label: 'Terlewat',
+        mobileLabel: 'Terlewat',
+        count: missingBooks.length,
+        tone: 'danger',
+      });
+    }
+    return list;
+  }, [ownedBooks.length, wishlistBooks.length, trackedSeries.length, missingBooks.length]);
+
+  const formatOptions: Array<{ value: 'ALL' | 'Manga' | 'Light Novel'; label: string }> = [
+    { value: 'ALL', label: 'Semua' },
+    { value: 'Manga', label: 'Manga' },
+    { value: 'Light Novel', label: 'Light Novel' },
+  ];
+
   const renderTable = (books: Book[], caption: string) => {
     const sorted = sortBooks(books);
     return (
@@ -278,9 +315,9 @@ export const LibraryView = React.memo(function LibraryView({
   return (
     <div className="space-y-8 sm:space-y-10 pb-16">
       {/* 1. Header */}
-      <section className="space-y-6 border-b border-border-subtle pb-7">
+      <section className="space-y-5 pb-2">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="max-w-2xl space-y-3">
+          <div className="max-w-2xl space-y-2.5">
             <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
               {profile ? `Koleksi ${profile.name}` : 'Koleksi & Rak Buku'}
             </h1>
@@ -291,19 +328,19 @@ export const LibraryView = React.memo(function LibraryView({
             </p>
           </div>
 
-          {/* Backup & Restore Controls */}
-          <div className="flex items-center gap-2 shrink-0 self-start sm:self-end">
+          {/* Backup & Restore Controls — symmetric pair on mobile */}
+          <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
             <button
               type="button"
               onClick={handleExport}
-              className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg bg-surface hover:bg-surface-raised text-editorial-muted hover:text-editorial-title text-xs font-mono transition-colors border border-border-medium"
+              className="flex-1 sm:flex-none h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-lg border border-border-medium hover:bg-surface-raised text-editorial-muted hover:text-editorial-title text-xs font-mono transition-colors"
               title="Cadangkan koleksi ke file JSON"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Ekspor JSON</span>
             </button>
 
-            <label className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg bg-surface hover:bg-surface-raised text-editorial-muted hover:text-editorial-title text-xs font-mono transition-colors cursor-pointer border border-border-medium">
+            <label className="flex-1 sm:flex-none h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-lg border border-border-medium hover:bg-surface-raised text-editorial-muted hover:text-editorial-title text-xs font-mono transition-colors cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               <span>Impor</span>
               <input type="file" accept=".json" onChange={handleImportFile} className="hidden" />
@@ -317,7 +354,7 @@ export const LibraryView = React.memo(function LibraryView({
                     clearAll();
                   }
                 }}
-                className="w-9 h-9 rounded-lg flex items-center justify-center bg-surface hover:bg-danger/10 text-editorial-muted hover:text-danger transition-colors border border-border-subtle hover:border-danger/30"
+                className="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center border border-border-subtle hover:border-danger/30 hover:bg-danger/10 text-editorial-muted hover:text-danger transition-colors"
                 title="Kosongkan data koleksi"
                 aria-label="Kosongkan data koleksi"
               >
@@ -331,131 +368,148 @@ export const LibraryView = React.memo(function LibraryView({
           <div
             className={`p-3 rounded-xl border text-xs font-mono ${
               importStatus.ok
-                ? 'bg-surface-raised border-border-medium text-editorial-title'
+                ? 'border-border-medium text-editorial-title'
                 : 'bg-danger/10 border-danger/25 text-danger'
             }`}
           >
             {importStatus.text}
           </div>
         )}
-
-        {/* 4 Stats Metrics */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
-          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
-            <span className="text-[11px] text-editorial-muted block">Buku dimiliki</span>
-            <span className="text-2xl font-semibold text-editorial-title mt-1 block">
-              {ownedBooks.length}
-            </span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
-            <span className="text-[11px] text-editorial-muted block">Wishlist</span>
-            <span className="text-2xl font-semibold text-editorial-title mt-1 block">
-              {wishlistBooks.length}
-            </span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
-            <span className="text-[11px] text-editorial-muted block">Seri diikuti</span>
-            <span className="text-2xl font-semibold text-editorial-title mt-1 block">
-              {trackedSeries.length}
-            </span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-surface border border-border-subtle">
-            <span className="text-[11px] text-editorial-muted block">Volume terlewat</span>
-            <span
-              className={`text-2xl font-semibold mt-1 block ${
-                missingBooks.length > 0 ? 'text-danger' : 'text-editorial-title'
-              }`}
-            >
-              {missingBooks.length}
-            </span>
-          </div>
-        </div>
       </section>
 
-      {/* 2. Tabs & Format Filter Toolbar */}
-      <div className="space-y-3 text-xs">
-        {(() => {
-          const tabOptions: SegmentedTabOption<'OWNED' | 'WISHLIST' | 'SERIES' | 'MISSING'>[] = [
-            {
-              value: 'OWNED',
-              icon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
-              label: <span className="font-mono tabular-nums">Dimiliki ({ownedBooks.length})</span>,
-            },
-            {
-              value: 'WISHLIST',
-              icon: <Bookmark className="w-3.5 h-3.5 shrink-0" />,
-              label: <span className="font-mono tabular-nums">Wishlist ({wishlistBooks.length})</span>,
-            },
-            {
-              value: 'SERIES',
-              icon: <Layers className="w-3.5 h-3.5 shrink-0" />,
-              label: <span className="font-mono tabular-nums">Progres Seri ({trackedSeries.length})</span>,
-            },
-          ];
-          if (missingBooks.length > 0) {
-            tabOptions.push({
-              value: 'MISSING',
-              icon: <AlertCircle className="w-3.5 h-3.5 shrink-0 text-danger" />,
-              label: <span className="font-mono tabular-nums">Terlewat ({missingBooks.length})</span>,
-              tone: 'danger',
-            });
-          }
-          return (
-            <SegmentedTabs
-              ariaLabel="Kategori koleksi"
-              value={activeTab}
-              onChange={(tab) => setActiveTab(tab)}
-              className="rounded-xl !grid-flow-row grid-cols-2 sm:!grid-flow-col sm:grid-cols-none sm:auto-cols-fr gap-1"
-              buttonClassName="py-2 px-3 rounded-lg"
-              indicatorClassName="rounded-lg"
-              options={tabOptions}
-            />
-          );
-        })()}
+      {/* 2. Clean Hairline Tabs & Symmetric Format Toolbar (no boxy pill backgrounds) */}
+      <div className="space-y-4">
+        {/* Primary category underline tabs */}
+        <motion.div
+          layoutRoot
+          role="tablist"
+          aria-label="Kategori koleksi"
+          className={`grid ${
+            categoryTabs.length === 4 ? 'grid-cols-4' : 'grid-cols-3'
+          } sm:flex sm:items-center sm:gap-7 border-b border-border-subtle`}
+        >
+          {categoryTabs.map((tab) => {
+            const isActive = activeTab === tab.value;
+            const isDanger = tab.tone === 'danger';
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.value)}
+                className={`relative pb-3 pt-1 text-xs sm:text-[13px] inline-flex items-center justify-center sm:justify-start gap-1.5 transition-colors duration-200 whitespace-nowrap ${
+                  isActive
+                    ? isDanger
+                      ? 'text-danger font-medium'
+                      : 'text-editorial-title font-medium'
+                    : isDanger
+                      ? 'text-danger/70 hover:text-danger'
+                      : 'text-editorial-muted hover:text-editorial-title'
+                }`}
+              >
+                <span className="sm:hidden">{tab.mobileLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
+                <span
+                  className={`font-mono text-[11px] tabular-nums ${
+                    isActive
+                      ? isDanger
+                        ? 'text-danger'
+                        : 'text-editorial-body'
+                      : 'text-editorial-faint'
+                  }`}
+                >
+                  {tab.count}
+                </span>
+                {isActive && (
+                  <motion.span
+                    layoutId="lln-library-tab-underline"
+                    aria-hidden="true"
+                    transition={reduce ? { duration: 0.01 } : TAB_SPRING}
+                    className={`absolute inset-x-0 -bottom-px h-[2px] ${
+                      isDanger ? 'bg-danger' : 'bg-accent'
+                    }`}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </motion.div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-          <SegmentedTabs
-            ariaLabel="Filter format koleksi"
-            variant="surface"
-            value={formatFilter}
-            onChange={(fmt) => setFormatFilter(fmt)}
-            className="flex-1 sm:max-w-xs"
-            options={[
-              { value: 'ALL', label: 'Semua' },
-              { value: 'Manga', label: 'Manga' },
-              { value: 'Light Novel', label: 'Light Novel' },
-            ]}
-          />
+        {/* Secondary format filter & view mode — clean symmetric hairline row */}
+        <div className="flex items-center justify-between gap-3">
+          <motion.div
+            layoutRoot
+            role="tablist"
+            aria-label="Filter format koleksi"
+            className="flex items-center gap-1 sm:gap-2"
+          >
+            {formatOptions.map((opt) => {
+              const isActive = formatFilter === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setFormatFilter(opt.value)}
+                  className={`relative px-2.5 py-1.5 text-xs transition-colors duration-200 ${
+                    isActive
+                      ? 'text-editorial-title font-medium'
+                      : 'text-editorial-muted hover:text-editorial-title'
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="lln-library-format-underline"
+                      aria-hidden="true"
+                      transition={reduce ? { duration: 0.01 } : TAB_SPRING}
+                      className="absolute inset-x-2.5 bottom-0 h-px bg-editorial-title"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </motion.div>
 
           {activeTab !== 'SERIES' && (
-            <SegmentedTabs
-              ariaLabel="Mode tampilan daftar"
-              variant="surface"
-              layout="inline"
-              value={viewMode}
-              onChange={(mode) => setViewMode(mode)}
-              className="self-end sm:self-auto shrink-0"
-              buttonClassName="p-1.5"
-              options={[
-                {
-                  value: 'grid',
-                  label: '',
-                  icon: <LayoutGrid className="w-4 h-4" />,
-                  ariaLabel: 'Tampilan Grid',
-                  title: 'Tampilan Grid',
-                },
-                {
-                  value: 'table',
-                  label: '',
-                  icon: <TableIcon className="w-4 h-4" />,
-                  ariaLabel: 'Tampilan Tabel',
-                  title: 'Tampilan Tabel',
-                },
-              ]}
-            />
+            <div
+              role="tablist"
+              aria-label="Mode tampilan daftar"
+              className="flex items-center gap-1 shrink-0"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'grid'}
+                aria-label="Tampilan Grid"
+                title="Tampilan Grid"
+                onClick={() => setViewMode('grid')}
+                className={`w-8 h-8 rounded-md inline-flex items-center justify-center transition-colors ${
+                  viewMode === 'grid'
+                    ? 'text-editorial-title border border-border-medium'
+                    : 'text-editorial-muted hover:text-editorial-title border border-transparent'
+                }`}
+              >
+                <LayoutGrid className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'table'}
+                aria-label="Tampilan Tabel"
+                title="Tampilan Tabel"
+                onClick={() => setViewMode('table')}
+                className={`w-8 h-8 rounded-md inline-flex items-center justify-center transition-colors ${
+                  viewMode === 'table'
+                    ? 'text-editorial-title border border-border-medium'
+                    : 'text-editorial-muted hover:text-editorial-title border border-transparent'
+                }`}
+              >
+                <TableIcon className="w-4 h-4" />
+              </button>
+            </div>
           )}
         </div>
       </div>
@@ -579,17 +633,9 @@ export const LibraryView = React.memo(function LibraryView({
 export function LibraryViewSkeleton() {
   return (
     <div className="space-y-8">
-      <div className="space-y-4 border-b border-border-subtle pb-7">
+      <div className="space-y-4 border-b border-border-subtle pb-6">
         <div className="h-9 w-64 cover-skeleton-flat rounded-lg" />
         <div className="h-4 w-80 max-w-full cover-skeleton-flat rounded" />
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-20 rounded-xl border border-border-subtle cover-skeleton-flat"
-            />
-          ))}
-        </div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8">
         {Array.from({ length: 12 }).map((_, i) => (

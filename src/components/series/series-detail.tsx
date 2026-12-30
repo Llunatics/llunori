@@ -10,6 +10,7 @@ import { useCollection } from '@/hooks/use-collection';
 import { ReleaseCard } from '@/components/books/release-card';
 import { SegmentedTabs, type SegmentedTabOption } from '@/components/motion/segmented-tabs';
 import { formatRupiah, formatDateWIB } from '@/lib/formatters';
+import { cleanStorySynopsis, isBoilerplateSynopsis } from '@/lib/data/synopsis-cleaner';
 import { EASE_OUT } from '@/lib/ease';
 import {
   ArrowLeft,
@@ -194,7 +195,8 @@ export const SeriesDetail = React.memo(function SeriesDetail({
           {/* Cover */}
           <div className="relative aspect-[2/3] w-40 sm:w-48 shrink-0 rounded-xl overflow-hidden book-cover-frame mx-auto md:mx-0">
             <CoverImage
-              src={series.coverImage}
+              src={series.coverImage || kkiEnrichment?.muCover}
+              fallbackSrc={kkiEnrichment?.muCover}
               alt={series.name}
               width={192}
               height={288}
@@ -236,11 +238,24 @@ export const SeriesDetail = React.memo(function SeriesDetail({
                 </p>
               )}
 
-              {series.description && (
-                <p className="text-xs sm:text-sm text-editorial-body mt-4 line-clamp-3 leading-[1.7] max-w-2xl">
-                  {series.description}
-                </p>
-              )}
+              {(() => {
+                const rawDesc = cleanStorySynopsis(series.description);
+                const muDesc = (
+                  kkiEnrichment?.muDescriptionId ||
+                  kkiEnrichment?.muDescriptionEn ||
+                  ''
+                ).trim();
+                const effectiveDesc =
+                  rawDesc && !isBoilerplateSynopsis(rawDesc)
+                    ? rawDesc
+                    : muDesc || rawDesc;
+                if (!effectiveDesc) return null;
+                return (
+                  <p className="text-xs sm:text-sm text-editorial-body mt-4 line-clamp-3 leading-[1.7] max-w-2xl">
+                    {effectiveDesc}
+                  </p>
+                );
+              })()}
 
               {kkiEnrichment && <KkiDataBlock enrichment={kkiEnrichment} />}
 

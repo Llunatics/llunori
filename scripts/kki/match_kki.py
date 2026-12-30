@@ -247,11 +247,21 @@ def main():
 
     existing_enrich_path = DATA_DIR / "kki-enrichment.json"
     manual_keep = {}
+    existing_mu_fields = {}
     if existing_enrich_path.exists():
         try:
             existing = json.loads(existing_enrich_path.read_text(encoding="utf-8"))
             for sid, e in existing.items():
-                if isinstance(e, dict) and e.get("matchMethod") == "manual":
+                if not isinstance(e, dict):
+                    continue
+                mu_saved = {
+                    k: e[k]
+                    for k in ("muCover", "muDescriptionEn", "muDescriptionId")
+                    if e.get(k)
+                }
+                if mu_saved:
+                    existing_mu_fields[sid] = mu_saved
+                if e.get("matchMethod") == "manual":
                     manual_keep[sid] = e
         except Exception as ex:
             print(f"WARN: could not load existing enrichment: {ex}")
@@ -372,6 +382,13 @@ def main():
             unmatched.append(r_out)
 
     review_queue.sort(key=lambda q: -q["score"])
+
+    # Preserve MangaUpdates cover & description fields across match rebuilds
+    for sid, entry in enrichment.items():
+        saved = existing_mu_fields.get(sid)
+        if saved:
+            for k, v in saved.items():
+                entry.setdefault(k, v)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     with open(DATA_DIR / "kki-enrichment.json", "w", encoding="utf-8") as f:
