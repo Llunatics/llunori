@@ -23,7 +23,7 @@ export default function RadarPage() {
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 lln-view-enter">
-      <header className="max-w-3xl space-y-3 border-b border-border-subtle pb-7">
+      <header className="max-w-3xl space-y-3">
         <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] text-editorial-title text-balance">
           Radar Lisensi Penerbit
         </h1>

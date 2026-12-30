@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Book, Series } from '@/lib/types';
 import { useCollection } from '@/hooks/use-collection';
@@ -80,8 +81,28 @@ export const LibraryView = React.memo(function LibraryView({
   const { items, ownedItems, wishlistItems, isLoaded, exportJSON, importJSON, clearAll } =
     useCollection();
   const { profile } = useProfile();
+  const searchParams = useSearchParams();
 
-  const [activeTab, setActiveTab] = useState<LibraryTab>('OWNED');
+  const resolveTabParam = (raw: string | null): LibraryTab | null => {
+    if (!raw) return null;
+    const normalized = raw.toLowerCase();
+    if (normalized === 'wishlist') return 'WISHLIST';
+    if (normalized === 'series') return 'SERIES';
+    if (normalized === 'missing') return 'MISSING';
+    if (normalized === 'owned') return 'OWNED';
+    return null;
+  };
+
+  const [activeTab, setActiveTab] = useState<LibraryTab>(
+    () => resolveTabParam(searchParams.get('tab')) ?? 'OWNED',
+  );
+
+  useEffect(() => {
+    const requested = resolveTabParam(searchParams.get('tab'));
+    if (requested) {
+      setActiveTab(requested);
+    }
+  }, [searchParams]);
   const [formatFilter, setFormatFilter] = useState<'ALL' | 'Manga' | 'Light Novel'>('ALL');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [importStatus, setImportStatus] = useState<{ ok: boolean; text: string } | null>(null);

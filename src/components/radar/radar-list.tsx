@@ -153,9 +153,9 @@ export function RadarList({
   };
 
   return (
-    <div className="flex flex-col space-y-8 sm:space-y-10 mt-6">
-      {/* 1. Real KPI Ledger (open hairline strip, no flat card boxes) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-4 border-y border-border-subtle font-mono tabular-nums">
+    <div className="flex flex-col space-y-7 sm:space-y-8 mt-6 sm:mt-8">
+      {/* 1. Real KPI Ledger (single top & bottom hairlines, no flat card boxes) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-5 border-y border-border-subtle font-mono tabular-nums">
         <div>
           <span className="text-[11px] text-editorial-muted block">Sinyal aktif</span>
           <span className="text-2xl font-semibold text-editorial-title mt-1 block">
@@ -183,7 +183,7 @@ export function RadarList({
       </div>
 
       {/* 2. Symmetric Filter & View Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border-subtle pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs font-mono text-editorial-muted tabular-nums">
           Menampilkan <strong className="text-editorial-title font-semibold">{visible.length}</strong>{' '}
           pengumuman aktif
