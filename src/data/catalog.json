@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-30T05:17:58.000Z",
+  "lastUpdated": "2026-12-30T13:54:28.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -108490,7 +108490,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 240000,
       "isBindUp": true,
       "bindUpKind": "OMNIBUS",
@@ -323414,6 +323414,17 @@
       "previousPrice": 156000,
       "availability": "AVAILABLE",
       "observedAt": "2026-12-24",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_koloni_h2o_reborn_trilogy_omnibus_1798638728",
+      "bookId": "pub_koloni_h2o_reborn_trilogy_omnibus",
+      "price": 144000,
+      "currentPrice": 144000,
+      "originalPrice": 240000,
+      "previousPrice": 144000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2026-12-30",
       "source": "gramedia_api_refresh"
     },
     {
@@ -544532,6 +544543,26 @@
   ],
   "syncRuns": [
     {
+      "id": "sync_1798638868",
+      "startedAt": "2026-12-30T13:43:48.000Z",
+      "finishedAt": "2026-12-30T13:54:28.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 642,
+      "productsUpdated": 828,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 640293,
+      "success": true
+    },
+    {
       "id": "sync_1798607878",
       "startedAt": "2026-12-30T05:08:13.000Z",
       "finishedAt": "2026-12-30T05:17:58.000Z",
@@ -544909,26 +544940,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 555233,
-      "success": true
-    },
-    {
-      "id": "sync_1798032077",
-      "startedAt": "2026-12-23T13:10:54.000Z",
-      "finishedAt": "2026-12-23T13:21:17.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1500,
-      "productsAccepted": 1302,
-      "productsRejected": 632,
-      "productsUpdated": 827,
-      "productsInserted": 2,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 623551,
       "success": true
     }
   ]
