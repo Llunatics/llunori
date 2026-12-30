@@ -64,14 +64,14 @@ export function getYouMayAlsoLike(targetBook: Book, allBooks: Book[], limit = 6)
       }
     }
     if (matchedGenres.length > 0) {
-      reasons.push(`Kesamaan genre (${matchedGenres.slice(0, 2).join(', ')})`);
+      reasons.push(`Genre mirip (${matchedGenres.slice(0, 2).join(', ')})`);
     }
 
     // 3. Publisher & Imprint match (+10 pts)
     if (candidate.publisherId === targetPublisher) {
       score += 10;
       if (reasons.length === 0) {
-        reasons.push(`Sama-sama dirilis resmi oleh ${candidate.publisherShortName}`);
+        reasons.push(`Sama-sama terbitan ${candidate.publisherShortName}`);
       }
     }
 
@@ -84,7 +84,7 @@ export function getYouMayAlsoLike(targetBook: Book, allBooks: Book[], limit = 6)
       candidates.push({
         book: candidate,
         score,
-        explanation: reasons.length > 0 ? reasons.join(' • ') : `Rekomendasi ${candidate.category} terpopuler`,
+        explanation: reasons.length > 0 ? reasons.join(' • ') : `Pilihan ${candidate.category} populer`,
       });
     }
   }

@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Llunori — Penanda tenang untuk tiap rilis baru',
+    name: 'Llunori — Katalog & Jadwal Rilis Manga Indonesia',
     short_name: 'Llunori',
     description:
-      'Penanda tenang untuk tiap rilis baru manga dan light novel resmi Indonesia.',
+      'Pantau jadwal terbit dan katalog resmi manga & light novel Indonesia.',
     start_url: '/',
     display: 'standalone',
     background_color: '#09090B',

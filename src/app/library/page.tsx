@@ -4,8 +4,8 @@ import { LibraryView, LibraryViewSkeleton } from '@/components/library/library-v
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Koleksi & Wishlist Saya — Llunori',
-  description: 'Kelola koleksi komik dan light novel pribadimu serta deteksi volume yang belum dimiliki.',
+  title: 'Koleksi & Wishlist — Llunori',
+  description: 'Catat koleksi manga dan light novel pribadimu, simpan Wishlist, dan cek volume mana yang belum punya.',
 };
 
 export default function LibraryPage() {

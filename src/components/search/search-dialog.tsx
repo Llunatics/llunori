@@ -311,7 +311,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
                     Cari judul manga, light novel, pengarang, atau ISBN.
                   </p>
                   <p className="text-[11px] font-mono text-editorial-faint">
-                    Tekan Enter untuk membuka halaman hasil lengkap
+                    Tekan Enter untuk lihat semua hasil
                   </p>
                 </div>
               ) : (
@@ -319,7 +319,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
                   {hasQuery && !hasMatches && (
                     <div className="py-8 px-4 text-center">
                       <p className="text-xs text-editorial-muted">
-                        Tidak ada hasil langsung untuk &ldquo;{query.trim()}&rdquo;.
+                        Belum ketemu hasil untuk &ldquo;{query.trim()}&rdquo;.
                       </p>
                     </div>
                   )}
@@ -390,7 +390,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
 
             {/* Quiet keyboard hint bar on desktop */}
             <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-border-subtle text-[10px] font-mono text-editorial-faint">
-              <span>↑↓ navigasi · Enter buka</span>
+              <span>↑↓ pilih · Enter buka</span>
               <span>Esc tutup</span>
             </div>
           </motion.div>

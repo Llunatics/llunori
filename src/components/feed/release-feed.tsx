@@ -297,18 +297,17 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
       {/* 1. HERO */}
       <section className="max-w-3xl space-y-4">
         <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
-          Penanda tenang untuk tiap rilis baru
+          Pantau rilis resmi manga &amp; light novel
         </h1>
 
         <p className="text-sm sm:text-base text-editorial-body leading-relaxed max-w-2xl">
-          Katalog rilis resmi manga &amp; light novel dari Elex Media Komputindo, m&amp;c!, dan
-          Phoenix Gramedia Indonesia — jadwal terbit, edisi bind-up, dan rak koleksimu di satu
-          tempat.
+          Katalog terbitan Elex Media Komputindo, m&amp;c!, dan Phoenix Gramedia Indonesia — cek
+          jadwal rilis, edisi Bind-Up, dan rapikan koleksimu di satu tempat.
         </p>
 
         <dl className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-editorial-muted tabular-nums">
           <div className="flex items-baseline gap-1.5">
-            <dt className="sr-only">Judul terarsip</dt>
+            <dt className="sr-only">Total judul</dt>
             <dd className="font-semibold text-editorial-title">
               {archiveStats.titles.toLocaleString('id-ID')}
             </dd>
@@ -429,10 +428,10 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
           <div className="flex items-end justify-between gap-4 border-b border-border-subtle pb-4">
             <div className="min-w-0 flex-1">
               <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-editorial-title leading-tight">
-                Rilisan Manga Terbaru
+                Manga Terbaru
               </h2>
               <p className="mt-1 text-xs font-mono text-editorial-muted tabular-nums">
-                {mangaHighlights.length} rilisan terkini
+                {mangaHighlights.length} judul terbaru
               </p>
             </div>
 
@@ -486,10 +485,10 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
           <div className="flex items-end justify-between gap-4 border-b border-border-subtle pb-4">
             <div className="min-w-0 flex-1">
               <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-editorial-title leading-tight">
-                Rilisan Light Novel Terbaru
+                Light Novel Terbaru
               </h2>
               <p className="mt-1 text-xs font-mono text-editorial-muted tabular-nums">
-                {lnHighlights.length} rilisan terkini
+                {lnHighlights.length} judul terbaru
               </p>
             </div>
 
@@ -545,10 +544,10 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
         <div className="flex items-end justify-between gap-4 border-b border-border-subtle pb-4">
           <div className="min-w-0 flex-1">
             <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-editorial-title leading-tight">
-              Seluruh Katalog
+              Semua Katalog
             </h2>
             <p className="mt-1 text-xs font-mono text-editorial-muted tabular-nums">
-              {filteredBooks.length.toLocaleString('id-ID')} buku terdata
+              {filteredBooks.length.toLocaleString('id-ID')} buku
             </p>
           </div>
 
@@ -572,7 +571,7 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Saring judul, seri, atau pengarang…"
+              placeholder="Cari judul, seri, atau pengarang…"
               className="w-full h-10 pl-10 pr-9 rounded-lg bg-surface border border-border-medium focus:border-border-bold text-editorial-title placeholder:text-editorial-faint focus:outline-none transition-colors text-base sm:text-xs"
             />
             {searchQuery && (
@@ -682,7 +681,7 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
               Buku yang dicari belum ketemu
             </h3>
             <p className="text-xs text-editorial-muted max-w-sm mx-auto">
-              Coba ganti kata kunci atau kembalikan filter ke pengaturan awal.
+              Coba ganti kata kunci atau reset filternya.
             </p>
             <button
               type="button"
@@ -708,8 +707,8 @@ export const ReleaseFeed = React.memo(function ReleaseFeed({
               onClick={loadMore}
               className="px-6 py-2.5 rounded-lg bg-surface hover:bg-surface-raised border border-border-medium hover:border-border-bold text-xs font-mono text-editorial-title transition-colors tabular-nums"
             >
-              Muat lebih banyak ({(filteredBooks.length - visibleCount).toLocaleString('id-ID')}{' '}
-              tersisa)
+              Tampilkan lebih banyak (sisa{' '}
+              {(filteredBooks.length - visibleCount).toLocaleString('id-ID')})
             </button>
           </div>
         )}

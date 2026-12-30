@@ -150,17 +150,17 @@ export function SearchResultsView({ allBooks, popularTags }: SearchResultsViewPr
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Katalog</span>
         </Link>
-        <span className="text-editorial-faint">Pencarian Katalog</span>
+        <span className="text-editorial-faint">Pencarian</span>
       </div>
 
       {/* 2. Search Header & Input */}
       <div className="p-5 sm:p-7 rounded-2xl bg-surface border border-border-subtle space-y-5">
         <div className="space-y-1.5">
           <h1 className="text-2xl sm:text-3xl font-semibold text-editorial-title tracking-[-0.025em] leading-tight">
-            {activeQuery ? `Hasil untuk "${activeQuery}"` : 'Pencarian Katalog'}
+            {activeQuery ? `Hasil untuk "${activeQuery}"` : 'Cari di Katalog'}
           </h1>
           <p className="text-xs sm:text-sm text-editorial-muted">
-            Cari berdasarkan judul, nama seri, ISBN-13, atau pengarang.
+            Cari pakai judul, nama seri, pengarang, atau ISBN-13.
           </p>
         </div>
 
@@ -171,7 +171,7 @@ export function SearchResultsView({ allBooks, popularTags }: SearchResultsViewPr
               type="text"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
-              placeholder="Ketik judul komik, light novel, pengarang, ISBN…"
+              placeholder="Ketik judul manga, light novel, pengarang, atau ISBN…"
               aria-label="Kata kunci pencarian"
               className="w-full h-10 pl-10 pr-9 rounded-lg bg-surface-sunken border border-border-medium focus:border-border-bold text-editorial-title placeholder:text-editorial-faint focus:outline-none transition-colors text-base sm:text-sm"
             />
@@ -266,7 +266,7 @@ export function SearchResultsView({ allBooks, popularTags }: SearchResultsViewPr
                 className="w-full h-10 pl-3 pr-8 rounded-lg bg-surface hover:bg-surface-raised border border-border-subtle focus:border-border-bold text-editorial-title text-xs focus:outline-none cursor-pointer appearance-none truncate"
               >
                 <option value="latest" className="bg-surface text-editorial-title">
-                  Rilisan Terbaru
+                  Terbaru
                 </option>
                 <option value="title" className="bg-surface text-editorial-title">
                   Judul (A–Z)
@@ -288,21 +288,20 @@ export function SearchResultsView({ allBooks, popularTags }: SearchResultsViewPr
       {activeQuery && (
         <div className="space-y-6">
           <p className="text-xs font-mono text-editorial-muted tabular-nums">
-            Ditemukan{' '}
             <strong className="text-editorial-title font-semibold">
               {finalResults.length.toLocaleString('id-ID')}
             </strong>{' '}
-            judul untuk &quot;{activeQuery}&quot;
+            judul ditemukan untuk &quot;{activeQuery}&quot;
           </p>
 
           {finalResults.length === 0 ? (
             <div className="py-20 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
               <BookOpen className="w-8 h-8 text-editorial-faint mx-auto stroke-[1.5]" />
               <h3 className="text-sm font-medium text-editorial-title">
-                Tidak ada hasil pencarian
+                Hasilnya belum ketemu
               </h3>
               <p className="text-xs text-editorial-muted max-w-sm mx-auto">
-                Periksa kembali ejaan kata kunci atau coba gunakan istilah yang lebih umum.
+                Coba cek lagi ejaannya atau pakai kata kunci yang lebih singkat.
               </p>
             </div>
           ) : (
@@ -320,8 +319,8 @@ export function SearchResultsView({ allBooks, popularTags }: SearchResultsViewPr
                 onClick={loadMore}
                 className="px-6 py-2.5 rounded-lg bg-surface hover:bg-surface-raised border border-border-medium hover:border-border-bold text-xs font-mono text-editorial-title transition-colors tabular-nums"
               >
-                Muat lebih banyak ({(finalResults.length - visibleCount).toLocaleString('id-ID')}{' '}
-                tersisa)
+                Tampilkan lebih banyak (sisa{' '}
+                {(finalResults.length - visibleCount).toLocaleString('id-ID')})
               </button>
             </div>
           )}

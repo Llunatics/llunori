@@ -85,16 +85,16 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
     a.download = `llunori-koleksi-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setBackupNotice({ ok: true, text: 'Cadangan JSON diunduh.' });
+    setBackupNotice({ ok: true, text: 'File JSON berhasil diunduh.' });
   };
 
   const handleImportFile = async (file: File | undefined) => {
     if (!file) return;
     const text = await file.text();
     if (importJSON(text)) {
-      setBackupNotice({ ok: true, text: 'Koleksi berhasil dipulihkan.' });
+      setBackupNotice({ ok: true, text: 'Koleksi berhasil diimpor.' });
     } else {
-      setBackupNotice({ ok: false, text: 'Format file JSON tidak valid.' });
+      setBackupNotice({ ok: false, text: 'Format file JSON tidak sesuai.' });
     }
     if (fileRef.current) fileRef.current.value = '';
   };
@@ -172,10 +172,10 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                   </button>
 
                   <h3 className="text-[13px] font-semibold text-editorial-title tracking-[-0.01em]">
-                    {isSignedIn ? 'Ubah Profil Lokal' : 'Profil Kolektor Lokal'}
+                    {isSignedIn ? 'Ubah Profil Lokal' : 'Profil Lokal'}
                   </h3>
                   <p className="text-[11px] text-editorial-muted mt-1 leading-relaxed">
-                    Disimpan lokal di perangkat — tanpa akun dan tanpa server.
+                    Tersimpan langsung di perangkat ini, tanpa perlu akun.
                   </p>
 
                   <form
@@ -206,7 +206,7 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                       type="submit"
                       className="w-full h-8 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
                     >
-                      Simpan di Perangkat
+                      Simpan Profil
                     </button>
                   </form>
                 </motion.div>
@@ -235,7 +235,7 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                     Cadangan Data
                   </h3>
                   <p className="text-[11px] font-mono text-editorial-muted mt-1 tabular-nums">
-                    {ownedCount} dimiliki · {wishlistCount} wishlist
+                    {ownedCount} koleksi · {wishlistCount} Wishlist
                   </p>
 
                   <div className="mt-3 space-y-1.5">
@@ -277,7 +277,7 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                   )}
 
                   <p className="mt-3 pt-2.5 border-t border-border-subtle text-[11px] text-editorial-faint leading-relaxed">
-                    Simpan berkas JSON untuk memindahkan rak bukumu antar perangkat.
+                    Simpan file JSON ini kalau mau memindahkan koleksimu ke perangkat lain.
                   </p>
                 </motion.div>
               ) : view === 'about' ? (
@@ -309,16 +309,16 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                   </div>
 
                   <p className="text-[11px] text-editorial-title/90 mt-2 leading-snug">
-                    Penanda tenang untuk tiap rilis baru.
+                    Katalog &amp; jadwal rilis manga Indonesia.
                   </p>
                   <p className="text-[11px] text-editorial-muted mt-1.5 leading-relaxed">
-                    Pelacak rilis resmi manga &amp; light novel Indonesia dari Elex Media, m&amp;c!,
+                    Tempat pantau rilis resmi manga &amp; light novel dari Elex Media, m&amp;c!,
                     dan Phoenix Gramedia.
                   </p>
 
                   <div className="mt-3 pt-2.5 border-t border-border-subtle space-y-1.5 text-[11px]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-editorial-faint">Data</span>
+                      <span className="text-editorial-faint">Sumber</span>
                       <span className="font-mono text-[10px] text-editorial-muted">
                         Gramedia · KKI · MU
                       </span>
@@ -326,7 +326,7 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-editorial-faint">Penyimpanan</span>
                       <span className="font-mono text-[10px] text-editorial-muted">
-                        Lokal di perangkat
+                        Di perangkat ini
                       </span>
                     </div>
                   </div>
@@ -351,7 +351,7 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                             {profile.name}
                           </p>
                           <p className="text-[11px] text-editorial-muted truncate mt-0.5 leading-tight">
-                            {profile.tag || 'Kolektor lokal'}
+                            {profile.tag || 'Profil lokal'}
                           </p>
                         </div>
                         <button
@@ -372,10 +372,10 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                           </span>
                           <div className="min-w-0 flex-1">
                             <p className="text-[12.5px] font-semibold text-editorial-title leading-tight">
-                              Kolektor Lokal
+                              Profil Lokal
                             </p>
                             <p className="text-[11px] text-editorial-muted mt-0.5 leading-tight">
-                              Tersimpan di perangkat
+                              Tersimpan di perangkat ini
                             </p>
                           </div>
                         </div>
@@ -483,7 +483,7 @@ export function ProfileMenu({ compact = false }: { compact?: boolean }) {
                         className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-editorial-muted hover:text-danger hover:bg-danger/10 transition-colors"
                       >
                         <LogOut className="w-3.5 h-3.5" />
-                        <span>Keluar dari Profil</span>
+                        <span>Keluar Profil</span>
                       </button>
                     </div>
                   )}

@@ -186,8 +186,8 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
         </h1>
         <p className="text-sm sm:text-base text-editorial-body leading-relaxed max-w-2xl">
           Jadwal terbit manga dan light novel resmi dari Elex Media Komputindo, m&amp;c!, dan
-          Phoenix Gramedia Indonesia. Tanggal bertitik menandai hari rilis — ketuk tanggal untuk
-          melihat daftar judulnya.
+          Phoenix Gramedia Indonesia. Tanggal yang ada titiknya berarti ada buku terbit — pilih
+          tanggalnya untuk lihat daftarnya.
         </p>
       </section>
 
@@ -305,7 +305,7 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
                     key={key}
                     type="button"
                     onClick={() => setSelected(key)}
-                    aria-label={`${dayNum} ${MONTHS[viewMonth]}${has ? `, ${dayBooks!.length} rilisan` : ''}`}
+                    aria-label={`${dayNum} ${MONTHS[viewMonth]}${has ? `, ${dayBooks!.length} buku rilis` : ''}`}
                     aria-pressed={isSel}
                     className={`relative z-10 flex flex-col items-center justify-start rounded-lg py-2 sm:py-2.5 min-h-[3.25rem] sm:min-h-[3.85rem] border transition-colors duration-150 active:scale-[0.96] ${
                       isSel
@@ -374,7 +374,7 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
               </span>
             </div>
             <span className="text-editorial-faint">
-              {monthReleaseCount} rilisan bulan ini
+              {monthReleaseCount} buku rilis bulan ini
             </span>
           </div>
         </section>
@@ -407,7 +407,7 @@ export function CalendarView({ books, publishers }: CalendarViewProps) {
                 <div className="py-14 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
                   <BookOpen className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
                   <p className="text-xs text-editorial-muted max-w-xs mx-auto leading-relaxed">
-                    Tidak ada rilisan pada tanggal ini. Ketuk tanggal bertitik di kalender untuk melihat daftar rilis.
+                    Belum ada buku rilis di tanggal ini. Pilih tanggal bertitik di kalender untuk lihat jadwalnya.
                   </p>
                 </div>
               ) : (

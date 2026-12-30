@@ -4,8 +4,8 @@ import { getAllBooks, getAllSeries } from '@/lib/catalog-service';
 import { SearchResultsView } from '@/components/search/search-results-view';
 
 export const metadata: Metadata = {
-  title: 'Pencarian Katalog — Llunori',
-  description: 'Hasil pencarian manga, light novel, dan rilisan komik di Indonesia.',
+  title: 'Cari di Katalog — Llunori',
+  description: 'Cari manga, light novel, seri, atau ISBN di katalog resmi Indonesia.',
 };
 
 export default function SearchPage() {
@@ -21,7 +21,7 @@ export default function SearchPage() {
         fallback={
           <div className="py-24 text-center space-y-2">
             <div className="w-6 h-6 rounded-full border-2 border-editorial-muted border-t-editorial-title animate-spin mx-auto" />
-            <p className="text-xs font-mono text-editorial-muted">Memuat pencarian katalog…</p>
+            <p className="text-xs font-mono text-editorial-muted">Memuat pencarian…</p>
           </div>
         }
       >

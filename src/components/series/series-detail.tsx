@@ -185,7 +185,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({
           className="inline-flex items-center gap-1.5 text-xs font-mono text-editorial-muted hover:text-editorial-title transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Direktori Seri</span>
+          <span>Daftar Seri</span>
         </Link>
       </div>
 
@@ -219,7 +219,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({
                   {series.status === 'COMPLETED' ? 'Tamat' : 'Berjalan'}
                 </span>
                 <span className="text-editorial-faint">·</span>
-                <span className="tabular-nums">{sortedBooks.length} Volume Terdata</span>
+                <span className="tabular-nums">{sortedBooks.length} volume</span>
               </div>
 
               <h1 className="mt-3 text-2xl sm:text-4xl font-semibold text-editorial-title tracking-[-0.025em] leading-[1.15]">
@@ -277,7 +277,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
                 <span className="font-mono text-editorial-title font-medium flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-editorial-muted" />
-                  <span>Koleksi Seri Ini</span>
+                  <span>Koleksimu di Seri Ini</span>
                 </span>
                 <span className="font-mono text-xs text-editorial-muted tabular-nums">
                   <strong className="text-editorial-title font-semibold">
@@ -300,20 +300,20 @@ export const SeriesDetail = React.memo(function SeriesDetail({
               {volumeMatrix.length > 0 && (
                 <div className="space-y-2.5 pt-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-editorial-muted">
-                    <span>Urutan volume</span>
+                    <span>Daftar volume</span>
                     <div className="flex flex-wrap items-center gap-3 text-[10px]">
                       <span className="flex items-center gap-1">
                         <span className="text-editorial-title font-bold">●</span> Dimiliki
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="text-editorial-muted">○</span> Terbit
+                        <span className="text-editorial-muted">○</span> Sudah terbit
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="text-editorial-title">◌</span> Pre-order
+                        <span className="text-editorial-title">◌</span> Pre-Order
                       </span>
                       {gapSlots.length > 0 && (
                         <span className="flex items-center gap-1">
-                          <span className="text-danger font-bold">—</span> Belum terdata
+                          <span className="text-danger font-bold">—</span> Belum di katalog
                         </span>
                       )}
                     </div>
@@ -353,7 +353,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({
                                 onClick={() => toggleGapRun(runKey)}
                                 className="h-7 px-2 rounded-md text-[10px] font-mono bg-surface-raised text-editorial-muted border border-border-subtle hover:text-editorial-title transition-colors"
                               >
-                                Ringkas ↑
+                                Tutup ↑
                               </button>
                             </React.Fragment>
                           );
@@ -370,7 +370,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({
                             <span className="font-semibold">
                               Vol. {item.start}–{item.end}
                             </span>
-                            <span className="opacity-75">(Belum terdata · Lihat)</span>
+                            <span className="opacity-75">(Belum ada · Lihat)</span>
                           </button>
                         );
                       }
@@ -435,9 +435,9 @@ export const SeriesDetail = React.memo(function SeriesDetail({
                           }`}
                         >
                           {activeSlot.state === 'OWNED' && 'Sudah dimiliki'}
-                          {activeSlot.state === 'RELEASED' && 'Sudah rilis (belum dimiliki)'}
-                          {activeSlot.state === 'UPCOMING' && 'Pre-order'}
-                          {activeSlot.state === 'UNKNOWN_GAP' && 'Belum terdata di katalog'}
+                          {activeSlot.state === 'RELEASED' && 'Belum dimiliki'}
+                          {activeSlot.state === 'UPCOMING' && 'Pre-Order'}
+                          {activeSlot.state === 'UNKNOWN_GAP' && 'Belum masuk katalog'}
                         </span>
                       </div>
 
@@ -458,7 +458,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({
                         </div>
                       ) : (
                         <p className="text-xs text-editorial-muted">
-                          Volume ini belum tercatat di katalog Gramedia.
+                          Volume ini belum ada di katalog Gramedia.
                         </p>
                       )}
                     </div>
@@ -483,7 +483,7 @@ export const SeriesDetail = React.memo(function SeriesDetail({
                             ) : (
                               <>
                                 <Plus className="w-3.5 h-3.5" />
-                                <span>Tandai Milik</span>
+                                <span>Tambah Koleksi</span>
                               </>
                             )}
                           </button>
@@ -569,9 +569,9 @@ export const SeriesDetail = React.memo(function SeriesDetail({
             <div className="py-16 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2">
               <CheckCircle2 className="w-7 h-7 text-editorial-title mx-auto stroke-[1.5]" />
               <h3 className="text-sm font-medium text-editorial-title">
-                Semua volume di tab ini sudah terkumpul
+                Semua volume di tab ini sudah lengkap
               </h3>
-              <p className="text-xs text-editorial-muted">Koleksi untuk seri ini sudah lengkap.</p>
+              <p className="text-xs text-editorial-muted">Tidak ada volume yang kurang di seri ini.</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">

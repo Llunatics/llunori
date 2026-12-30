@@ -113,7 +113,7 @@ export const BookDetail = React.memo(function BookDetail({
             href="/"
             className="text-editorial-muted hover:text-editorial-title transition-colors"
           >
-            ← Katalog Utama
+            ← Kembali ke Katalog
           </Link>
         )}
 
@@ -189,8 +189,8 @@ export const BookDetail = React.memo(function BookDetail({
                     ? 'bg-accent text-accent-fg border-accent'
                     : 'bg-surface-raised hover:bg-border-subtle text-editorial-muted hover:text-editorial-title border-border-medium'
                 }`}
-                aria-label={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
-                title={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
+                aria-label={owned ? 'Hapus dari Koleksi' : 'Tambah ke Koleksi'}
+                title={owned ? 'Hapus dari Koleksi' : 'Tambah ke Koleksi'}
               >
                 {owned ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </button>
@@ -244,7 +244,7 @@ export const BookDetail = React.memo(function BookDetail({
 
               {showOriginalTitle && (
                 <p className="mt-2 text-xs sm:text-sm text-editorial-muted">
-                  Judul Asli: {book.originalTitle}
+                  Judul asli: {book.originalTitle}
                 </p>
               )}
             </div>
@@ -274,7 +274,7 @@ export const BookDetail = React.memo(function BookDetail({
 
               <div>
                 <span className="text-[11px] text-editorial-muted block mb-1.5">
-                  Tanggal terbit
+                  Tanggal rilis
                 </span>
                 <span className="text-xs text-editorial-title tabular-nums flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-editorial-muted shrink-0" />
@@ -299,7 +299,7 @@ export const BookDetail = React.memo(function BookDetail({
                   ISBN-13
                 </span>
                 <span className="text-xs text-editorial-title tabular-nums block truncate">
-                  {book.isbn13 || 'Belum tercatat'}
+                  {book.isbn13 || 'Belum ada'}
                 </span>
               </div>
             </div>
@@ -309,7 +309,7 @@ export const BookDetail = React.memo(function BookDetail({
               <div className="rounded-xl bg-surface-sunken border border-border-subtle p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-mono text-editorial-muted font-medium">
-                    Pilihan edisi &amp; varian
+                    Edisi &amp; varian lain
                   </h3>
                   <span className="text-[11px] font-mono text-editorial-faint tabular-nums">
                     {book.availableEditions.length} pilihan
@@ -386,7 +386,7 @@ export const BookDetail = React.memo(function BookDetail({
                 )
               ) : (
                 <p className="text-sm text-editorial-muted">
-                  Belum ada sinopsis untuk volume ini.
+                  Sinopsis untuk volume ini belum tersedia.
                 </p>
               )}
             </div>
@@ -398,7 +398,7 @@ export const BookDetail = React.memo(function BookDetail({
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border-medium hover:border-border-bold bg-surface-raised text-editorial-title transition-colors text-xs font-medium"
                 >
                   <Layers className="w-3.5 h-3.5 text-editorial-muted" />
-                  <span>Lihat seluruh volume seri &quot;{book.seriesName}&quot;</span>
+                  <span>Lihat semua volume seri &quot;{book.seriesName}&quot;</span>
                 </Link>
               </div>
             )}
@@ -414,7 +414,7 @@ export const BookDetail = React.memo(function BookDetail({
               Riwayat Harga
             </h2>
             <p className="mt-1 text-xs font-mono text-editorial-muted tabular-nums">
-              {priceSummary.snapshots.length} pencatatan
+              {priceSummary.snapshots.length} catatan harga
             </p>
           </div>
         )}
@@ -438,7 +438,7 @@ export const BookDetail = React.memo(function BookDetail({
                 href={`/series/${book.seriesId.replace('ser_', '')}`}
                 className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs font-medium text-editorial-muted hover:text-editorial-title transition-colors py-1"
               >
-                <span>Halaman Seri</span>
+                <span>Lihat Seri</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
@@ -472,7 +472,7 @@ export const BookDetail = React.memo(function BookDetail({
               Judul Serupa
             </h2>
             <p className="mt-1 text-xs font-mono text-editorial-muted">
-              Genre &amp; penerbit sejenis
+              Genre &amp; penerbit yang mirip
             </p>
           </div>
 

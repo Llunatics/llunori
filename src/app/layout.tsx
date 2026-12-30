@@ -23,9 +23,9 @@ const monoFont = JetBrains_Mono({
 const THEME_INIT_SCRIPT = `(function(){try{var m=localStorage.getItem('llunori_theme')||localStorage.getItem('nuvellite_theme');if(m==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');document.documentElement.setAttribute('data-theme','light');}else{document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: 'Llunori — Penanda tenang untuk tiap rilis baru',
+  title: 'Llunori — Pantau Rilis Manga & Light Novel Indonesia',
   description:
-    'Penanda tenang untuk tiap rilis baru manga dan light novel resmi Indonesia dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia.',
+    'Pantau jadwal terbit dan katalog resmi manga & light novel Indonesia dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia.',
   keywords: [
     'llunori',
     'manga indonesia',

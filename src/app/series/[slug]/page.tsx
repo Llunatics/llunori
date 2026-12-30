@@ -16,15 +16,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const series = getSeriesBySlug(slug);
   if (series) {
     return {
-      title: `${series.name} — Pelacak Volume Llunori`,
-      description: `Kelengkapan volume dan pelacak koleksi seri ${series.name} terbitan ${series.publisherName}.`,
+      title: `${series.name} — Daftar Volume | Llunori`,
+      description: `Cek daftar volume dan progres koleksi seri ${series.name} terbitan ${series.publisherName}.`,
     };
   }
   const archiveSeries = getArchiveSeriesBySlug(slug);
   if (archiveSeries) {
     return {
       title: `${archiveSeries.name} (Arsip) — Llunori`,
-      description: `Arsip seri ${archiveSeries.name} terbitan ${archiveSeries.publisherName} — tidak tersedia di Gramedia.`,
+      description: `Arsip seri ${archiveSeries.name} terbitan ${archiveSeries.publisherName} — sudah tidak tersedia di Gramedia.`,
     };
   }
   return { title: 'Seri Tidak Ditemukan — Llunori' };
@@ -65,7 +65,7 @@ export default async function SeriesDetailPage({ params }: PageProps) {
         );
       crossLink = regular
         ? { href: `/series/${regular.slug}`, label: 'Lihat Edisi Reguler →' }
-        : { href: '/bind-up', label: 'Direktori Bind-Up →' };
+        : { href: '/bind-up', label: 'Daftar Bind-Up →' };
     } else {
       const bindUpGroup = getBindUpGroupForSeriesSlug(series.slug);
       if (bindUpGroup?.seriesSlug) {

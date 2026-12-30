@@ -14,10 +14,10 @@ export function RadarShelf({ views }: { views: AnnouncementView[] }) {
       <div className="flex items-end justify-between gap-4 border-b border-border-subtle pb-4">
         <div className="min-w-0 flex-1">
           <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-editorial-title leading-tight">
-            Radar Lisensi Terbaru
+            Radar Lisensi
           </h2>
           <p className="mt-1 text-xs font-mono text-editorial-muted tabular-nums">
-            {views.length} pengumuman penerbit terkini
+            {views.length} info lisensi terbaru
           </p>
         </div>
 
@@ -25,7 +25,7 @@ export function RadarShelf({ views }: { views: AnnouncementView[] }) {
           href="/radar"
           className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs font-medium text-editorial-muted hover:text-editorial-title transition-colors py-1"
         >
-          <span>Semua Pengumuman</span>
+          <span>Lihat Semua</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>

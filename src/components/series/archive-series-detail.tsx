@@ -26,9 +26,9 @@ export function ArchiveSeriesDetail({ series }: ArchiveSeriesDetailProps) {
     ['Ilustrator', series.illustrator],
     ['Penerbit Indonesia', series.publisherName],
     ['Demografi', entry?.demographic],
-    ['Volume (INA)', entry?.volumesId ? `${entry.volumesId} vol` : null],
-    ['Status (INA)', entry?.statusId],
-    ['Vol. 1 Terbit', entry?.yearFirstVol],
+    ['Volume (ID)', entry?.volumesId ? `${entry.volumesId} vol` : null],
+    ['Status (ID)', entry?.statusId],
+    ['Terbit Pertama', entry?.yearFirstVol],
     ['Jenis Kertas', entry?.paperType],
     [
       'Rentang Harga',
@@ -49,7 +49,7 @@ export function ArchiveSeriesDetail({ series }: ArchiveSeriesDetailProps) {
           className="inline-flex items-center gap-1.5 text-xs font-mono text-editorial-muted hover:text-editorial-title transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Direktori Seri</span>
+          <span>Daftar Seri</span>
         </Link>
       </div>
 
@@ -117,7 +117,7 @@ export function ArchiveSeriesDetail({ series }: ArchiveSeriesDetailProps) {
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-editorial-muted">
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-raised border border-border-medium text-editorial-title text-[11px]">
                   <Archive className="w-3 h-3 text-editorial-muted" />
-                  <span>Arsip — tidak tersedia di Gramedia</span>
+                  <span>Arsip · Tidak tersedia di Gramedia</span>
                 </span>
                 <span className="px-2 py-0.5 rounded-md bg-surface-sunken border border-border-subtle text-editorial-muted text-[11px]">
                   {series.type === 'LIGHT_NOVEL' ? 'Light Novel' : 'Manga'}
@@ -143,7 +143,7 @@ export function ArchiveSeriesDetail({ series }: ArchiveSeriesDetailProps) {
                       </p>
                       <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-mono text-editorial-faint">
                         <Languages className="w-3 h-3" />
-                        Diterjemahkan otomatis dari MangaUpdates
+                        Terjemahan otomatis dari MangaUpdates
                       </p>
                     </>
                   ) : (
@@ -185,7 +185,7 @@ export function ArchiveSeriesDetail({ series }: ArchiveSeriesDetailProps) {
                   </a>
                 )}
                 <span className="text-[11px] text-editorial-faint font-mono">
-                  Sumber: Database Komunitas Kolektor Komik Indonesia
+                  Sumber: Database Komunitas Kolektor Komik Indonesia (KKI)
                 </span>
               </div>
             </div>

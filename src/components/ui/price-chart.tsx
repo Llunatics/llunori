@@ -26,9 +26,9 @@ export function PriceChart({ summary }: PriceChartProps) {
     return (
       <div className="border-y border-border-subtle py-3 text-xs font-mono text-editorial-muted flex flex-wrap items-center justify-between gap-2 tabular-nums">
         <span>
-          Riwayat Harga: Stabil di {formatRupiah(currentPrice)} ({snapshots.length || 1} pencatatan)
+          Riwayat harga: stabil di {formatRupiah(currentPrice)} ({snapshots.length || 1} catatan)
         </span>
-        <span className="text-editorial-faint">sejak tercatat</span>
+        <span className="text-editorial-faint">sejak masuk katalog</span>
       </div>
     );
   }
@@ -38,7 +38,7 @@ export function PriceChart({ summary }: PriceChartProps) {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
         <div className="p-3.5 rounded-xl bg-surface border border-border-subtle">
           <span className="text-[11px] text-editorial-muted block">
-            Harga terkini
+            Harga sekarang
           </span>
           <span className="text-base font-semibold text-editorial-title mt-1 block">
             {formatRupiah(currentPrice)}
@@ -98,9 +98,9 @@ export function PriceChart({ summary }: PriceChartProps) {
 
       <div className="p-5 rounded-xl bg-surface border border-border-subtle space-y-3">
         <div className="flex items-center justify-between text-xs font-mono text-editorial-muted">
-          <span>Fluktuasi Harga</span>
+          <span>Grafik Harga</span>
           <span className="text-[11px] text-editorial-faint tabular-nums">
-            {snapshots.length} pencatatan
+            {snapshots.length} catatan
           </span>
         </div>
 
@@ -156,8 +156,8 @@ export function PriceChart({ summary }: PriceChartProps) {
         </div>
 
         <div className="flex items-center justify-between text-[11px] font-mono text-editorial-faint pt-2 border-t border-border-subtle tabular-nums">
-          <span>Mulai: {formatDateWIB(snapshots[0]?.observedAt)}</span>
-          <span>Terakhir: {formatDateWIB(snapshots[snapshots.length - 1]?.observedAt)}</span>
+          <span>Awal: {formatDateWIB(snapshots[0]?.observedAt)}</span>
+          <span>Terbaru: {formatDateWIB(snapshots[snapshots.length - 1]?.observedAt)}</span>
         </div>
       </div>
     </div>

@@ -22,11 +22,11 @@ export function Footer() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           {/* Brand */}
           <div className="space-y-2">
-            <Link href="/" className="group inline-flex" aria-label="Llunori Beranda">
+            <Link href="/" className="group inline-flex" aria-label="Beranda Llunori">
               <LlunoriLogo markClassName="w-[20px] h-[20px]" wordmarkClassName="text-base" />
             </Link>
             <p className="text-xs text-editorial-muted leading-relaxed max-w-xs">
-              Penanda tenang untuk tiap rilis baru manga &amp; light novel resmi Indonesia.
+              Katalog dan jadwal rilis resmi manga &amp; light novel Indonesia.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 pt-5 border-t border-border-subtle flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between text-[11px] font-mono text-editorial-faint">
-          <span>Data sinkronisasi Gramedia Indonesia &amp; KKI</span>
+          <span>Sumber data: Gramedia Indonesia &amp; KKI</span>
           <span>© {new Date().getFullYear()} Llunori</span>
         </div>
       </div>

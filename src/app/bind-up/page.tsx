@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Edisi Bind-Up & Omnibus — Llunori',
   description:
-    'Direktori edisi bind-up dan omnibus komik Indonesia: beberapa volume original digabung dalam satu buku tebal. Terbitan Elex Media, m&c!, dan Phoenix Gramedia Indonesia. Terdeteksi otomatis setiap ada rilisan bind-up baru.',
+    'Daftar komik edisi Bind-Up dan Omnibus resmi Indonesia: beberapa volume reguler digabung dalam satu buku tebal. Terbitan Elex Media, m&c!, dan Phoenix Gramedia Indonesia.',
 };
 
 export default function BindUpPage() {

@@ -115,7 +115,7 @@ export function Header() {
                 className={`group shrink-0 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
                   isScrolled ? 'scale-[0.94]' : 'scale-100'
                 }`}
-                aria-label="Llunori Beranda"
+                aria-label="Beranda Llunori"
               >
                 <LlunoriLogo
                   markClassName="w-[22px] h-[22px]"
@@ -161,7 +161,7 @@ export function Header() {
                 className={`px-3 sm:px-3.5 rounded-lg border border-border-medium bg-surface/90 hover:bg-surface-raised hover:border-border-bold flex items-center gap-2.5 text-xs text-editorial-muted hover:text-editorial-title transition-[height,background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] ${
                   isScrolled ? 'h-8' : 'h-9'
                 }`}
-                aria-label="Cari judul, ISBN, pengarang, seri"
+                aria-label="Cari judul, seri, pengarang, atau ISBN"
               >
                 <Search className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline text-xs font-normal">

@@ -3,8 +3,8 @@ import { CalendarView } from '@/components/calendar/calendar-view';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Kalender Rilis Manga & Light Novel — Llunori',
-  description: 'Jadwal terbit komik dan light novel di Indonesia dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia.',
+  title: 'Kalender Rilis — Llunori',
+  description: 'Jadwal terbit manga dan light novel resmi Indonesia dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia.',
 };
 
 export default function CalendarPage() {

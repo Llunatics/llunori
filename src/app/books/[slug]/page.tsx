@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${book.title} — Llunori`,
-    description: `Rilisan ${book.category} terbitan ${book.publisherName}. Cek harga, tanggal rilis, sinopsis, dan volume buku.`,
+    description: `${book.category} terbitan ${book.publisherName}. Cek harga, jadwal rilis, sinopsis, dan info volume lainnya di Llunori.`,
   };
 }
 

@@ -4,8 +4,8 @@ import { SeriesDirectoryView } from '@/components/series/series-directory-view';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Direktori Seri Manga & Light Novel — Llunori',
-  description: 'Daftar lengkap seri komik dan light novel dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia, termasuk arsip terbitan lama dari Database Komunitas Kolektor Komik Indonesia.',
+  title: 'Daftar Seri Manga & Light Novel — Llunori',
+  description: 'Daftar lengkap seri manga dan light novel dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia, termasuk arsip terbitan lama dari Komunitas Kolektor Komik Indonesia (KKI).',
 };
 
 export default function SeriesDirectoryPage() {

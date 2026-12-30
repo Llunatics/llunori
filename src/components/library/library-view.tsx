@@ -204,10 +204,10 @@ export const LibraryView = React.memo(function LibraryView({
     reader.onload = (event) => {
       const content = event.target?.result as string;
       if (content && importJSON(content)) {
-        setImportStatus({ ok: true, text: 'Koleksi berhasil dipulihkan.' });
+        setImportStatus({ ok: true, text: 'Koleksi berhasil diimpor.' });
         setTimeout(() => setImportStatus(null), 3000);
       } else {
-        setImportStatus({ ok: false, text: 'Gagal mengimpor: format file JSON tidak valid.' });
+        setImportStatus({ ok: false, text: 'Gagal impor — format file JSON tidak sesuai.' });
         setTimeout(() => setImportStatus(null), 3500);
       }
     };
@@ -229,8 +229,8 @@ export const LibraryView = React.memo(function LibraryView({
     if (missingBooks.length > 0) {
       list.push({
         value: 'MISSING',
-        label: 'Terlewat',
-        mobileLabel: 'Terlewat',
+        label: 'Belum Punya',
+        mobileLabel: 'Kurang',
         count: missingBooks.length,
         tone: 'danger',
       });
@@ -258,7 +258,7 @@ export const LibraryView = React.memo(function LibraryView({
                   onClick={() => toggleSort('title')}
                   className="inline-flex items-center gap-1 hover:text-editorial-title"
                 >
-                  <span>Judul Buku</span>
+                  <span>Judul</span>
                   <ArrowUpDown className="w-3 h-3" />
                 </button>
               </th>
@@ -340,12 +340,12 @@ export const LibraryView = React.memo(function LibraryView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2.5">
             <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
-              {profile ? `Koleksi ${profile.name}` : 'Koleksi & Rak Buku'}
+              {profile ? `Koleksi ${profile.name}` : 'Koleksi & Wishlist'}
             </h1>
 
             <p className="text-sm sm:text-base text-editorial-body leading-relaxed">
-              Koleksi tersimpan lokal di perangkat ini tanpa perlu login. Cadangkan ke JSON dan
-              pulihkan kapan saja.
+              Semua koleksi tersimpan langsung di perangkat ini tanpa perlu login. Bisa di-backup ke
+              JSON dan diimpor lagi kapan saja.
             </p>
           </div>
 
@@ -355,7 +355,7 @@ export const LibraryView = React.memo(function LibraryView({
               type="button"
               onClick={handleExport}
               className="flex-1 sm:flex-none h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-lg border border-border-medium hover:bg-surface-raised text-editorial-muted hover:text-editorial-title text-xs font-mono transition-colors"
-              title="Cadangkan koleksi ke file JSON"
+              title="Simpan backup koleksi ke file JSON"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Ekspor JSON</span>
@@ -371,13 +371,13 @@ export const LibraryView = React.memo(function LibraryView({
               <button
                 type="button"
                 onClick={() => {
-                  if (confirm('Yakin ingin mengosongkan seluruh koleksi perpustakaan?')) {
+                  if (confirm('Yakin mau hapus semua isi koleksimu?')) {
                     clearAll();
                   }
                 }}
                 className="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center border border-border-subtle hover:border-danger/30 hover:bg-danger/10 text-editorial-muted hover:text-danger transition-colors"
-                title="Kosongkan data koleksi"
-                aria-label="Kosongkan data koleksi"
+                title="Hapus semua koleksi"
+                aria-label="Hapus semua koleksi"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -549,13 +549,13 @@ export const LibraryView = React.memo(function LibraryView({
               {ownedBooks.length === 0 ? (
                 <LibraryEmpty
                   icon={<BookOpen className="w-5 h-5" />}
-                  title="Belum ada buku di koleksi"
-                  description="Tekan tombol (+) di kartu buku untuk menandai volume yang sudah dimiliki."
+                  title="Koleksimu masih kosong"
+                  description="Klik tombol (+) di buku yang sudah kamu punya untuk memasukkannya ke sini."
                   ctaHref="/"
-                  ctaLabel="Jelajahi Katalog"
+                  ctaLabel="Lihat Katalog"
                 />
               ) : viewMode === 'table' ? (
-                renderTable(ownedBooks, 'Daftar Koleksi Buku Dimiliki')
+                renderTable(ownedBooks, 'Daftar koleksi yang dimiliki')
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
                   {ownedBooks.map((book) => (
@@ -571,13 +571,13 @@ export const LibraryView = React.memo(function LibraryView({
               {wishlistBooks.length === 0 ? (
                 <LibraryEmpty
                   icon={<Bookmark className="w-5 h-5" />}
-                  title="Belum ada buku di wishlist"
-                  description="Tekan ikon penanda di kartu buku untuk menyimpan judul incaran."
+                  title="Wishlist masih kosong"
+                  description="Klik ikon bookmark di buku yang lagi kamu incar untuk menyimpannya di sini."
                   ctaHref="/"
                   ctaLabel="Cari Buku Incaran"
                 />
               ) : viewMode === 'table' ? (
-                renderTable(wishlistBooks, 'Daftar Wishlist Buku')
+                renderTable(wishlistBooks, 'Daftar Wishlist')
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
                   {wishlistBooks.map((book) => (
@@ -593,10 +593,10 @@ export const LibraryView = React.memo(function LibraryView({
               {trackedSeries.length === 0 ? (
                 <LibraryEmpty
                   icon={<Layers className="w-5 h-5" />}
-                  title="Belum ada seri terlacak"
-                  description="Seri muncul di sini setelah ada volume yang ditandai dimiliki."
+                  title="Belum ada seri yang diikuti"
+                  description="Tandai minimal satu volume sebagai dimiliki, nanti progres serinya muncul di sini."
                   ctaHref="/series"
-                  ctaLabel="Buka Direktori Seri"
+                  ctaLabel="Lihat Daftar Seri"
                 />
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -620,20 +620,20 @@ export const LibraryView = React.memo(function LibraryView({
               {missingBooks.length === 0 ? (
                 <LibraryEmpty
                   icon={<CheckCircle2 className="w-5 h-5" />}
-                  title="Koleksi serimu lengkap"
-                  description="Tidak ada volume yang terlewat dari seri yang kamu ikuti."
+                  title="Koleksi serimu sudah lengkap"
+                  description="Tidak ada volume yang kurang dari seri yang kamu ikuti."
                   ctaHref="/"
-                  ctaLabel="Jelajahi Rilisan Baru"
+                  ctaLabel="Cek Rilis Terbaru"
                 />
               ) : viewMode === 'table' ? (
-                renderTable(missingBooks, 'Daftar Volume Terlewat')
+                renderTable(missingBooks, 'Daftar volume yang belum dimiliki')
               ) : (
                 <div className="space-y-6">
                   <div className="p-4 rounded-xl bg-danger/10 border border-danger/25 text-xs text-danger flex items-center gap-2.5">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>
-                      <strong className="font-semibold">Volume terlewat:</strong> volume yang sudah
-                      terbit dari seri yang kamu ikuti, tetapi belum ditandai dimiliki.
+                      <strong className="font-semibold">Belum punya:</strong> volume yang sudah
+                      terbit dari seri yang kamu ikuti, tapi belum kamu tandai.
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">

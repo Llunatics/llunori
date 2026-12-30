@@ -44,12 +44,12 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
       {/* 1. Header */}
       <section className="max-w-3xl space-y-3 border-b border-border-subtle pb-7">
         <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
-          Bind-Up &amp; Omnibus Indonesia
+          Edisi Bind-Up &amp; Omnibus
         </h1>
 
         <p className="text-sm sm:text-base text-editorial-body leading-relaxed max-w-2xl">
-          Beberapa volume original digabung dalam satu buku tebal. Direktori ini terdeteksi
-          otomatis setiap kali ada rilisan bind-up baru dari Elex Media, m&amp;c!, atau Phoenix
+          Komik yang menggabungkan beberapa volume reguler ke dalam satu buku tebal. Daftar ini
+          diperbarui otomatis tiap ada edisi Bind-Up baru dari Elex Media, m&amp;c!, atau Phoenix
           Gramedia Indonesia.
         </p>
 
@@ -74,7 +74,7 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari judul seri bind-up…"
+            placeholder="Cari judul seri Bind-Up…"
             className="w-full h-10 pl-10 pr-9 rounded-lg bg-surface border border-border-medium focus:border-border-bold text-editorial-title placeholder:text-editorial-faint focus:outline-none transition-colors text-base sm:text-xs"
           />
           {searchQuery && (
@@ -120,7 +120,7 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
                 Judul (A–Z)
               </option>
               <option value="volumes_high" className="bg-surface text-editorial-title">
-                Vol. Terbanyak
+                Volume Terbanyak
               </option>
               <option value="latest" className="bg-surface text-editorial-title">
                 Rilis Terbaru
@@ -136,10 +136,10 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
         <div className="py-20 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
           <BookCopy className="w-8 h-8 text-editorial-faint mx-auto stroke-[1.5]" />
           <h3 className="text-sm font-medium text-editorial-title">
-            Tidak ada edisi bind-up yang sesuai
+            Edisi Bind-Up yang dicari belum ketemu
           </h3>
           <p className="text-xs text-editorial-muted">
-            Coba ubah kata kunci atau bersihkan filter pencarian.
+            Coba ganti kata kunci atau reset filternya.
           </p>
         </div>
       ) : (
@@ -175,7 +175,7 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
                       {group.displayName}
                     </h3>
                     <p className="mt-1 text-xs font-mono text-editorial-muted tabular-nums">
-                      {group.volumeCount} volume dalam edisi bind-up
+                      {group.volumeCount} volume edisi Bind-Up
                     </p>
                   </div>
 
@@ -199,19 +199,18 @@ export function BindUpDirectoryView({ groups, publishers }: BindUpDirectoryViewP
       <section className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 space-y-2.5">
         <div className="flex items-center gap-2 text-editorial-title">
           <Layers className="w-4 h-4 text-editorial-muted shrink-0" />
-          <h2 className="text-sm font-semibold">Cara kerja deteksi otomatis</h2>
+          <h2 className="text-sm font-semibold">Cara deteksi edisi Bind-Up</h2>
         </div>
         <p className="text-xs text-editorial-body leading-relaxed max-w-3xl">
-          Setiap buku yang masuk katalog dipindai polanya —{' '}
-          <span className="font-mono text-editorial-title">bind up</span>,{' '}
-          <span className="font-mono text-editorial-title">omnibus</span>,{' '}
-          <span className="font-mono text-editorial-title">complete edition</span>,{' '}
-          <span className="font-mono text-editorial-title">ultimate</span>,{' '}
+          Setiap buku yang masuk katalog dicek otomatis dari judulnya — seperti{' '}
+          <span className="font-mono text-editorial-title">Bind-Up</span>,{' '}
+          <span className="font-mono text-editorial-title">Omnibus</span>,{' '}
+          <span className="font-mono text-editorial-title">Complete Edition</span>,{' '}
+          <span className="font-mono text-editorial-title">Ultimate</span>,{' '}
           <span className="font-mono text-editorial-title">2-in-1 / 3-in-1</span>,{' '}
-          <span className="font-mono text-editorial-title">trilogi</span>, dan{' '}
-          <span className="font-mono text-editorial-title">edisi koleksi</span>. Edisi bundel
-          biasa (complete set / box set) dan cetak ulang premium sengaja tidak dihitung sebagai
-          bind-up.
+          <span className="font-mono text-editorial-title">Trilogi</span>, dan{' '}
+          <span className="font-mono text-editorial-title">Edisi Koleksi</span>. Paket bundel
+          biasa (Complete Set / Box Set) dan cetak ulang premium sengaja tidak dimasukkan ke sini.
         </p>
       </section>
     </div>

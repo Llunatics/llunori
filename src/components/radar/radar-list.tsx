@@ -157,7 +157,7 @@ export function RadarList({
       {/* 1. Real KPI Ledger (single top & bottom hairlines, no flat card boxes) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-5 border-y border-border-subtle font-mono tabular-nums">
         <div>
-          <span className="text-[11px] text-editorial-muted block">Sinyal aktif</span>
+          <span className="text-[11px] text-editorial-muted block">Info aktif</span>
           <span className="text-2xl font-semibold text-editorial-title mt-1 block">
             {active.length}
           </span>
@@ -185,7 +185,7 @@ export function RadarList({
       {/* 2. Symmetric Filter & View Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs font-mono text-editorial-muted tabular-nums">
-          Menampilkan <strong className="text-editorial-title font-semibold">{visible.length}</strong>{' '}
+          <strong className="text-editorial-title font-semibold">{visible.length}</strong>{' '}
           pengumuman aktif
         </p>
 
@@ -312,9 +312,9 @@ export function RadarList({
             tableRows.length === 0 ? (
               <div className="py-16 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
                 <Layers className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
-                <h3 className="text-sm font-medium text-editorial-title">Tidak ada entri</h3>
+                <h3 className="text-sm font-medium text-editorial-title">Belum ada pengumuman</h3>
                 <p className="text-xs text-editorial-muted">
-                  Tidak ada pengumuman lisensi untuk penerbit yang dipilih.
+                  Belum ada info lisensi dari penerbit ini.
                 </p>
               </div>
             ) : (
@@ -426,9 +426,9 @@ export function RadarList({
           ) : (
             <div className="py-16 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-3">
               <Layers className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
-              <h3 className="text-sm font-medium text-editorial-title">Tidak ada pengumuman</h3>
+              <h3 className="text-sm font-medium text-editorial-title">Belum ada pengumuman</h3>
               <p className="text-xs text-editorial-muted">
-                Belum ada pengumuman yang sesuai dengan filter penerbit saat ini.
+                Belum ada info lisensi dari penerbit ini.
               </p>
               <button
                 type="button"
@@ -466,10 +466,10 @@ export function RadarList({
             aria-expanded={showStale}
           >
             <span className="text-xs font-mono text-editorial-muted">
-              Arsip pengumuman lama (&gt;18 bulan)
+              Pengumuman lama (lebih dari 18 bulan)
             </span>
             <span className="font-mono text-xs text-editorial-title tabular-nums">
-              {showStale ? 'Ringkas ↑' : `Lihat (${stale.length}) ↓`}
+              {showStale ? 'Tutup ↑' : `Lihat (${stale.length}) ↓`}
             </span>
           </button>
           <div className="lln-collapse" data-open={showStale ? 'true' : 'false'}>

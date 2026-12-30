@@ -94,8 +94,8 @@ export const ReleaseCard = React.memo(function ReleaseCard({
                 ? 'bg-accent text-accent-fg border-accent'
                 : 'border-transparent text-editorial-muted hover:text-editorial-title hover:bg-surface'
             }`}
-            aria-label={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
-            title={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
+            aria-label={owned ? 'Hapus dari Koleksi' : 'Tambah ke Koleksi'}
+            title={owned ? 'Hapus dari Koleksi' : 'Tambah ke Koleksi'}
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -192,8 +192,8 @@ export const ReleaseCard = React.memo(function ReleaseCard({
                 ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
                 : 'bg-black/75 hover:bg-black text-zinc-200 border-white/15'
             }`}
-            aria-label={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
-            title={owned ? 'Sudah Dimiliki' : 'Tambah ke Koleksi'}
+            aria-label={owned ? 'Hapus dari Koleksi' : 'Tambah ke Koleksi'}
+            title={owned ? 'Hapus dari Koleksi' : 'Tambah ke Koleksi'}
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span

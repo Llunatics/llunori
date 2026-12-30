@@ -31,7 +31,7 @@ export function MobileNav() {
 
   return (
     <nav
-      aria-label="Navigasi Bawah"
+      aria-label="Navigasi bawah"
       className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-background/85 backdrop-blur-md border-t border-border-subtle pb-[env(safe-area-inset-bottom,0px)]"
     >
       <motion.div layoutRoot className="grid grid-cols-4 h-14 max-w-md mx-auto">

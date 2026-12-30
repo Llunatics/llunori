@@ -19,7 +19,7 @@ export function KkiDataBlock({ enrichment: e }: KkiDataBlockProps) {
   if (e.volumesJp) rows.push(['Volume (Jepang)', e.volumesJp]);
   if (e.statusJp) rows.push(['Status (Jepang)', e.statusJp]);
   if (e.paperType) rows.push(['Jenis Kertas', e.paperType]);
-  if (e.yearFirstVol) rows.push(['Vol. 1 Terbit', e.yearFirstVol]);
+  if (e.yearFirstVol) rows.push(['Terbit Pertama', e.yearFirstVol]);
   const price =
     e.priceMin && e.priceMax ? `${e.priceMin} – ${e.priceMax}` : e.priceMax || e.priceMin;
   if (price) rows.push(['Rentang Harga', price]);
@@ -62,7 +62,7 @@ export function KkiDataBlock({ enrichment: e }: KkiDataBlockProps) {
           </a>
         )}
         <span className="text-[11px] text-editorial-faint font-mono">
-          Sumber: Database Komunitas Kolektor Komik Indonesia
+          Sumber: Database Komunitas Kolektor Komik Indonesia (KKI)
         </span>
       </div>
     </div>

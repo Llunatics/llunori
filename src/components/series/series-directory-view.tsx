@@ -286,7 +286,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
           statusFilter === 'ALL'
             ? 'Semua Status'
             : statusFilter === 'ONGOING'
-              ? 'Berlangsung'
+              ? 'Berjalan'
               : statusFilter === 'COMPLETED'
                 ? 'Tamat'
                 : 'Arsip Lama',
@@ -297,7 +297,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
           setStatusFilter(val as 'ALL' | 'COMPLETED' | 'ONGOING' | 'ARCHIVE'),
         options: [
           { value: 'ALL', label: 'Semua Status' },
-          { value: 'ONGOING', label: 'Berlangsung' },
+          { value: 'ONGOING', label: 'Berjalan' },
           { value: 'COMPLETED', label: 'Tamat' },
           { value: 'ARCHIVE', label: 'Arsip Lama' },
         ],
@@ -332,15 +332,15 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
             ? 'Judul (A–Z)'
             : sortBy === 'volumes_high'
               ? 'Volume Terbanyak'
-              : 'Volume Sedikit',
+              : 'Volume Paling Sedikit',
         isNonDefault: sortBy !== 'name',
-        title: 'Urutkan Berdasarkan',
+        title: 'Urutkan',
         currentValue: sortBy,
         setter: (val: string) => setSortBy(val as 'name' | 'volumes_high' | 'volumes_low'),
         options: [
           { value: 'name', label: 'Judul (A–Z)' },
           { value: 'volumes_high', label: 'Volume Terbanyak' },
-          { value: 'volumes_low', label: 'Volume Sedikit' },
+          { value: 'volumes_low', label: 'Volume Paling Sedikit' },
         ],
       },
     ],
@@ -462,16 +462,16 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
       {/* 1. Header */}
       <section className="max-w-3xl space-y-3 border-b border-border-subtle pb-7">
         <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
-          Direktori Seri
+          Daftar Seri
         </h1>
 
         <p className="text-sm sm:text-base text-editorial-body leading-relaxed max-w-2xl">
-          Daftar seri manga dan light novel dari Elex Media Komputindo, m&amp;c!, dan Phoenix
-          Gramedia Indonesia —{' '}
+          Semua seri manga dan light novel dari Elex Media Komputindo, m&amp;c!, dan Phoenix
+          Gramedia Indonesia — total{' '}
           <span className="font-mono font-semibold text-editorial-title tabular-nums">
             {allSeries.length.toLocaleString('id-ID')}
           </span>{' '}
-          seri terdaftar termasuk arsip terbitan lama.
+          seri termasuk arsip terbitan lama.
         </p>
 
         <div className="pt-1">
@@ -480,7 +480,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
             data-testid="series-bindup-link"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-editorial-muted hover:text-editorial-title transition-colors"
           >
-            <span>Lihat Direktori Edisi Bind-Up &amp; Omnibus</span>
+            <span>Lihat daftar edisi Bind-Up &amp; Omnibus</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -495,7 +495,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari judul seri, pengarang, penerbit…"
+              placeholder="Cari judul seri, pengarang, atau penerbit…"
               className="w-full h-10 pl-10 pr-9 rounded-lg bg-surface border border-border-medium focus:border-border-bold text-editorial-title placeholder:text-editorial-faint focus:outline-none transition-colors text-base sm:text-sm"
             />
             {searchQuery && (
@@ -572,7 +572,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
                   {statusFilter === 'COMPLETED'
                     ? 'Tamat'
                     : statusFilter === 'ONGOING'
-                      ? 'Berlangsung'
+                      ? 'Berjalan'
                       : 'Arsip Lama'}
                 </span>
                 <button
@@ -601,7 +601,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
             {sortBy !== 'name' && (
               <span className="inline-flex items-center gap-1.5 rounded-md bg-surface-raised border border-border-medium px-2.5 py-1 text-editorial-title text-xs">
                 <span>
-                  Urutan: {sortBy === 'volumes_high' ? 'Volume Terbanyak' : 'Volume Sedikit'}
+                  Urutan: {sortBy === 'volumes_high' ? 'Volume Terbanyak' : 'Volume Paling Sedikit'}
                 </span>
                 <button
                   type="button"
@@ -645,7 +645,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
                   key="series-filter-panel"
                   role="dialog"
                   aria-modal="true"
-                  aria-label="Filter Direktori Seri"
+                  aria-label="Filter Daftar Seri"
                   data-testid="series-filter-sheet"
                   initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -719,7 +719,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
                           <div className="flex items-center gap-2">
                             <SlidersHorizontal className="h-4 w-4 text-editorial-muted" />
                             <h2 className="text-base font-semibold text-editorial-title">
-                              Filter Direktori Seri
+                              Filter Daftar Seri
                             </h2>
                           </div>
                           <button
@@ -875,10 +875,10 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
                     )}
 
                     <div className="mt-2.5 flex items-baseline justify-between text-[11px] font-mono text-editorial-muted tabular-nums">
-                      <span>{series.totalVolumes} Volume</span>
+                      <span>{series.totalVolumes} vol</span>
                       {ownedCount > 0 && (
                         <span className="text-editorial-title font-medium">
-                          {ownedCount} Milik ({percent}%)
+                          {ownedCount} dimiliki ({percent}%)
                         </span>
                       )}
                     </div>
