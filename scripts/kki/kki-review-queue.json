@@ -140,20 +140,6 @@
   "reason": "score-below-auto"
  },
  {
-  "nuvelliteSeriesId": "ser_blue-lock",
-  "nuvelliteTitle": "Blue Lock",
-  "nuvelliteType": "MANGA",
-  "nuvelliteAuthor": "Muneyuki Kaneshiro",
-  "kkiTitle": "Blue Lock (PGI)",
-  "kkiMedium": "MANGA",
-  "kkiAuthor": "Cerita: Muneyuki Kaneshiro; Gambar: Yusuke Nomura",
-  "kkiPublisher": "Phoenix",
-  "score": 89.2,
-  "authorScore": 90.0,
-  "crossMedium": false,
-  "reason": "score-below-auto"
- },
- {
   "nuvelliteSeriesId": "ser_tokyo-ghoul-re-1-limited",
   "nuvelliteTitle": "Tokyo Ghoul: Re 1 Limited",
   "nuvelliteType": "MANGA",
@@ -220,6 +206,20 @@
   "kkiPublisher": "Level",
   "score": 88.3,
   "authorScore": 95.0,
+  "crossMedium": false,
+  "reason": "score-below-auto"
+ },
+ {
+  "nuvelliteSeriesId": "ser_barakamon-days",
+  "nuvelliteTitle": "Barakamon Days",
+  "nuvelliteType": "MANGA",
+  "nuvelliteAuthor": "Satsuki Yoshino",
+  "kkiTitle": "Barakamon",
+  "kkiMedium": "MANGA",
+  "kkiAuthor": "Satsuki Yoshino",
+  "kkiPublisher": "Elex",
+  "score": 87.5,
+  "authorScore": 100.0,
   "crossMedium": false,
   "reason": "score-below-auto"
  },
@@ -490,20 +490,6 @@
   "reason": "score-below-auto"
  },
  {
-  "nuvelliteSeriesId": "ser_slam-dunk",
-  "nuvelliteTitle": "Slam Dunk",
-  "nuvelliteType": "MANGA",
-  "nuvelliteAuthor": "Inoue Takehiko",
-  "kkiTitle": "Slam Dunk (Deluxe)",
-  "kkiMedium": "MANGA",
-  "kkiAuthor": "Takehiko Inoue",
-  "kkiPublisher": "Elex",
-  "score": 84.7,
-  "authorScore": 95.0,
-  "crossMedium": false,
-  "reason": "score-below-auto"
- },
- {
   "nuvelliteSeriesId": "ser_bungo-stray-dogs-storm-bringer",
   "nuvelliteTitle": "Bungo Stray Dogs - Storm Bringer",
   "nuvelliteType": "MANGA",
@@ -765,6 +751,20 @@
   "kkiAuthor": "Tite Kubo",
   "kkiPublisher": "M&C!",
   "score": 78.1,
+  "authorScore": 100.0,
+  "crossMedium": false,
+  "reason": "score-below-auto"
+ },
+ {
+  "nuvelliteSeriesId": "ser_doraemon-nobitas-earth-symphony",
+  "nuvelliteTitle": "Doraemon: Nobita's Earth Symphony Movie",
+  "nuvelliteType": "MANGA",
+  "nuvelliteAuthor": "Fujiko F. Fujio",
+  "kkiTitle": "Movie Doraemon Nobita's Sky Utopia",
+  "kkiMedium": "MANGA",
+  "kkiAuthor": "Fujiko F. Fujio",
+  "kkiPublisher": "Elex",
+  "score": 77.7,
   "authorScore": 100.0,
   "crossMedium": false,
   "reason": "score-below-auto"

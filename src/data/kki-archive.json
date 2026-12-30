@@ -364,13 +364,13 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/bfj1a4n/1-3-chiba-kozue",
   "pranala": "https://www.mncgramedia.id/books/4065/13-vol-01",
   "notes": null,
-  "pranalaCover": "https://media.mncgramedia.id/images/books/4065/1-3_01_1678952755.jpg",
-  "pranalaCoverSource": "https://www.mncgramedia.id/books/4065/13-vol-01",
-  "pranalaStatus": "ok",
   "mu": {
    "status": "blocked",
    "fetchedAt": "2026-11-13"
-  }
+  },
+  "pranalaCover": "https://media.mncgramedia.id/images/books/4065/1-3_01_1678952755.jpg",
+  "pranalaCoverSource": "https://www.mncgramedia.id/books/4065/13-vol-01",
+  "pranalaStatus": "ok"
  },
  {
   "id": "kki_16-jump",
@@ -420,13 +420,13 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/1wozk2b/100-mankai-no-suki-o-ageru",
   "pranala": "https://www.mncgramedia.id/books/4494/100-blossoms-of-love-01",
   "notes": null,
-  "pranalaCover": "https://media.mncgramedia.id/images/books/4494/100_BLOSSOMS_OF_LOVE_01_1678952829.jpg",
-  "pranalaCoverSource": "https://www.mncgramedia.id/books/4494/100-blossoms-of-love-01",
-  "pranalaStatus": "ok",
   "mu": {
    "status": "blocked",
    "fetchedAt": "2026-11-13"
-  }
+  },
+  "pranalaCover": "https://media.mncgramedia.id/images/books/4494/100_BLOSSOMS_OF_LOVE_01_1678952829.jpg",
+  "pranalaCoverSource": "https://www.mncgramedia.id/books/4494/100-blossoms-of-love-01",
+  "pranalaStatus": "ok"
  },
  {
   "id": "kki_100-days-left",
@@ -714,7 +714,11 @@
   "publisherJp": "Shogakukan",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/ktr1ti2/20-seiki-shounen",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-17"
+  }
  },
  {
   "id": "kki_21-emon",
@@ -840,7 +844,11 @@
   "publisherJp": "Shogakukan",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/ur44nr4/30-debut",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-17"
+  }
  },
  {
   "id": "kki_37-c-boyfriend",
@@ -891,6 +899,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/x86gk1e/heinetsu-37-2oc",
   "pranala": "https://www.mncgramedia.id/books/2138/372-the-warmth-of-your-love",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-17"
+  },
   "pranalaStatus": "miss"
  },
  {
@@ -914,6 +926,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/emu4dj1/37-5-c-no-namida",
   "pranala": "https://www.mncgramedia.id/books/2796/375-c-tears-01",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-20"
+  },
   "pranalaCover": "https://media.mncgramedia.id/images/books/2796/2921_37.5_C_Tears_01_1678952526.jpg",
   "pranalaCoverSource": "https://www.mncgramedia.id/books/2796/375-c-tears-01",
   "pranalaStatus": "ok"
@@ -1226,6 +1242,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/svaeviw/delinquent-cinderella",
   "pranala": "https://www.mncgramedia.id/books/947/a-bad-cinderella-2",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-20"
+  },
   "pranalaCover": "https://media.mncgramedia.id/images/books/947/9786022107364_1678952100.jpg",
   "pranalaCoverSource": "https://www.mncgramedia.id/books/947/a-bad-cinderella-2",
   "pranalaStatus": "ok"
@@ -1304,7 +1324,11 @@
   "publisherJp": "Hakusensha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/qp2zm7n/nemurenu-kishi-ni-hanataba-o",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-17"
+  }
  },
  {
   "id": "kki_a-breathtaking-love",
@@ -1380,7 +1404,11 @@
   "publisherJp": "Mag Garden",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/ke4mjkw/asatte-no-houkou",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-20"
+  }
  },
  {
   "id": "kki_a-dream-in-march",
@@ -1750,6 +1778,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/920d4pa/gekkou-kuroneko-ya",
   "pranala": "https://www.mncgramedia.id/books/1548/a-magical-cat-store",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-24"
+  },
   "pranalaCover": "https://media.mncgramedia.id/images/books/1548/9786022662068_1678952219.jpg",
   "pranalaCoverSource": "https://www.mncgramedia.id/books/1548/a-magical-cat-store",
   "pranalaStatus": "ok"
@@ -2151,7 +2183,11 @@
   "publisherJp": "Shogakukan",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/lta5jmu/taiyou-no-mokushiroku-dai-2-bu-kenkoku-hen",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-20"
+  }
  },
  {
   "id": "kki_a-springtime-with-ninjas",
@@ -2173,7 +2209,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/7dzcktt/hana-to-shinobi",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-24"
+  }
  },
  {
   "id": "kki_a-tale-for-you",
@@ -2305,6 +2345,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/z5tipwi/tengoku-no-kippu",
   "pranala": "https://www.mncgramedia.id/books/2305/a-ticket-to-heaven",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-24"
+  },
   "pranalaCover": "https://media.mncgramedia.id/images/books/2305/9786023390366_1678952339.jpg",
   "pranalaCoverSource": "https://www.mncgramedia.id/books/2305/a-ticket-to-heaven",
   "pranalaStatus": "ok"
@@ -2487,6 +2531,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/mdahgl1/zettai-renai-program",
   "pranala": "https://www.mncgramedia.id/books/1696/absolute-love-program-1",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-27"
+  },
   "pranalaCover": "https://media.mncgramedia.id/images/books/1696/9786022663386_1678952237.jpg",
   "pranalaCoverSource": "https://www.mncgramedia.id/books/1696/absolute-love-program-1",
   "pranalaStatus": "ok"
@@ -2693,7 +2741,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/yqdq72n/akogare-boukensha",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-24"
+  }
  },
  {
   "id": "kki_adventure-2",
@@ -2715,7 +2767,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/yqdq72n/akogare-boukensha",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-24"
+  }
  },
  {
   "id": "kki_adventure-boy",
@@ -2976,7 +3032,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/1kjeeg9/aa-megami-sama",
   "pranala": null,
-  "notes": "Judul Jepangnya Aa Megami-sama"
+  "notes": "Judul Jepangnya Aa Megami-sama",
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-27"
+  }
  },
  {
   "id": "kki_ah-dear-banchou",
@@ -3025,6 +3085,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/p0o8d06/ai-hime-ai-to-himegoto",
   "pranala": "https://www.mncgramedia.id/books/575/ai-hime-love-and-secret-01",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-27"
+  },
   "pranalaStatus": "miss"
  },
  {
@@ -3126,6 +3190,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/muuxqj6/akane-kun-no-kokoro",
   "pranala": "https://www.mncgramedia.id/books/3576/akanes-heart",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-01"
+  },
   "pranalaCover": "https://media.mncgramedia.id/images/books/3576/f_AKANES_HEART_1678952643.jpg",
   "pranalaCoverSource": "https://www.mncgramedia.id/books/3576/akanes-heart",
   "pranalaStatus": "ok"
@@ -4147,7 +4215,11 @@
   "publisherJp": "Shogakukan",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/lsrtnsm/tenshi-no-hapinesu",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-11-27"
+  }
  },
  {
   "id": "kki_angelic-layer",
@@ -4169,7 +4241,11 @@
   "publisherJp": "Kadokawa",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/9nh5svr/kidou-tenshi-angelic-layer",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-01"
+  }
  },
  {
   "id": "kki_angin-musim-gugur-deluxe",
@@ -4191,7 +4267,11 @@
   "publisherJp": "Hakusensha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/sb6jzok/chizumi-fujiomi",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-01"
+  }
  },
  {
   "id": "kki_angle",
@@ -4213,7 +4293,11 @@
   "publisherJp": "Hakusensha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/ysv3kr0/tenshi-desu-yo",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-01"
+  }
  },
  {
   "id": "kki_angle-magic",
@@ -4235,7 +4319,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/7jw0lus/angel-magic",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-04"
+  }
  },
  {
   "id": "kki_animal-kingdom",
@@ -4257,7 +4345,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/gf37iw2/doubutsu-no-kuni",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-04"
+  }
  },
  {
   "id": "kki_animal-official",
@@ -4279,7 +4371,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/22m2mfb/1-nen-5-kumi-ikimono-gakari",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-04"
+  }
  },
  {
   "id": "kki_anohana-the-flower-we-saw-that-day",
@@ -4301,7 +4397,11 @@
   "publisherJp": "Shueisha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/deld4xy/ano-hi-mita-hana-no-namae-o-boku-tachi-wa-mada-shiranai",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-04"
+  }
  },
  {
   "id": "kki_another-manga",
@@ -4323,7 +4423,11 @@
   "publisherJp": "Kadokawa",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series.html?id=52256",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "fetch-failed",
+   "fetchedAt": "2026-12-11"
+  }
  },
  {
   "id": "kki_another-monster",
@@ -4368,6 +4472,10 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/org2ez4/vs-otokonoko-3",
   "pranala": "https://www.mncgramedia.id/books/1361/anti-boys-tamat",
   "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-11"
+  },
   "pranalaStatus": "miss"
  },
  {
@@ -4390,7 +4498,11 @@
   "publisherJp": "Shogakukan",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/uvbjwxl/anchoko",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-11"
+  }
  },
  {
   "id": "kki_anti-detective",
@@ -4412,7 +4524,11 @@
   "publisherJp": "Kodansha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/847xizw/tantei-no-tantei",
   "pranala": null,
-  "notes": "alias Hiyokoi"
+  "notes": "alias Hiyokoi",
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-11"
+  }
  },
  {
   "id": "kki_antique-fuga",
@@ -4434,7 +4550,11 @@
   "publisherJp": "Kadokawa",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/i78hdru/antique-fuga",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-11"
+  }
  },
  {
   "id": "kki_anuki",
@@ -4456,7 +4576,11 @@
   "publisherJp": "BB Comics",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/9jr0exk/anuki",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-15"
+  }
  },
  {
   "id": "kki_anything-and-something",
@@ -4478,7 +4602,11 @@
   "publisherJp": "Enterbrain",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/3mvjn3s/kaoru-mori-shuuishuu",
   "pranala": null,
-  "notes": "Kumpulan Short-story, Trivia referensi seri buatan Kaoru Mori, ilustrasi"
+  "notes": "Kumpulan Short-story, Trivia referensi seri buatan Kaoru Mori, ilustrasi",
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-15"
+  }
  },
  {
   "id": "kki_anything-for-you",
@@ -4502,7 +4630,11 @@
   "pranala": "https://www.mncgramedia.id/books/1594/anything-for-you",
   "notes": null,
   "pranalaCover": "https://media.mncgramedia.id/images/books/1594/9786022662563_1678952226.jpg",
-  "pranalaCoverSource": "https://www.mncgramedia.id/books/1594/anything-for-you"
+  "pranalaCoverSource": "https://www.mncgramedia.id/books/1594/anything-for-you",
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-15"
+  }
  },
  {
   "id": "kki_aoba-bicycle-shop",
@@ -4524,7 +4656,11 @@
   "publisherJp": "Shonen Gahosha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/pwngzf7/aoba-jitenshaten",
   "pranala": null,
-  "notes": null
+  "notes": null,
+  "mu": {
+   "status": "blocked",
+   "fetchedAt": "2026-12-15"
+  }
  },
  {
   "id": "kki_aoizaka-baseball-club",
@@ -7587,28 +7723,6 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/7e8c75m/blue-giant",
   "pranala": null,
   "notes": null
- },
- {
-  "id": "kki_blue-lock-elex",
-  "slug": "blue-lock-elex",
-  "title": "Blue Lock (Elex)",
-  "author": "Cerita: Muneyuki Kaneshiro; Gambar: Yusuke Nomura",
-  "illustrator": null,
-  "medium": "MANGA",
-  "demographic": "Shounen",
-  "volumesId": "19",
-  "statusId": "End",
-  "publisherId": "Elex",
-  "yearFirstVol": "2022",
-  "priceMin": "Rp45.000",
-  "priceMax": "Rp45.000",
-  "paperType": "Bookpaper",
-  "volumesJp": "32",
-  "statusJp": "Ongoing",
-  "publisherJp": "Kodansha",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/joxc7wz/blue-lock",
-  "pranala": null,
-  "notes": "Mulai Vol.20 diterbitkan oleh Phoenix Gramedia Indonesia."
  },
  {
   "id": "kki_blue-lock-pgi",
@@ -14941,7 +15055,7 @@
   "publisherId": "Elex",
   "yearFirstVol": "2022",
   "priceMin": "Rp55.000",
-  "priceMax": "Rp5.500",
+  "priceMax": "Rp55.000",
   "paperType": "Bookpaper",
   "volumesJp": "1",
   "statusJp": "End",
@@ -16933,6 +17047,94 @@
   "statusJp": "End",
   "publisherJp": "Hakusensha",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/az5r0us/kanata-kara",
+  "pranala": null,
+  "notes": null
+ },
+ {
+  "id": "kki_dunk-deluxe",
+  "slug": "dunk-deluxe",
+  "title": "Dunk (Deluxe)",
+  "author": "Takehiko Inoue",
+  "illustrator": null,
+  "medium": "MANGA",
+  "demographic": "Shounen",
+  "volumesId": "24",
+  "statusId": "End",
+  "publisherId": "Elex",
+  "yearFirstVol": null,
+  "priceMin": null,
+  "priceMax": null,
+  "paperType": "Koran",
+  "volumesJp": "24",
+  "statusJp": "End",
+  "publisherJp": "Shueisha",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/-dunk",
+  "pranala": null,
+  "notes": null
+ },
+ {
+  "id": "kki_dunk-reguler",
+  "slug": "dunk-reguler",
+  "title": "Dunk (Reguler)",
+  "author": "Takehiko Inoue",
+  "illustrator": null,
+  "medium": "MANGA",
+  "demographic": "Shounen",
+  "volumesId": "31",
+  "statusId": "End",
+  "publisherId": "Elex",
+  "yearFirstVol": null,
+  "priceMin": null,
+  "priceMax": null,
+  "paperType": "Koran",
+  "volumesJp": "31",
+  "statusJp": "End",
+  "publisherJp": "Shueisha",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/-dunk",
+  "pranala": null,
+  "notes": null
+ },
+ {
+  "id": "kki_dunk-box-set-part-14",
+  "slug": "dunk-box-set-part-14",
+  "title": "Dunk Box Set Part 1—4",
+  "author": "Takehiko Inoue",
+  "illustrator": null,
+  "medium": "MANGA",
+  "demographic": "Shounen",
+  "volumesId": "20",
+  "statusId": "End",
+  "publisherId": "Elex",
+  "yearFirstVol": "2022",
+  "priceMin": "Rp450.000",
+  "priceMax": "Rp500.000",
+  "paperType": "Bookpaper",
+  "volumesJp": "20",
+  "statusJp": "End",
+  "publisherJp": "Shueisha",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/-dunk",
+  "pranala": null,
+  "notes": null
+ },
+ {
+  "id": "kki_dunk-new-edition-satuan",
+  "slug": "dunk-new-edition-satuan",
+  "title": "Dunk New Edition (Satuan)",
+  "author": "Takehiko Inoue",
+  "illustrator": null,
+  "medium": "MANGA",
+  "demographic": "Shounen",
+  "volumesId": "20",
+  "statusId": "End",
+  "publisherId": "Elex",
+  "yearFirstVol": "2024",
+  "priceMin": "Rp75.000",
+  "priceMax": "Rp75.000",
+  "paperType": "Bookpaper",
+  "volumesJp": "20",
+  "statusJp": "End",
+  "publisherJp": "Shueisha",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/-dunk",
   "pranala": null,
   "notes": null
  },
@@ -33077,8 +33279,8 @@
   "illustrator": null,
   "medium": "MANGA",
   "demographic": "Shojo",
-  "volumesId": null,
-  "statusId": "Unpublished",
+  "volumesId": "1",
+  "statusId": "End",
   "publisherId": "Elex",
   "yearFirstVol": "Sudah Masuk ISBN",
   "priceMin": null,
@@ -34162,28 +34364,6 @@
   "notes": null
  },
  {
-  "id": "kki_magic-knight-rayearth",
-  "slug": "magic-knight-rayearth",
-  "title": "Magic Knight Rayearth",
-  "author": "CLAMP",
-  "illustrator": null,
-  "medium": "MANGA",
-  "demographic": "Shojo",
-  "volumesId": "4",
-  "statusId": "End",
-  "publisherId": "Elex",
-  "yearFirstVol": "1996",
-  "priceMin": null,
-  "priceMax": null,
-  "paperType": "Koran",
-  "volumesJp": "3",
-  "statusJp": "End",
-  "publisherJp": "Kodansha",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/3hg5qxz/mahou-kishi-rayearth",
-  "pranala": null,
-  "notes": "Lanjut Ke Magic Knight Rayearth 2. Volume akhir terbitan Elex adalah volume satu dari MKR 2"
- },
- {
   "id": "kki_magic-knight-rayearth-2",
   "slug": "magic-knight-rayearth-2",
   "title": "Magic Knight Rayearth 2",
@@ -34577,7 +34757,7 @@
   "volumesId": "3",
   "statusId": "Stopped",
   "publisherId": "Elex",
-  "yearFirstVol": "2012",
+  "yearFirstVol": "2010",
   "priceMin": null,
   "priceMax": null,
   "paperType": "Koran",
@@ -34599,7 +34779,7 @@
   "volumesId": "3",
   "statusId": "Stopped",
   "publisherId": "Elex",
-  "yearFirstVol": "2010",
+  "yearFirstVol": "2012",
   "priceMin": null,
   "priceMax": null,
   "paperType": "Koran",
@@ -42783,8 +42963,8 @@
   "pranalaCoverSource": "https://www.mncgramedia.id/books/3591/please-hug-me-eve"
  },
  {
-  "id": "kki_please-love-me-2",
-  "slug": "please-love-me-2",
+  "id": "kki_please-love-me",
+  "slug": "please-love-me",
   "title": "Please Love Me",
   "author": "Yukie Sasaki, Yuu",
   "illustrator": null,
@@ -42807,8 +42987,8 @@
   "pranalaCoverSource": "https://www.mncgramedia.id/books/3757/please-love-me-01"
  },
  {
-  "id": "kki_please-love-me",
-  "slug": "please-love-me",
+  "id": "kki_please-love-me-2",
+  "slug": "please-love-me-2",
   "title": "Please Love Me!",
   "author": "Aya Nakahara",
   "illustrator": null,
@@ -49606,94 +49786,6 @@
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/a7f1ep1/ashita-no-nai-sora",
   "pranala": null,
   "notes": "Judul Jepangnya Ashita no Nai Sora"
- },
- {
-  "id": "kki_slam-dunk-deluxe",
-  "slug": "slam-dunk-deluxe",
-  "title": "Slam Dunk (Deluxe)",
-  "author": "Takehiko Inoue",
-  "illustrator": null,
-  "medium": "MANGA",
-  "demographic": "Shounen",
-  "volumesId": "24",
-  "statusId": "End",
-  "publisherId": "Elex",
-  "yearFirstVol": null,
-  "priceMin": null,
-  "priceMax": null,
-  "paperType": "Koran",
-  "volumesJp": "24",
-  "statusJp": "End",
-  "publisherJp": "Shueisha",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/slam-dunk",
-  "pranala": null,
-  "notes": null
- },
- {
-  "id": "kki_slam-dunk-reguler",
-  "slug": "slam-dunk-reguler",
-  "title": "Slam Dunk (Reguler)",
-  "author": "Takehiko Inoue",
-  "illustrator": null,
-  "medium": "MANGA",
-  "demographic": "Shounen",
-  "volumesId": "31",
-  "statusId": "End",
-  "publisherId": "Elex",
-  "yearFirstVol": null,
-  "priceMin": null,
-  "priceMax": null,
-  "paperType": "Koran",
-  "volumesJp": "31",
-  "statusJp": "End",
-  "publisherJp": "Shueisha",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/slam-dunk",
-  "pranala": null,
-  "notes": null
- },
- {
-  "id": "kki_slam-dunk-box-set-part-14",
-  "slug": "slam-dunk-box-set-part-14",
-  "title": "Slam Dunk Box Set Part 1—4",
-  "author": "Takehiko Inoue",
-  "illustrator": null,
-  "medium": "MANGA",
-  "demographic": "Shounen",
-  "volumesId": "20",
-  "statusId": "End",
-  "publisherId": "Elex",
-  "yearFirstVol": "2022",
-  "priceMin": "Rp450.000",
-  "priceMax": "Rp500.000",
-  "paperType": "Bookpaper",
-  "volumesJp": "20",
-  "statusJp": "End",
-  "publisherJp": "Shueisha",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/slam-dunk",
-  "pranala": null,
-  "notes": null
- },
- {
-  "id": "kki_slam-dunk-new-edition-satuan",
-  "slug": "slam-dunk-new-edition-satuan",
-  "title": "Slam Dunk New Edition (Satuan)",
-  "author": "Takehiko Inoue",
-  "illustrator": null,
-  "medium": "MANGA",
-  "demographic": "Shounen",
-  "volumesId": "20",
-  "statusId": "End",
-  "publisherId": "Elex",
-  "yearFirstVol": "2024",
-  "priceMin": "Rp75.000",
-  "priceMax": "Rp75.000",
-  "paperType": "Bookpaper",
-  "volumesJp": "20",
-  "statusJp": "End",
-  "publisherJp": "Shueisha",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/pklldyu/slam-dunk",
-  "pranala": null,
-  "notes": null
  },
  {
   "id": "kki_slight-fever-after-school",

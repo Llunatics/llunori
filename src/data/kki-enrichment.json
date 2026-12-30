@@ -599,6 +599,21 @@
   "matchScore": 100.0,
   "matchMethod": "auto"
  },
+ "ser_blue-lock": {
+  "demographic": "Shounen",
+  "publisherJp": "Kodansha",
+  "volumesJp": "32",
+  "statusJp": "Ongoing",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/joxc7wz/blue-lock",
+  "priceMin": "Rp45.000",
+  "priceMax": "Rp45.000",
+  "paperType": "Bookpaper",
+  "yearFirstVol": "2022",
+  "kkiTitle": "Blue Lock",
+  "kkiPublisher": "Elex",
+  "matchScore": 100.0,
+  "matchMethod": "auto"
+ },
  "ser_blue-lock-episode-nagi": {
   "demographic": "Shounen",
   "publisherJp": "Kodansha",
@@ -1712,7 +1727,7 @@
  "ser_fly-me-to-the-moon": {
   "demographic": "Shounen",
   "publisherJp": "Shogakukan",
-  "volumesJp": "37",
+  "volumesJp": "38",
   "statusJp": "Ongoing",
   "mangaupdatesUrl": "https://www.mangaupdates.com/series/h1dfwtz/tonikaku-cawaii",
   "priceMin": "Rp28.000",
@@ -2936,6 +2951,21 @@
   "yearFirstVol": "2025",
   "kkiTitle": "Lycoris Recoil Ordinary Days",
   "kkiPublisher": "Phoenix",
+  "matchScore": 100.0,
+  "matchMethod": "auto"
+ },
+ "ser_magic-knight-rayearth": {
+  "demographic": "Shojo",
+  "publisherJp": "Kodansha",
+  "volumesJp": "3",
+  "statusJp": "End",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/3hg5qxz/mahou-kishi-rayearth",
+  "priceMin": null,
+  "priceMax": null,
+  "paperType": "Koran",
+  "yearFirstVol": "1996",
+  "kkiTitle": "Magic Knight Rayearth",
+  "kkiPublisher": "Elex",
   "matchScore": 100.0,
   "matchMethod": "auto"
  },
