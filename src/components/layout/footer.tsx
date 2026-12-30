@@ -23,7 +23,7 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-2">
             <Link href="/" className="group inline-flex" aria-label="Llunori Beranda">
-              <LlunoriLogo markClassName="w-[18px] h-[18px]" wordmarkClassName="text-base" />
+              <LlunoriLogo markClassName="w-[20px] h-[20px]" wordmarkClassName="text-base" />
             </Link>
             <p className="text-xs text-editorial-muted leading-relaxed max-w-xs">
               Penanda tenang untuk tiap rilis baru manga &amp; light novel resmi Indonesia.

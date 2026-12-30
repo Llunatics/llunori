@@ -118,7 +118,7 @@ export function Header() {
                 aria-label="Llunori Beranda"
               >
                 <LlunoriLogo
-                  markClassName="w-[19px] h-[19px]"
+                  markClassName="w-[22px] h-[22px]"
                   wordmarkClassName="text-[17px]"
                 />
               </Link>

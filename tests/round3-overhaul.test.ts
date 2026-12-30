@@ -104,15 +104,33 @@ describe('Llunori — no glow, no gradient/glass slop, monochrome radar badges',
   });
 });
 
-describe('Llunori Round 2 — Logo, smooth header scroll, page transitions & animated tabs', () => {
-  it('provides bespoke luna+shiori evenodd monochrome logo across component and icon assets', () => {
+describe('Llunori Round 2 & 3 — Lipat Bunko logo, smooth header scroll, page transitions & animated tabs', () => {
+  it('provides final Lipat Bunko monochrome logo across component, header, footer, manifest, and icon assets', () => {
     const logo = read('src/components/brand/llunori-logo.tsx');
+    const header = read('src/components/layout/header.tsx');
+    const footer = read('src/components/layout/footer.tsx');
+    const manifest = read('src/app/manifest.ts');
     const appIcon = read('src/app/icon.svg');
     const publicIcon = read('public/icon.svg');
-    expect(logo).toContain('fillRule="evenodd"');
-    expect(appIcon).toContain('fill-rule="evenodd"');
+    const lipatBunkoPath =
+      'M 15 9 H 30 A 19 19 0 0 0 49 28 V 55 L 32 44.5 L 15 55 Z';
+
+    expect(logo).toContain('viewBox="0 0 64 64"');
+    expect(logo).toContain(lipatBunkoPath);
+    expect(logo).toContain('cx: 43, cy: 15, r: 6');
+    expect(header).toContain('<LlunoriLogo');
+    expect(footer).toContain('<LlunoriLogo');
+    expect(appIcon).toContain(lipatBunkoPath);
+    expect(appIcon).toContain('<circle cx="43" cy="15" r="6" />');
     expect(publicIcon).toBe(appIcon);
+    expect(manifest).toContain('/icon.svg');
+    expect(manifest).toContain('/icon-192.png');
+    expect(manifest).toContain('/icon-512.png');
+    expect(manifest).toContain('/apple-touch-icon.png');
     expect(existsSync(join(root, 'src/app/favicon.ico'))).toBe(true);
+    expect(existsSync(join(root, 'src/app/icon.png'))).toBe(true);
+    expect(existsSync(join(root, 'src/app/apple-icon.png'))).toBe(true);
+    expect(existsSync(join(root, 'public/icon-192.png'))).toBe(true);
     expect(existsSync(join(root, 'public/icon-512.png'))).toBe(true);
     expect(existsSync(join(root, 'public/apple-touch-icon.png'))).toBe(true);
   });
