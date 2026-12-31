@@ -94,6 +94,24 @@ export function cleanStorySynopsis(raw?: string): string {
   return text;
 }
 
+const BOILERPLATE_PATTERNS = [
+  /^Di\s+antara\s+jenis\s+buku\s+lainnya/i,
+  /^Manga\s+atau\s+komik\s+adalah\s+salah\s+satu\s+budaya\s+populer/i,
+  /^Rilisan\s+resmi\s+(?:Manga|Light\s+Novel)\s+terbitan\b/i,
+  /^Pernahkah\s+Anda\s+terpikir/i,
+  /^Komik\s+merupakan\s+salah\s+satu\s+media\s+hiburan/i,
+];
+
+/**
+ * Returns true if the synopsis is missing, too short to be a story summary,
+ * or is a generic Gramedia/publisher placeholder paragraph.
+ */
+export function isBoilerplateSynopsis(text?: string | null): boolean {
+  const cleaned = cleanStorySynopsis(text ?? '');
+  if (!cleaned || cleaned.length < 25) return true;
+  return BOILERPLATE_PATTERNS.some((re) => re.test(cleaned));
+}
+
 /**
  * Returns a concise preview of the synopsis along with an indicator
  * if the synopsis is long enough to warrant an expandable toggle.

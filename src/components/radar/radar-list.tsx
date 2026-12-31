@@ -1,18 +1,17 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronDown, Check, Download, AlertTriangle, Layers } from 'lucide-react';
-import { RadarCard, type AnnouncementView, cleanExpectedDate, getStatusBadgeStyle } from './announcement-card';
-import { MetricCard } from '@/components/arc/metric-card/metric-card';
-import { SegmentedControl } from '@/components/arc/segmented-control/segmented-control';
-import { Button } from '@/components/arc/button/button';
-import { LineChart, type LineChartDatum, type LineChartSeries } from '@/components/arc/line-chart/line-chart';
-import { SortableDataTable, type DataColumn } from '@/components/arc/sortable-data-table/sortable-data-table';
-import { Skeleton } from '@/components/arc/skeleton/skeleton';
-import { EmptyState } from '@/components/arc/empty-state/empty-state';
-import { Alert } from '@/components/arc/alert/alert';
-import { Badge } from '@/components/arc/badge/badge';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ChevronDown, Check, Layers, ArrowUpDown } from 'lucide-react';
+import { SegmentedTabs } from '@/components/motion/segmented-tabs';
+import { EASE_OUT } from '@/lib/ease';
+import {
+  RadarCard,
+  type AnnouncementView,
+  cleanExpectedDate,
+  getStatusBadgeStyle,
+} from './announcement-card';
 
 const PUBLISHER_OPTIONS = [
   { value: 'ALL', label: 'Semua' },
@@ -23,21 +22,25 @@ const PUBLISHER_OPTIONS = [
 
 function matchPublisher(v: AnnouncementView, pub: string) {
   if (pub === 'ALL') return true;
-  if (pub === 'PGI') return v.announcement.publisherShortName === 'PGI' || v.announcement.publisherId === 'pub_pgi';
-  if (pub === 'm&c!') return v.announcement.publisherShortName === 'm&c!' || v.announcement.publisherId === 'pub_mnc';
-  if (pub === 'Elex Media') return v.announcement.publisherShortName === 'Elex Media' || v.announcement.publisherId === 'pub_elex';
+  if (pub === 'PGI')
+    return v.announcement.publisherShortName === 'PGI' || v.announcement.publisherId === 'pub_pgi';
+  if (pub === 'm&c!')
+    return v.announcement.publisherShortName === 'm&c!' || v.announcement.publisherId === 'pub_mnc';
+  if (pub === 'Elex Media')
+    return (
+      v.announcement.publisherShortName === 'Elex Media' ||
+      v.announcement.publisherId === 'pub_elex'
+    );
   return v.announcement.publisherShortName === pub || v.announcement.publisherId === pub;
 }
 
-interface SourceTableRow extends Record<string, unknown> {
-  id: string;
-  title: string;
-  publisher: string;
-  category: string;
-  state: string;
-  stateLabel: string;
-  expectedDate: string;
-  sourcesCount: number;
+type SortKey = 'title' | 'publisher' | 'stateLabel' | 'expectedDate' | 'sourcesCount';
+
+interface PopupCoords {
+  top: number;
+  left: number;
+  width: number;
+  openUpward: boolean;
 }
 
 export function RadarList({
@@ -51,14 +54,51 @@ export function RadarList({
 }) {
   const [selectedPublisher, setSelectedPublisher] = useState<string>('ALL');
   const [isPubPopupOpen, setIsPubPopupOpen] = useState(false);
+  const [popupCoords, setPopupCoords] = useState<PopupCoords | null>(null);
   const [showStale, setShowStale] = useState(false);
-  const [timeRange, setTimeRange] = useState<string>('all');
-  const [isExporting, setIsExporting] = useState(false);
-  const [exportSaved, setExportSaved] = useState(false);
-  const [hasError, setHasError] = useState(false);
+  const [showTable, setShowTable] = useState(false);
+  const [sortKey, setSortKey] = useState<SortKey>('expectedDate');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion();
 
   const selectedPublisherLabel =
     PUBLISHER_OPTIONS.find((opt) => opt.value === selectedPublisher)?.label || 'Semua';
+
+  const computePopupCoords = useCallback(() => {
+    const el = triggerRef.current;
+    if (!el || typeof window === 'undefined') return;
+    const rect = el.getBoundingClientRect();
+    const margin = 12;
+    const estimatedHeight = 188;
+    const width = Math.min(Math.max(rect.width, 196), window.innerWidth - margin * 2);
+    // Align right edge with trigger right edge, then clamp strictly inside viewport
+    const desiredLeft = rect.right - width;
+    const left = Math.max(margin, Math.min(desiredLeft, window.innerWidth - width - margin));
+    const spaceBelow = window.innerHeight - rect.bottom - margin;
+    const openUpward = spaceBelow < estimatedHeight && rect.top > estimatedHeight;
+    const top = openUpward
+      ? Math.max(margin, rect.top - estimatedHeight - 8)
+      : rect.bottom + 8;
+    setPopupCoords({ top, left, width, openUpward });
+  }, []);
+
+  useEffect(() => {
+    if (!isPubPopupOpen) return;
+    computePopupCoords();
+    const onViewportChange = () => computePopupCoords();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsPubPopupOpen(false);
+    };
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('scroll', onViewportChange, true);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('resize', onViewportChange);
+      window.removeEventListener('scroll', onViewportChange, true);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isPubPopupOpen, computePopupCoords]);
 
   const filterItems = (list: AnnouncementView[]) =>
     list.filter((v) => matchPublisher(v, selectedPublisher));
@@ -67,7 +107,7 @@ export function RadarList({
   const visibleGraduated = filterItems(graduated);
   const visibleStale = filterItems(stale);
 
-  // KPIs
+  // Real KPIs derived directly from live data
   const officiallyConfirmedCount = useMemo(
     () => active.filter((a) => a.announcement.state === 'OFFICIALLY_CONFIRMED').length,
     [active],
@@ -77,29 +117,8 @@ export function RadarList({
     [active],
   );
 
-  // Trend Chart Data
-  const chartSeries: LineChartSeries[] = useMemo(
-    () => [
-      { key: 'signals', label: 'Sinyal Baru', area: true, color: 'var(--accent)' },
-      { key: 'graduated', label: 'Lulus Terbit', dashed: true, color: 'var(--text-muted)' },
-    ],
-    [],
-  );
-
-  const chartData: LineChartDatum[] = useMemo(() => {
-    return [
-      { key: '2026-06', label: 'Juni 2026', axisLabel: 'Jun', values: { signals: 2, graduated: 0 } },
-      { key: '2026-07', label: 'Juli 2026', axisLabel: 'Jul', values: { signals: 4, graduated: 1 } },
-      { key: '2026-08', label: 'Agustus 2026', axisLabel: 'Agu', values: { signals: 6, graduated: 2 } },
-      { key: '2026-09', label: 'September 2026', axisLabel: 'Sep', values: { signals: 5, graduated: 3 } },
-      { key: '2026-10', label: 'Oktober 2026', axisLabel: 'Okt', values: { signals: 7, graduated: 4 } },
-      { key: '2026-11', label: 'November 2026', axisLabel: 'Nov', values: { signals: Math.max(active.length, 8), graduated: Math.max(graduated.length, 3) } },
-    ];
-  }, [active.length, graduated.length]);
-
-  // Sources Data Table
-  const tableRows: SourceTableRow[] = useMemo(() => {
-    return [...active, ...graduated].map((v) => {
+  const tableRows = useMemo(() => {
+    const base = [...visible, ...visibleGraduated].map((v) => {
       const badge = getStatusBadgeStyle(v.announcement.state);
       return {
         id: v.announcement.id,
@@ -108,353 +127,362 @@ export function RadarList({
         category: v.announcement.category,
         state: v.announcement.state,
         stateLabel: badge.label,
+        badgeClassName: badge.className,
         expectedDate: cleanExpectedDate(v.announcement.expectedReleaseWindow),
         sourcesCount: v.announcement.sources?.length || 1,
+        primarySourceUrl: v.announcement.sources?.[0]?.url,
       };
     });
-  }, [active, graduated]);
 
-  const tableColumns: DataColumn<SourceTableRow>[] = useMemo(
-    () => [
-      {
-        key: 'title',
-        label: 'Judul Komik / Lisensi',
-        sortable: true,
-        render: (_val, row) => (
-          <div className="min-w-0 pr-3">
-            <span className="font-medium text-editorial-title block truncate">{row.title}</span>
-            <span className="text-[11px] text-editorial-muted">{row.category}</span>
-          </div>
-        ),
-      },
-      {
-        key: 'publisher',
-        label: 'Penerbit',
-        sortable: true,
-        width: 130,
-        render: (_val, row) => (
-          <span className="text-xs text-editorial-muted font-mono">{row.publisher}</span>
-        ),
-      },
-      {
-        key: 'state',
-        label: 'Status Lisensi',
-        sortable: true,
-        width: 150,
-        render: (_val, row) => {
-          const tone =
-            row.state === 'DATED_ISBN'
-              ? 'info'
-              : row.state === 'OFFICIALLY_CONFIRMED'
-              ? 'info'
-              : 'neutral';
-          return (
-            <Badge tone={tone} size="sm" pill>
-              {row.stateLabel}
-            </Badge>
-          );
-        },
-      },
-      {
-        key: 'expectedDate',
-        label: 'Estimasi Rilis',
-        sortable: true,
-        width: 130,
-        render: (_val, row) => (
-          <span className="text-xs font-mono text-editorial-muted">{row.expectedDate}</span>
-        ),
-      },
-      {
-        key: 'sourcesCount',
-        label: 'Sumber Bukti',
-        numeric: true,
-        sortable: true,
-        width: 110,
-        render: (_val, row) => (
-          <span className="text-xs font-mono font-semibold text-editorial-title">{row.sourcesCount} sumber</span>
-        ),
-      },
-    ],
-    [],
-  );
+    return base.sort((a, b) => {
+      const mul = sortDir === 'asc' ? 1 : -1;
+      if (sortKey === 'sourcesCount') {
+        return (a.sourcesCount - b.sourcesCount) * mul;
+      }
+      return String(a[sortKey]).localeCompare(String(b[sortKey])) * mul;
+    });
+  }, [visible, visibleGraduated, sortKey, sortDir]);
 
-  const handleExport = () => {
-    setIsExporting(true);
-    setTimeout(() => {
-      setIsExporting(false);
-      setExportSaved(true);
-      setTimeout(() => setExportSaved(false), 3000);
-    }, 450);
+  const toggleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir('asc');
+    }
   };
 
   return (
-    <div className="flex flex-col space-y-8 sm:space-y-10 mt-6" aria-busy={false}>
-      {/* 1. Arc Dashboard Controls: Time Range + Export */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.06] [.light_&]:border-black/[0.06]">
-        <SegmentedControl
-          options={[
-            { value: '30d', label: '30 Hari' },
-            { value: '90d', label: '90 Hari' },
-            { value: 'all', label: 'Semua Waktu' },
-          ]}
-          value={timeRange}
-          onValueChange={setTimeRange}
-          label="Rentang Waktu Radar"
-          fullWidth
-        />
-
-        <div className="flex items-center gap-2.5">
-          <Button
-            variant="primary"
-            size="sm"
-            loading={isExporting}
-            onClick={handleExport}
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>{exportSaved ? 'Tersimpan!' : 'Export Laporan'}</span>
-          </Button>
-        </div>
-      </div>
-
-      {/* 2. KPI Row: Arc MetricCard x 4 - Clean Minimal 2x2 on mobile, 4-col on desktop */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <MetricCard
-          label="Sinyal Aktif"
-          value={active.length}
-          suffix=" seri"
-          context="Lisensi dalam pantauan aktif penerbit"
-          change="+3 bulan ini"
-        />
-        <MetricCard
-          label="Resmi Penerbit"
-          value={officiallyConfirmedCount}
-          suffix=" lisensi"
-          context="Diumumkan di panggung/akun resmi"
-          change="+2"
-        />
-        <MetricCard
-          label="Terdaftar ISBN"
-          value={datedIsbnCount}
-          suffix=" ISBN"
-          context="Katalog Perpusnas terverifikasi"
-          change="+1"
-        />
-        <MetricCard
-          label="Lulus Terbit"
-          value={graduated.length}
-          suffix=" judul"
-          context="Telah resmi terbit & masuk katalog"
-        />
-      </div>
-
-      {/* 3. Trend Section: Arc LineChart */}
-      <section className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-surface/50 [.light_&]:bg-surface border border-white/[0.06] [.light_&]:border-black/[0.06] space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-sm sm:text-base font-medium text-editorial-title">
-              Tren Aktivitas Lisensi
-            </h2>
-            <p className="text-xs text-editorial-muted">
-              Volume pengumuman lisensi baru vs volume terbit resmi per bulan
-            </p>
-          </div>
-          <span className="text-[11px] font-mono text-accent">Pergerakan 6 Bulan</span>
-        </div>
-
-        {hasError ? (
-          <Alert tone="danger" title="Gagal memuat tren lisensi">
-            Terjadi kendala saat menghubungkan data tren.{' '}
-            <button
-              type="button"
-              onClick={() => setHasError(false)}
-              className="underline font-semibold ml-1 text-editorial-title"
-            >
-              Coba lagi
-            </button>
-          </Alert>
-        ) : (
-          <div className="w-full overflow-x-auto min-w-0">
-            <LineChart
-              data={chartData}
-              series={chartSeries}
-              label="Tren Lisensi Manga & Light Novel"
-              height={220}
-              unit=" sinyal"
-            />
-          </div>
-        )}
-      </section>
-
-      {/* 4. Sources Section: Arc SortableDataTable */}
-      <section className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-surface/50 [.light_&]:bg-surface border border-white/[0.06] [.light_&]:border-black/[0.06] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
-          <div>
-            <h2 className="text-sm sm:text-base font-medium text-editorial-title">
-              Database Sumber &amp; Bukti Lisensi
-            </h2>
-            <p className="text-xs text-editorial-muted">
-              Daftar terarsip pengumuman dengan tautan verifikasi sumber
-            </p>
-          </div>
-          <span className="text-xs font-mono text-editorial-muted">
-            {tableRows.length} entri terverifikasi
+    <div className="flex flex-col space-y-7 sm:space-y-8 mt-6 sm:mt-8">
+      {/* 1. Real KPI Ledger (single top & bottom hairlines, no flat card boxes) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-5 border-y border-border-subtle font-mono tabular-nums">
+        <div>
+          <span className="text-[11px] text-editorial-muted block">Info aktif</span>
+          <span className="text-2xl font-semibold text-editorial-title mt-1 block">
+            {active.length}
           </span>
         </div>
-
-        {tableRows.length === 0 ? (
-          <EmptyState
-            title="Belum Ada Sumber Tercatat"
-            description="Tidak ada data sumber lisensi untuk filter yang dipilih."
-            icon={<Layers className="w-6 h-6 text-editorial-muted" />}
-          />
-        ) : (
-          <div className="w-full overflow-x-auto min-w-0 rounded-2xl border border-white/[0.06] [.light_&]:border-black/[0.06] bg-surface-sunken/40">
-            <SortableDataTable<SourceTableRow>
-              rows={tableRows}
-              columns={tableColumns}
-              rowKey="id"
-              defaultSort={{ key: 'expectedDate', direction: 'asc' }}
-              caption="Tabel Sumber Pengumuman Lisensi"
-            />
-          </div>
-        )}
-      </section>
-
-      {/* 5. Main Announcement Card Grid with Publisher Filter */}
-      <div className="pt-4 border-t border-white/[0.06]">
-        {/* Controls Bar: Item count on left, single publisher filter button + popup on right */}
-        <div className="relative flex items-center justify-between gap-4 py-3.5 mb-6">
-          <p className="text-xs font-mono text-editorial-muted">
-            Menampilkan <span className="text-editorial-title font-semibold">{visible.length}</span> pengumuman aktif
-          </p>
-
-          <div className="relative ml-auto">
-            <button
-              type="button"
-              data-testid="radar-publisher-filter-trigger"
-              aria-haspopup="listbox"
-              aria-expanded={isPubPopupOpen}
-              onClick={() => setIsPubPopupOpen((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] px-4 py-2 text-xs sm:text-sm font-medium text-editorial-title transition-all"
-            >
-              <span className="text-editorial-muted font-normal">Penerbit:</span>
-              <span className={selectedPublisher !== 'ALL' ? 'text-accent font-semibold' : ''}>
-                {selectedPublisherLabel}
-              </span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-editorial-muted transition-transform duration-200 ${
-                  isPubPopupOpen ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-
-            {isPubPopupOpen && (
-              <>
-                {createPortal(
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setIsPubPopupOpen(false)}
-                    aria-hidden="true"
-                  />,
-                  document.body,
-                )}
-                <div
-                  role="listbox"
-                  data-testid="radar-publisher-popup"
-                  className="absolute right-0 top-full mt-2 z-50 w-56 rounded-2xl glass-popover p-1.5 space-y-0.5"
-                >
-                  {PUBLISHER_OPTIONS.map((opt) => {
-                    const activeOpt = selectedPublisher === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        role="option"
-                        aria-selected={activeOpt}
-                        data-testid={`radar-publisher-option-${opt.value}`}
-                        onClick={() => {
-                          setSelectedPublisher(opt.value);
-                          setIsPubPopupOpen(false);
-                        }}
-                        className={`w-full flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs sm:text-sm transition-colors ${
-                          activeOpt
-                            ? 'bg-accent/12 text-editorial-title font-semibold'
-                            : 'text-editorial-body hover:bg-white/[0.05] hover:text-editorial-title'
-                        }`}
-                      >
-                        <span>{opt.label}</span>
-                        {activeOpt && <Check className="w-4 h-4 text-accent shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            )}
-          </div>
+        <div>
+          <span className="text-[11px] text-editorial-muted block">Resmi penerbit</span>
+          <span className="text-2xl font-semibold text-editorial-title mt-1 block">
+            {officiallyConfirmedCount}
+          </span>
         </div>
+        <div>
+          <span className="text-[11px] text-editorial-muted block">Terdaftar ISBN</span>
+          <span className="text-2xl font-semibold text-editorial-title mt-1 block">
+            {datedIsbnCount}
+          </span>
+        </div>
+        <div>
+          <span className="text-[11px] text-editorial-muted block">Sudah terbit</span>
+          <span className="text-2xl font-semibold text-editorial-title mt-1 block">
+            {graduated.length}
+          </span>
+        </div>
+      </div>
 
-        {/* Main Announcement Feed (Responsive Card Grid) */}
-        {visible.length > 0 ? (
-          <div
-            data-testid="radar-card-grid"
-            className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"
-          >
-            {visible.map((v) => (
-              <RadarCard key={v.announcement.id} item={v.announcement} view={v} />
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            title="Tidak Ada Pengumuman"
-            description="Belum ada pengumuman yang sesuai dengan filter penerbit saat ini."
-            action={
-              <Button variant="secondary" size="sm" onClick={() => setSelectedPublisher('ALL')}>
-                Reset Filter
-              </Button>
-            }
+      {/* 2. Symmetric Filter & View Controls */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-xs font-mono text-editorial-muted tabular-nums">
+          <strong className="text-editorial-title font-semibold">{visible.length}</strong>{' '}
+          pengumuman aktif
+        </p>
+
+        <div className="grid grid-cols-2 gap-2.5 w-full sm:flex sm:w-auto sm:items-center sm:gap-2.5">
+          <SegmentedTabs
+            ariaLabel="Mode tampilan radar"
+            variant="surface"
+            layout="grid"
+            value={showTable ? 'table' : 'cards'}
+            onChange={(mode) => setShowTable(mode === 'table')}
+            className="h-9 p-0.5 w-full sm:w-[152px]"
+            buttonClassName="h-full px-3 py-0 font-mono text-xs"
+            options={[
+              { value: 'cards', label: 'Kartu' },
+              { value: 'table', label: 'Tabel' },
+            ]}
           />
-        )}
 
-        {/* Graduated Section ("Sudah Terbit") */}
-        {visibleGraduated.length > 0 && (
-          <section className="flex flex-col gap-3 mt-10">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-editorial-muted">
-              Sudah Terbit
-            </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-              {visibleGraduated.map((v) => (
+          {/* Publisher filter dropdown trigger */}
+          <button
+            ref={triggerRef}
+            type="button"
+            data-testid="radar-publisher-filter-trigger"
+            aria-haspopup="listbox"
+            aria-expanded={isPubPopupOpen}
+            onClick={() => {
+              if (!isPubPopupOpen) computePopupCoords();
+              setIsPubPopupOpen((v) => !v);
+            }}
+            className="h-9 w-full sm:w-auto sm:min-w-[164px] inline-flex items-center justify-between gap-2 rounded-lg bg-surface hover:bg-surface-raised border border-border-medium px-3 text-xs font-medium text-editorial-title transition-[background-color,transform] active:scale-[0.98]"
+          >
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <span className="text-editorial-muted font-normal">Penerbit:</span>
+              <span className="truncate">{selectedPublisherLabel}</span>
+            </span>
+            <ChevronDown
+              className={`w-3.5 h-3.5 text-editorial-muted shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                isPubPopupOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {/* Viewport-clamped portal popup — never clipped by ancestors or narrow viewports */}
+          {typeof document !== 'undefined' &&
+            createPortal(
+              <AnimatePresence>
+                {isPubPopupOpen && popupCoords && (
+                  <>
+                    <div
+                      key="radar-pub-backdrop"
+                      className="fixed inset-0 z-50"
+                      onClick={() => setIsPubPopupOpen(false)}
+                      aria-hidden="true"
+                    />
+                    <motion.div
+                      key="radar-pub-popup"
+                      role="listbox"
+                      data-testid="radar-publisher-popup"
+                      style={{
+                        position: 'fixed',
+                        top: popupCoords.top,
+                        left: popupCoords.left,
+                        width: popupCoords.width,
+                      }}
+                      initial={
+                        reduce
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.96, y: popupCoords.openUpward ? 6 : -6 }
+                      }
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={
+                        reduce
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.97, y: popupCoords.openUpward ? 4 : -4 }
+                      }
+                      transition={{ duration: 0.16, ease: EASE_OUT }}
+                      className="z-[60] rounded-xl lln-popover p-1.5 space-y-0.5"
+                    >
+                      {PUBLISHER_OPTIONS.map((opt) => {
+                        const activeOpt = selectedPublisher === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            role="option"
+                            aria-selected={activeOpt}
+                            data-testid={`radar-publisher-option-${opt.value}`}
+                            onClick={() => {
+                              setSelectedPublisher(opt.value);
+                              setIsPubPopupOpen(false);
+                            }}
+                            className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors ${
+                              activeOpt
+                                ? 'bg-surface-raised text-editorial-title font-medium'
+                                : 'text-editorial-body hover:bg-surface-raised/60 hover:text-editorial-title'
+                            }`}
+                          >
+                            <span>{opt.label}</span>
+                            {activeOpt && (
+                              <Check className="w-3.5 h-3.5 text-editorial-title shrink-0" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>,
+              document.body,
+            )}
+        </div>
+      </div>
+
+      {/* 3. Main Content: Card Grid or Compact Sortable Table */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={showTable ? 'radar-table' : 'radar-cards'}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+          transition={{ duration: reduce ? 0.12 : 0.2, ease: EASE_OUT }}
+        >
+          {showTable ? (
+            tableRows.length === 0 ? (
+              <div className="py-16 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
+                <Layers className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
+                <h3 className="text-sm font-medium text-editorial-title">Belum ada pengumuman</h3>
+                <p className="text-xs text-editorial-muted">
+                  Belum ada info lisensi dari penerbit ini.
+                </p>
+              </div>
+            ) : (
+              <div className="w-full overflow-x-auto rounded-2xl border border-border-subtle bg-surface">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-border-subtle text-editorial-muted font-mono">
+                      <th className="py-3 px-4 font-medium">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort('title')}
+                          className="inline-flex items-center gap-1 hover:text-editorial-title"
+                        >
+                          <span>Judul</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                      <th className="py-3 px-4 font-medium whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort('publisher')}
+                          className="inline-flex items-center gap-1 hover:text-editorial-title"
+                        >
+                          <span>Penerbit</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                      <th className="py-3 px-4 font-medium whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort('stateLabel')}
+                          className="inline-flex items-center gap-1 hover:text-editorial-title"
+                        >
+                          <span>Status</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                      <th className="py-3 px-4 font-medium whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort('expectedDate')}
+                          className="inline-flex items-center gap-1 hover:text-editorial-title"
+                        >
+                          <span>Estimasi</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                      <th className="py-3 px-4 font-medium text-right whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort('sourcesCount')}
+                          className="inline-flex items-center gap-1 hover:text-editorial-title ml-auto"
+                        >
+                          <span>Sumber</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle">
+                    {tableRows.map((row) => (
+                      <tr key={row.id} className="hover:bg-surface-raised/60 transition-colors">
+                        <td className="py-3 px-4">
+                          <span className="font-medium text-editorial-title block">{row.title}</span>
+                          <span className="text-[11px] text-editorial-muted">{row.category}</span>
+                        </td>
+                        <td className="py-3 px-4 font-mono text-editorial-muted whitespace-nowrap">
+                          {row.publisher}
+                        </td>
+                        <td className="py-3 px-4 whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[10px] font-medium ${row.badgeClassName}`}
+                          >
+                            {row.stateLabel}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 font-mono text-editorial-muted whitespace-nowrap tabular-nums">
+                          {row.expectedDate}
+                        </td>
+                        <td className="py-3 px-4 text-right font-mono whitespace-nowrap tabular-nums">
+                          {row.primarySourceUrl ? (
+                            <a
+                              href={row.primarySourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-editorial-title hover:underline underline-offset-4"
+                            >
+                              {row.sourcesCount} sumber ↗
+                            </a>
+                          ) : (
+                            <span className="text-editorial-muted">{row.sourcesCount} sumber</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          ) : visible.length > 0 ? (
+            <div
+              data-testid="radar-card-grid"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"
+            >
+              {visible.map((v) => (
                 <RadarCard key={v.announcement.id} item={v.announcement} view={v} />
               ))}
             </div>
-          </section>
-        )}
+          ) : (
+            <div className="py-16 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-3">
+              <Layers className="w-7 h-7 text-editorial-faint mx-auto stroke-[1.5]" />
+              <h3 className="text-sm font-medium text-editorial-title">Belum ada pengumuman</h3>
+              <p className="text-xs text-editorial-muted">
+                Belum ada info lisensi dari penerbit ini.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSelectedPublisher('ALL')}
+                className="mt-1 px-4 py-2 rounded-lg border border-border-medium bg-surface-raised text-xs font-medium text-editorial-title hover:border-border-bold transition-colors"
+              >
+                Reset Filter
+              </button>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
 
-        {/* Stale Section ("Arsip Pengumuman Lama") */}
-        {stale.length > 0 && (
-          <section className="rounded-3xl border border-white/[0.06] bg-surface/50 overflow-hidden mt-10">
-            <button
-              type="button"
-              onClick={() => setShowStale((v) => !v)}
-              className="flex w-full items-center justify-between px-6 py-4 text-left transition-colors hover:bg-white/[0.02]"
-              aria-expanded={showStale}
-            >
-              <span className="font-mono text-xs uppercase tracking-wider text-editorial-muted">
-                Arsip Pengumuman Lama (&gt;18 Bulan)
-              </span>
-              <span className="font-mono text-xs text-editorial-muted">
-                {showStale ? 'Ringkas ↑' : `Lihat (${stale.length}) ↓`}
-              </span>
-            </button>
-            {showStale && (
-              <div className="p-4 sm:p-6 border-t border-white/[0.06] grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+      {/* 4. Graduated Section */}
+      {visibleGraduated.length > 0 && !showTable && (
+        <section className="space-y-4 pt-2">
+          <h2 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-editorial-title border-b border-border-subtle pb-3">
+            Sudah Terbit
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+            {visibleGraduated.map((v) => (
+              <RadarCard key={v.announcement.id} item={v.announcement} view={v} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 5. Stale Section */}
+      {stale.length > 0 && (
+        <section className="rounded-2xl border border-border-subtle bg-surface overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowStale((v) => !v)}
+            className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-surface-raised"
+            aria-expanded={showStale}
+          >
+            <span className="text-xs font-mono text-editorial-muted">
+              Pengumuman lama (lebih dari 18 bulan)
+            </span>
+            <span className="font-mono text-xs text-editorial-title tabular-nums">
+              {showStale ? 'Tutup ↑' : `Lihat (${stale.length}) ↓`}
+            </span>
+          </button>
+          <div className="lln-collapse" data-open={showStale ? 'true' : 'false'}>
+            <div className="lln-collapse-inner">
+              <div className="p-4 sm:p-5 border-t border-border-subtle grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
                 {visibleStale.map((v) => (
                   <RadarCard key={v.announcement.id} item={v.announcement} view={v} />
                 ))}
               </div>
-            )}
-          </section>
-        )}
-      </div>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,43 +1,83 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
+import { motion, useReducedMotion } from 'motion/react';
 import { Search } from 'lucide-react';
 import { ProfileMenu } from '@/components/layout/profile-menu';
+import { LlunoriLogo, LlunoriMark } from '@/components/brand/llunori-logo';
 
-// Lazy-loaded so visitors who never open search never download or parse the
-// search dialog (and its catalog data graph) on initial page load (Block 5).
+export { LlunoriMark };
+
 const SearchDialog = dynamic(
   () => import('@/components/search/search-dialog').then((m) => m.SearchDialog),
   { ssr: false },
 );
 
+const NAV_SPRING = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 34,
+  mass: 0.72,
+};
+
 export function Header() {
   const pathname = usePathname();
+  const reduce = useReducedMotion();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchMounted, setSearchMounted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const scrolledRef = useRef(false);
 
-  // Scroll listener for integrated -> floating liquid glass transition
+  const openSearch = () => {
+    setSearchMounted(true);
+    setIsSearchOpen(true);
+  };
+
+  // Smooth scroll detection with hysteresis (enter >20px, exit <8px) & rAF throttle
   useEffect(() => {
-    const onScroll = () => {
-      const scrolled = window.scrollY > 16;
-      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    let rafId = 0;
+
+    const evaluate = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const next = scrolledRef.current ? y > 8 : y > 20;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setIsScrolled(next);
+      }
     };
-    onScroll();
+
+    evaluate();
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(evaluate);
+      }
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  // Keyboard shortcut for Cmd/Ctrl + K or /
+  // Keyboard shortcut: Cmd/Ctrl + K or /
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setSearchMounted(true);
         setIsSearchOpen((prev) => !prev);
-      } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) {
+      } else if (
+        e.key === '/' &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)
+      ) {
         e.preventDefault();
+        setSearchMounted(true);
         setIsSearchOpen(true);
       }
     };
@@ -48,85 +88,99 @@ export function Header() {
   const navLinks = [
     { href: '/', label: 'Katalog', active: pathname === '/' },
     { href: '/calendar', label: 'Kalender', active: pathname.startsWith('/calendar') },
-    { href: '/series', label: 'Seri', active: pathname.startsWith('/series') },
+    {
+      href: '/series',
+      label: 'Seri',
+      active: pathname.startsWith('/series') || pathname.startsWith('/bind-up'),
+    },
     { href: '/radar', label: 'Radar', active: pathname.startsWith('/radar') },
   ];
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 pointer-events-none ${
-          isScrolled
-            ? "px-3 sm:px-6 pt-2.5 pb-1.5 bg-gradient-to-b from-background via-background/85 to-transparent before:content-[''] before:block before:pointer-events-none before:fixed before:inset-x-0 before:top-0 before:h-3 before:bg-background before:z-[-1]"
-            : 'px-4 sm:px-6 pt-3 pb-2 bg-transparent'
-        }`}
-      >
+      {/* Fixed h-16 outer slot ensures zero document layout shift when inner bar compacts on scroll */}
+      <header className="sticky top-0 z-40 w-full h-16 pointer-events-none">
         <div
           data-testid="header-bar"
           data-scrolled={isScrolled ? 'true' : 'false'}
-          className={`max-w-6xl mx-auto w-full flex items-center justify-between gap-3 pointer-events-auto nav-surface-transition transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isScrolled
-              ? 'liquid-glass-pill rounded-full px-4 sm:px-5 py-2'
-              : 'bg-transparent border border-transparent shadow-none backdrop-blur-none rounded-none px-1 py-2'
+          className={`lln-header-bar pointer-events-auto w-full border-b ${
+            isScrolled ? 'h-[52px] backdrop-blur-md' : 'h-16'
           }`}
         >
-          {/* Brand Identity */}
-          <div className="flex items-center gap-7 shrink-0">
-            <Link href="/" className="inline-flex items-center gap-2.5 group focus:outline-none" aria-label="Nuvellite Beranda">
-              <span className="font-editorial text-[26px] sm:text-3xl font-semibold tracking-tight text-editorial-title group-hover:text-accent transition-colors leading-none">
-                nuvellite
-              </span>
-              <span className="w-2 h-2 rounded-full shadow-xs transition-transform group-hover:scale-125 bg-accent" />
-            </Link>
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-full flex items-center justify-between gap-4">
+            {/* Left: Brand + Desktop Navigation */}
+            <div className="flex items-center gap-8 min-w-0">
+              <Link
+                href="/"
+                className={`group shrink-0 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
+                  isScrolled ? 'scale-[0.94]' : 'scale-100'
+                }`}
+                aria-label="Beranda Llunori"
+              >
+                <LlunoriLogo
+                  markClassName="w-[22px] h-[22px]"
+                  wordmarkClassName="text-[17px]"
+                />
+              </Link>
 
-            {/* Desktop Center Floating Pill Navigation */}
-            <nav className="hidden md:flex items-center gap-1 p-1 rounded-full bg-surface-sunken/40 border border-white/[0.04]">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 flex items-center gap-1.5 ${
-                    link.active
-                      ? 'text-editorial-title bg-white/[0.08] shadow-xs font-semibold'
-                      : 'text-editorial-muted hover:text-editorial-title hover:bg-white/[0.03]'
-                  }`}
-                >
-                  <span>{link.label}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
+              <motion.nav
+                layoutRoot
+                aria-label="Navigasi utama"
+                className="hidden md:flex items-center gap-1"
+              >
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={link.active ? 'page' : undefined}
+                    className={`relative px-3 py-1.5 rounded-lg text-[13px] transition-colors duration-200 active:scale-[0.97] ${
+                      link.active
+                        ? 'text-editorial-title font-medium'
+                        : 'text-editorial-muted hover:text-editorial-title'
+                    }`}
+                  >
+                    {link.active && (
+                      <motion.span
+                        layoutId="lln-desktop-nav-active"
+                        aria-hidden="true"
+                        transition={reduce ? { duration: 0.01 } : NAV_SPRING}
+                        className="absolute inset-0 -z-10 rounded-lg bg-surface-raised border border-border-subtle"
+                      />
+                    )}
+                    <span className="relative z-10">{link.label}</span>
+                  </Link>
+                ))}
+              </motion.nav>
+            </div>
 
-          {/* Right Action Controls */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            {/* Minimal Command Palette Trigger */}
-            <button
-              type="button"
-              onClick={() => setIsSearchOpen(true)}
-              className={`flex items-center gap-2.5 px-4 py-2 rounded-full border transition-all text-xs group active:scale-95 text-editorial-muted hover:text-editorial-title ${
-                isScrolled
-                  ? 'soft-glass hover:bg-white/[0.06] border-white/[0.06] hover:border-white/[0.12]'
-                  : 'bg-white/[0.03] border-white/[0.06] [.light_&]:bg-black/[0.03] [.light_&]:border-black/[0.06] hover:bg-white/[0.06]'
-              }`}
-              aria-label="Cari judul, ISBN, pengarang, seri"
-            >
-              <Search className="w-4 h-4 text-editorial-muted group-hover:text-editorial-title transition-colors" />
-              <span className="hidden sm:inline-block text-xs font-normal text-editorial-muted group-hover:text-editorial-title">
-                Cari judul, seri, ISBN...
-              </span>
-              <kbd className="hidden sm:inline-flex items-center ml-1 px-1.5 py-0.5 text-[9px] font-mono text-editorial-faint bg-white/[0.04] border border-white/[0.06] rounded-md">
-                ⌘K
-              </kbd>
-            </button>
+            {/* Right: Search Trigger + Profile Menu */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={openSearch}
+                className={`px-3 sm:px-3.5 rounded-lg border border-border-medium bg-surface/90 hover:bg-surface-raised hover:border-border-bold flex items-center gap-2.5 text-xs text-editorial-muted hover:text-editorial-title transition-[height,background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] ${
+                  isScrolled ? 'h-8' : 'h-9'
+                }`}
+                aria-label="Cari judul, seri, pengarang, atau ISBN"
+              >
+                <Search className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline text-xs font-normal">
+                  Cari judul, seri, ISBN…
+                </span>
+                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-editorial-faint border border-border-subtle rounded bg-background leading-none">
+                  ⌘K
+                </kbd>
+              </button>
 
-            <ProfileMenu />
-
+              <ProfileMenu compact={isScrolled} />
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Global Command Search Dialog (mounted only when opened) */}
-      {isSearchOpen && <SearchDialog isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />}
+      {searchMounted && (
+        <SearchDialog isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      )}
     </>
   );
 }

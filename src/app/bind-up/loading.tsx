@@ -1,37 +1,23 @@
 export default function BindUpLoading() {
   return (
-    <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6">
-      {/* Header */}
-      <div className="space-y-2 border-b border-white/[0.06] pb-6">
-        <div className="h-3.5 w-32 bg-white/[0.03] border border-white/[0.06]" />
-        <div className="h-8 w-64 bg-white/[0.03] border border-white/[0.06]" />
-        <div className="h-3.5 w-96 max-w-full bg-white/[0.03]" />
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 space-y-8">
+      <div className="space-y-3 border-b border-border-subtle pb-7">
+        <div className="h-9 w-72 max-w-full cover-skeleton-flat rounded-lg" />
+        <div className="h-4 w-96 max-w-full cover-skeleton-flat rounded" />
       </div>
-
-      {/* Filter row */}
-      <div className="flex gap-2 mt-6">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="h-8 w-24 bg-white/[0.03] border border-white/[0.06]" />
-        ))}
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div className="sm:col-span-6 h-10 cover-skeleton-flat rounded-lg" />
+        <div className="sm:col-span-3 h-10 cover-skeleton-flat rounded-lg" />
+        <div className="sm:col-span-3 h-10 cover-skeleton-flat rounded-lg" />
       </div>
-
-      {/* Group rows */}
-      <div className="mt-8 space-y-px border border-white/[0.06]">
+      <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border-subtle overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="flex items-center gap-4 bg-zinc-950 p-4">
-            <div className="flex -space-x-6 shrink-0">
-              {Array.from({ length: 3 }).map((_, j) => (
-                <div
-                  key={j}
-                  className="w-10 aspect-[3/4.2] cover-skeleton-flat border border-white/[0.06]"
-                />
-              ))}
-            </div>
+          <div key={i} className="flex items-center gap-4 p-4 sm:p-5">
+            <div className="w-12 aspect-[2/3] cover-skeleton-flat rounded-lg shrink-0" />
             <div className="flex-1 space-y-2">
-              <div className="h-4 w-56 max-w-full bg-white/[0.03]" />
-              <div className="h-3 w-32 bg-white/[0.03]" />
+              <div className="h-3.5 w-32 cover-skeleton-flat rounded" />
+              <div className="h-4 w-56 max-w-full cover-skeleton-flat rounded" />
             </div>
-            <div className="h-6 w-16 bg-white/[0.03] border border-white/[0.06]" />
           </div>
         ))}
       </div>

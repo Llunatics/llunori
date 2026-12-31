@@ -1,23 +1,14 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Newsreader, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import '@/components/arc/foundation.css';
 import { Header } from '@/components/layout/header';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { Footer } from '@/components/layout/footer';
-import { ToastStackProvider, ToastStack } from '@/components/arc/toast-stack/toast-stack';
+import { MotionProvider } from '@/components/motion/motion-provider';
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
-  display: 'swap',
-});
-
-const editorialFont = Newsreader({
-  subsets: ['latin'],
-  variable: '--font-editorial',
-  style: ['normal', 'italic'],
-  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
@@ -27,16 +18,16 @@ const monoFont = JetBrains_Mono({
   display: 'swap',
 });
 
-// Applies the saved mode/accent before first paint (Round 3 dual-mode):
-// dark is the default; a saved light mode or non-default accent must not
-// flash the wrong palette on load.
-const THEME_INIT_SCRIPT = `(function(){try{var m=localStorage.getItem('nuvellite_theme');if(m==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');document.documentElement.setAttribute('data-theme','light');}else{document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}var a=localStorage.getItem('nuvellite_theme_accent');if(a){document.documentElement.setAttribute('data-accent',a);}}catch(e){}})();`;
+// Applies saved theme mode before first paint (dark near-black default,
+// migrating seamlessly from legacy nuvellite_theme key if present).
+const THEME_INIT_SCRIPT = `(function(){try{var m=localStorage.getItem('llunori_theme')||localStorage.getItem('nuvellite_theme');if(m==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');document.documentElement.setAttribute('data-theme','light');}else{document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: 'nuvellite — Official Manga & Light Novel Tracker',
+  title: 'Llunori — Pantau Rilis Manga & Light Novel Indonesia',
   description:
-    'Pelacak rilisan Manga dan Light Novel di Indonesia dari penerbit Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia.',
+    'Pantau jadwal terbit dan katalog resmi manga & light novel Indonesia dari Elex Media Komputindo, m&c!, dan Phoenix Gramedia Indonesia.',
   keywords: [
+    'llunori',
     'manga indonesia',
     'light novel indonesia',
     'elex media komputindo',
@@ -47,11 +38,12 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
       { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico',
+    shortcut: '/icon.svg',
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
@@ -64,18 +56,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-theme="dark" className={`${sansFont.variable} ${editorialFont.variable} ${monoFont.variable} dark`} suppressHydrationWarning>
+    <html
+      lang="id"
+      data-theme="dark"
+      className={`${sansFont.variable} ${monoFont.variable} dark`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-background text-editorial-body selection:bg-accent/20 selection:text-accent flex flex-col">
-        <ToastStackProvider>
+      <body className="min-h-screen bg-background text-editorial-body flex flex-col">
+        <MotionProvider>
           <Header />
-          <main className="flex-1 pb-32 md:pb-20">{children}</main>
+          <main className="flex-1 w-full min-w-0 pb-28 md:pb-20">{children}</main>
           <Footer />
           <MobileNav />
-          <ToastStack position="bottom-right" />
-        </ToastStackProvider>
+        </MotionProvider>
       </body>
     </html>
   );

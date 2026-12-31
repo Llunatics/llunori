@@ -1,42 +1,24 @@
 export default function CalendarLoading() {
   return (
-    <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-8">
-      {/* Header: title + month navigation */}
-      <div className="flex items-end justify-between gap-4 border-b border-white/[0.06] pb-6">
-        <div className="space-y-2">
-          <div className="h-3.5 w-28 bg-white/[0.03] border border-white/[0.06]" />
-          <div className="h-8 w-56 bg-white/[0.03] border border-white/[0.06]" />
-        </div>
-        <div className="flex gap-2">
-          <div className="h-9 w-9 bg-white/[0.03] border border-white/[0.06]" />
-          <div className="h-9 w-28 bg-white/[0.03] border border-white/[0.06]" />
-          <div className="h-9 w-9 bg-white/[0.03] border border-white/[0.06]" />
-        </div>
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 space-y-8">
+      <div className="space-y-3 border-b border-border-subtle pb-7">
+        <div className="h-9 w-56 cover-skeleton-flat rounded-lg" />
+        <div className="h-4 w-96 max-w-full cover-skeleton-flat rounded" />
       </div>
-
-      {/* Weekday header */}
-      <div className="grid grid-cols-7 gap-px mt-6">
-        {Array.from({ length: 7 }).map((_, i) => (
-          <div key={i} className="h-4 bg-white/[0.03]" />
-        ))}
-      </div>
-
-      {/* Day grid */}
-      <div className="grid grid-cols-7 gap-px bg-white/[0.06] border border-white/[0.06] mt-2">
-        {Array.from({ length: 35 }).map((_, i) => (
-          <div key={i} className="h-20 sm:h-24 bg-zinc-950 p-2">
-            <div className="h-3 w-5 bg-white/[0.03]" />
-            {i % 6 === 2 && <div className="mt-3 h-2 w-3/4 bg-white/[0.03]" />}
-            {i % 9 === 4 && <div className="mt-2 h-2 w-1/2 bg-white/[0.03]" />}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-7 rounded-2xl border border-border-subtle bg-surface p-4 space-y-3">
+          <div className="grid grid-cols-7 gap-1">
+            {Array.from({ length: 35 }).map((_, i) => (
+              <div key={i} className="h-14 rounded-lg cover-skeleton-flat" />
+            ))}
           </div>
-        ))}
-      </div>
-
-      {/* Selected-day panel */}
-      <div className="mt-8 border border-white/[0.06] bg-white/[0.03] p-4 space-y-3">
-        <div className="h-4 w-44 bg-white/[0.03]" />
-        <div className="h-3.5 w-2/3 bg-white/[0.03]" />
-        <div className="h-3.5 w-1/2 bg-white/[0.03]" />
+        </div>
+        <div className="lg:col-span-5 rounded-2xl border border-border-subtle bg-surface p-4 space-y-3">
+          <div className="h-5 w-40 cover-skeleton-flat rounded" />
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="h-16 rounded-xl cover-skeleton-flat" />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -3,12 +3,27 @@
 import React, { useState, useMemo, useRef, useEffect, useDeferredValue } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CoverImage } from '../books/cover-image';
 import { Series } from '@/lib/types';
 import { useCollection } from '@/hooks/use-collection';
-import { loadPersistedViewState, savePersistedViewState, syncUrlQuery } from '@/lib/filter-persistence';
-import { Layers, Search, BookOpen, X, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal, Check } from 'lucide-react';
-import { DigitSwap } from '@/components/motion/digit-swap';
+import { EASE_OUT } from '@/lib/ease';
+import {
+  loadPersistedViewState,
+  savePersistedViewState,
+  syncUrlQuery,
+} from '@/lib/filter-persistence';
+import {
+  Layers,
+  Search,
+  BookOpen,
+  X,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  SlidersHorizontal,
+  Check,
+} from 'lucide-react';
 
 function getSeriesMonogram(name: string): string {
   const clean = name.replace(/^[^a-zA-Z0-9]+/, '');
@@ -29,9 +44,7 @@ const PAGE_SIZE = 60;
 
 /**
  * Slim directory DTO: the page ships ~3,200 series to the client, so it
- * passes only the fields the directory renders/filters on. Archive series
- * in particular must not embed their full KKI entry (enrichment blobs
- * included) — only the first-volume year is displayed.
+ * passes only the fields the directory renders/filters on.
  */
 export interface DirectorySeries {
   id: string;
@@ -60,21 +73,26 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [formatFilter, setFormatFilter] = useState<'ALL' | 'MANGA' | 'LIGHT_NOVEL'>('ALL');
   const [pubFilter, setPubFilter] = useState<string>('ALL');
-  const [statusFilter, setStatusFilter] = useState<'ALL' | 'COMPLETED' | 'ONGOING' | 'ARCHIVE'>('ALL');
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'COMPLETED' | 'ONGOING' | 'ARCHIVE'>(
+    'ALL',
+  );
   const [sortBy, setSortBy] = useState<'name' | 'volumes_high' | 'volumes_low'>('name');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [editionFilter, setEditionFilter] = useState<'ALL' | 'REGULAR' | 'BINDUP' | 'ONESHOT' | 'SHORT'>('ALL');
+  const [editionFilter, setEditionFilter] = useState<
+    'ALL' | 'REGULAR' | 'BINDUP' | 'ONESHOT' | 'SHORT'
+  >('ALL');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [activeFilterGroup, setActiveFilterGroup] = useState<string | null>(null);
+  const reduce = useReducedMotion();
+  const [portalMounted, setPortalMounted] = useState(false);
+  useEffect(() => setPortalMounted(true), []);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const hydratedRef = useRef(false);
   const suppressResetRef = useRef(false);
   const pendingScrollRef = useRef<number | null>(null);
 
-  // Series IDs that have bind-up editions (computed server-side)
   const bindUpSeriesIdSet = useMemo(() => new Set(bindUpSeriesIds), [bindUpSeriesIds]);
 
-  // Map seriesId -> Set of owned book IDs
   const ownedSeriesMap = useMemo(() => {
     const map = new Map<string, Set<string>>();
     if (!isLoaded) return map;
@@ -89,36 +107,35 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     return map;
   }, [ownedItems, isLoaded]);
 
-  // Publisher groups: 3 main publishers + imprints as sub-options + "Lainnya" for the rest.
-  // Maps each series publisherId to its canonical group.
-  // (Defined before filteredSeries to avoid TDZ issues during SSR prerender.)
-  const PUBLISHER_GROUPS = useMemo(() => [
-    {
-      id: 'grp_pgi',
-      name: 'Phoenix Gramedia Indonesia',
-      matchIds: ['pub_pgi', 'arc_phoenix'],
-    },
-    {
-      id: 'grp_elex',
-      name: 'Elex Media Komputindo',
-      matchIds: ['pub_elex', 'arc_elex'],
-      subs: [{ id: 'arc_level', name: 'Level' }],
-    },
-    {
-      id: 'grp_mnc',
-      name: 'm&c! Publishing',
-      matchIds: ['pub_mnc', 'arc_m-c'],
-      subs: [
-        { id: 'arc_akasha', name: 'Akasha' },
-        { id: 'arc_clover', name: 'Clover' },
-      ],
-    },
-  ], []);
+  const PUBLISHER_GROUPS = useMemo(
+    () => [
+      {
+        id: 'grp_pgi',
+        name: 'Phoenix Gramedia Indonesia',
+        matchIds: ['pub_pgi', 'arc_phoenix'],
+      },
+      {
+        id: 'grp_elex',
+        name: 'Elex Media Komputindo',
+        matchIds: ['pub_elex', 'arc_elex'],
+        subs: [{ id: 'arc_level', name: 'Level' }],
+      },
+      {
+        id: 'grp_mnc',
+        name: 'm&c! Publishing',
+        matchIds: ['pub_mnc', 'arc_m-c'],
+        subs: [
+          { id: 'arc_akasha', name: 'Akasha' },
+          { id: 'arc_clover', name: 'Clover' },
+        ],
+      },
+    ],
+    [],
+  );
 
   const publishers = useMemo(() => {
     const seenIds = new Set<string>();
     for (const s of allSeries) seenIds.add(s.publisherId);
-    // "Lainnya": any publisherId not covered by the groups above
     const groupedIds = new Set<string>();
     for (const g of PUBLISHER_GROUPS) {
       for (const id of g.matchIds) groupedIds.add(id);
@@ -140,7 +157,6 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     return filterVal;
   };
 
-  // Resolve which publisherIds a filter value matches
   const resolvePubFilter = (filterVal: string): Set<string> | null => {
     if (filterVal === 'ALL') return null;
     if (filterVal === 'OTHERS') {
@@ -166,27 +182,21 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     return new Set([filterVal]);
   };
 
-  // Filtered & Sorted Series
   const filteredSeries = useMemo(() => {
     const q = deferredSearchQuery.toLowerCase().trim();
     const pubIds = resolvePubFilter(pubFilter);
 
     return allSeries
       .filter((s) => {
-        // Format
         if (formatFilter !== 'ALL' && s.type !== formatFilter) return false;
-        // Publisher (group-aware)
         if (pubIds && !pubIds.has(s.publisherId)) return false;
-        // Status
         if (statusFilter === 'COMPLETED' && s.status !== 'COMPLETED') return false;
         if (statusFilter === 'ONGOING' && (s.status !== 'ONGOING' || s.isArchive)) return false;
         if (statusFilter === 'ARCHIVE' && !s.isArchive) return false;
-        // Edition: regular / bind-up / oneshot (1 vol) / short series (2-4 vol)
         if (editionFilter === 'BINDUP' && !bindUpSeriesIdSet.has(s.id)) return false;
         if (editionFilter === 'REGULAR' && bindUpSeriesIdSet.has(s.id)) return false;
         if (editionFilter === 'ONESHOT' && s.totalVolumes !== 1) return false;
         if (editionFilter === 'SHORT' && (s.totalVolumes < 2 || s.totalVolumes > 4)) return false;
-        // Search Query (name, author, publisher)
         if (q) {
           const matchName = s.name.toLowerCase().includes(q);
           const matchAuthor = s.author?.toLowerCase().includes(q);
@@ -196,15 +206,20 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
         return true;
       })
       .sort((a, b) => {
-        if (sortBy === 'volumes_high') {
-          return b.totalVolumes - a.totalVolumes;
-        }
-        if (sortBy === 'volumes_low') {
-          return a.totalVolumes - b.totalVolumes;
-        }
+        if (sortBy === 'volumes_high') return b.totalVolumes - a.totalVolumes;
+        if (sortBy === 'volumes_low') return a.totalVolumes - b.totalVolumes;
         return a.name.localeCompare(b.name);
       });
-  }, [allSeries, formatFilter, pubFilter, statusFilter, deferredSearchQuery, sortBy, editionFilter, bindUpSeriesIdSet]);
+  }, [
+    allSeries,
+    formatFilter,
+    pubFilter,
+    statusFilter,
+    deferredSearchQuery,
+    sortBy,
+    editionFilter,
+    bindUpSeriesIdSet,
+  ]);
 
   const activeFilterCount =
     (formatFilter !== 'ALL' ? 1 : 0) +
@@ -221,116 +236,119 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     setSortBy('name');
   };
 
-  const filterGroups = useMemo(() => [
-    {
-      id: 'format',
-      label: 'Format',
-      currentValueLabel: formatFilter === 'ALL' ? 'Semua' : formatFilter === 'MANGA' ? 'Manga' : 'Light Novel',
-      isNonDefault: formatFilter !== 'ALL',
-      title: 'Pilih Format',
-      currentValue: formatFilter,
-      setter: (val: string) => setFormatFilter(val as any),
-      options: [
-        { value: 'ALL', label: 'Semua' },
-        { value: 'MANGA', label: 'Manga' },
-        { value: 'LIGHT_NOVEL', label: 'Light Novel' },
-      ],
-    },
-    {
-      id: 'edition',
-      label: 'Jenis Edisi',
-      currentValueLabel:
-        editionFilter === 'ALL'
-          ? 'Semua Edisi'
-          : editionFilter === 'REGULAR'
-          ? 'Edisi Reguler'
-          : editionFilter === 'BINDUP'
-          ? 'Bind-Up & Omnibus'
-          : editionFilter === 'ONESHOT'
-          ? 'Oneshot (1 vol)'
-          : 'Seri Pendek (2–4 vol)',
-      isNonDefault: editionFilter !== 'ALL',
-      title: 'Pilih Jenis Edisi',
-      currentValue: editionFilter,
-      setter: (val: string) => setEditionFilter(val as any),
-      options: [
-        { value: 'ALL', label: 'Semua Edisi' },
-        { value: 'REGULAR', label: 'Edisi Reguler' },
-        { value: 'BINDUP', label: 'Bind-Up & Omnibus' },
-        { value: 'ONESHOT', label: 'Oneshot (1 vol)' },
-        { value: 'SHORT', label: 'Seri Pendek (2–4 vol)' },
-      ],
-    },
-    {
-      id: 'status',
-      label: 'Status Seri',
-      currentValueLabel:
-        statusFilter === 'ALL'
-          ? 'Semua Status'
-          : statusFilter === 'ONGOING'
-          ? 'Berlangsung'
-          : statusFilter === 'COMPLETED'
-          ? 'Tamat'
-          : 'Arsip Lama',
-      isNonDefault: statusFilter !== 'ALL',
-      title: 'Pilih Status Seri',
-      currentValue: statusFilter,
-      setter: (val: string) => setStatusFilter(val as any),
-      options: [
-        { value: 'ALL', label: 'Semua Status' },
-        { value: 'ONGOING', label: 'Berlangsung' },
-        { value: 'COMPLETED', label: 'Tamat' },
-        { value: 'ARCHIVE', label: 'Arsip Lama' },
-      ],
-    },
-    {
-      id: 'publisher',
-      label: 'Penerbit',
-      currentValueLabel: getPublisherLabel(pubFilter),
-      isNonDefault: pubFilter !== 'ALL',
-      title: 'Pilih Penerbit',
-      currentValue: pubFilter,
-      setter: (val: string) => setPubFilter(val),
-      options: [
-        { value: 'ALL', label: 'Semua Penerbit' },
-        ...publishers.groups.flatMap((g) => [
-          { value: g.id, label: g.name },
-          ...(g.subs || []).map((sub) => ({
-            value: sub.id,
-            label: `${g.name.split(' ')[0]} (${sub.name})`,
-          })),
-        ]),
-        ...(publishers.othersCount > 0
-          ? [{ value: 'OTHERS', label: `Lainnya (${publishers.othersCount} penerbit)` }]
-          : []),
-      ],
-    },
-    {
-      id: 'sort',
-      label: 'Urutkan',
-      currentValueLabel:
-        sortBy === 'name'
-          ? 'Judul (A–Z)'
-          : sortBy === 'volumes_high'
-          ? 'Volume Terbanyak'
-          : sortBy === 'volumes_low'
-          ? 'Volume Sedikit'
-          : 'Rilisan Terbaru',
-      isNonDefault: sortBy !== 'name',
-      title: 'Urutkan Berdasarkan',
-      currentValue: sortBy,
-      setter: (val: string) => setSortBy(val as any),
-      options: [
-        { value: 'name', label: 'Judul (A–Z)' },
-        { value: 'volumes_high', label: 'Volume Terbanyak' },
-        { value: 'volumes_low', label: 'Volume Sedikit' },
-      ],
-    },
-  ], [formatFilter, editionFilter, statusFilter, pubFilter, sortBy, publishers]);
+  const filterGroups = useMemo(
+    () => [
+      {
+        id: 'format',
+        label: 'Format',
+        currentValueLabel:
+          formatFilter === 'ALL' ? 'Semua' : formatFilter === 'MANGA' ? 'Manga' : 'Light Novel',
+        isNonDefault: formatFilter !== 'ALL',
+        title: 'Pilih Format',
+        currentValue: formatFilter,
+        setter: (val: string) => setFormatFilter(val as 'ALL' | 'MANGA' | 'LIGHT_NOVEL'),
+        options: [
+          { value: 'ALL', label: 'Semua' },
+          { value: 'MANGA', label: 'Manga' },
+          { value: 'LIGHT_NOVEL', label: 'Light Novel' },
+        ],
+      },
+      {
+        id: 'edition',
+        label: 'Jenis Edisi',
+        currentValueLabel:
+          editionFilter === 'ALL'
+            ? 'Semua Edisi'
+            : editionFilter === 'REGULAR'
+              ? 'Edisi Reguler'
+              : editionFilter === 'BINDUP'
+                ? 'Bind-Up & Omnibus'
+                : editionFilter === 'ONESHOT'
+                  ? 'Oneshot (1 vol)'
+                  : 'Seri Pendek (2–4 vol)',
+        isNonDefault: editionFilter !== 'ALL',
+        title: 'Pilih Jenis Edisi',
+        currentValue: editionFilter,
+        setter: (val: string) =>
+          setEditionFilter(val as 'ALL' | 'REGULAR' | 'BINDUP' | 'ONESHOT' | 'SHORT'),
+        options: [
+          { value: 'ALL', label: 'Semua Edisi' },
+          { value: 'REGULAR', label: 'Edisi Reguler' },
+          { value: 'BINDUP', label: 'Bind-Up & Omnibus' },
+          { value: 'ONESHOT', label: 'Oneshot (1 vol)' },
+          { value: 'SHORT', label: 'Seri Pendek (2–4 vol)' },
+        ],
+      },
+      {
+        id: 'status',
+        label: 'Status Seri',
+        currentValueLabel:
+          statusFilter === 'ALL'
+            ? 'Semua Status'
+            : statusFilter === 'ONGOING'
+              ? 'Berjalan'
+              : statusFilter === 'COMPLETED'
+                ? 'Tamat'
+                : 'Arsip Lama',
+        isNonDefault: statusFilter !== 'ALL',
+        title: 'Pilih Status Seri',
+        currentValue: statusFilter,
+        setter: (val: string) =>
+          setStatusFilter(val as 'ALL' | 'COMPLETED' | 'ONGOING' | 'ARCHIVE'),
+        options: [
+          { value: 'ALL', label: 'Semua Status' },
+          { value: 'ONGOING', label: 'Berjalan' },
+          { value: 'COMPLETED', label: 'Tamat' },
+          { value: 'ARCHIVE', label: 'Arsip Lama' },
+        ],
+      },
+      {
+        id: 'publisher',
+        label: 'Penerbit',
+        currentValueLabel: getPublisherLabel(pubFilter),
+        isNonDefault: pubFilter !== 'ALL',
+        title: 'Pilih Penerbit',
+        currentValue: pubFilter,
+        setter: (val: string) => setPubFilter(val),
+        options: [
+          { value: 'ALL', label: 'Semua Penerbit' },
+          ...publishers.groups.flatMap((g) => [
+            { value: g.id, label: g.name },
+            ...(g.subs || []).map((sub) => ({
+              value: sub.id,
+              label: `${g.name.split(' ')[0]} (${sub.name})`,
+            })),
+          ]),
+          ...(publishers.othersCount > 0
+            ? [{ value: 'OTHERS', label: `Lainnya (${publishers.othersCount} penerbit)` }]
+            : []),
+        ],
+      },
+      {
+        id: 'sort',
+        label: 'Urutkan',
+        currentValueLabel:
+          sortBy === 'name'
+            ? 'Judul (A–Z)'
+            : sortBy === 'volumes_high'
+              ? 'Volume Terbanyak'
+              : 'Volume Paling Sedikit',
+        isNonDefault: sortBy !== 'name',
+        title: 'Urutkan',
+        currentValue: sortBy,
+        setter: (val: string) => setSortBy(val as 'name' | 'volumes_high' | 'volumes_low'),
+        options: [
+          { value: 'name', label: 'Judul (A–Z)' },
+          { value: 'volumes_high', label: 'Volume Terbanyak' },
+          { value: 'volumes_low', label: 'Volume Paling Sedikit' },
+        ],
+      },
+    ],
+    [formatFilter, editionFilter, statusFilter, pubFilter, sortBy, publishers],
+  );
 
   const activeGroupConfig = filterGroups.find((g) => g.id === activeFilterGroup);
 
-  // Close filter sheet on Escape key
   useEffect(() => {
     if (!isFilterOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -346,26 +364,26 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isFilterOpen, activeFilterGroup]);
 
-  // Hydrate filters from the URL and restore pagination + scroll position
-  // saved before navigating away (Block 6). Runs once on mount.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const format = params.get('type') || params.get('format');
     if (format) {
       const upper = format.toUpperCase();
-      if (upper === 'MANGA' || upper === 'LIGHT_NOVEL') setFormatFilter(upper as any);
+      if (upper === 'MANGA' || upper === 'LIGHT_NOVEL') setFormatFilter(upper);
     }
     const publisher = params.get('publisher');
     if (publisher) setPubFilter(publisher);
     const status = params.get('status');
     if (status) {
       const upper = status.toUpperCase();
-      if (upper === 'COMPLETED' || upper === 'ONGOING' || upper === 'ARCHIVE') setStatusFilter(upper as any);
+      if (upper === 'COMPLETED' || upper === 'ONGOING' || upper === 'ARCHIVE')
+        setStatusFilter(upper);
     }
     const edition = params.get('edition');
     if (edition) {
       const upper = edition.toUpperCase();
-      if (upper === 'BINDUP' || upper === 'REGULAR' || upper === 'ONESHOT' || upper === 'SHORT') setEditionFilter(upper as any);
+      if (upper === 'BINDUP' || upper === 'REGULAR' || upper === 'ONESHOT' || upper === 'SHORT')
+        setEditionFilter(upper);
     }
     const sort = params.get('sort');
     if (sort === 'name' || sort === 'volumes_high' || sort === 'volumes_low') setSortBy(sort);
@@ -382,7 +400,6 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sync filters back into the URL (debounced 200ms, replaceState only)
   useEffect(() => {
     if (!hydratedRef.current) return;
     const timer = setTimeout(() => {
@@ -402,7 +419,6 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     return () => clearTimeout(timer);
   }, [formatFilter, pubFilter, statusFilter, editionFilter, sortBy, searchQuery]);
 
-  // Reset pagination when filters change (skipped once after hydration restore)
   useEffect(() => {
     if (suppressResetRef.current) {
       suppressResetRef.current = false;
@@ -411,7 +427,6 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     setVisibleCount(PAGE_SIZE);
   }, [formatFilter, pubFilter, statusFilter, searchQuery, sortBy, editionFilter]);
 
-  // Scroll restore once the restored entries have rendered
   useEffect(() => {
     if (pendingScrollRef.current != null && visibleCount > PAGE_SIZE) {
       const y = pendingScrollRef.current;
@@ -420,7 +435,6 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
     }
   }, [visibleCount]);
 
-  // Infinite scroll: load more when sentinel enters viewport
   useEffect(() => {
     const el = sentinelRef.current;
     if (!el) return;
@@ -430,7 +444,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
           setVisibleCount((c) => c + PAGE_SIZE);
         }
       },
-      { rootMargin: '800px' }
+      { rootMargin: '800px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -445,56 +459,50 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
 
   return (
     <div className="space-y-8 pb-16" onClickCapture={persistViewState}>
-      {/* 1. Header Banner */}
-      <section className="pt-2 sm:pt-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-editorial-muted text-[11px] font-mono">
-          <Layers className="w-3 h-3 text-accent shrink-0" />
-          <span>Direktori Seri</span>
-        </div>
-
-        <h1 className="mt-4 font-editorial text-3xl sm:text-5xl lg:text-6xl font-normal text-editorial-title tracking-tight leading-[1.12]">
-          Direktori Seri Manga &amp; Light Novel.
+      {/* 1. Header */}
+      <section className="max-w-3xl space-y-3 border-b border-border-subtle pb-7">
+        <h1 className="text-3xl sm:text-5xl font-semibold text-editorial-title tracking-[-0.03em] leading-[1.1] text-balance">
+          Daftar Seri
         </h1>
 
-        <p className="mt-4 sm:mt-5 text-sm sm:text-base text-editorial-body leading-[1.7] max-w-2xl font-sans">
-          Daftar lengkap seri komik dan light novel dari Elex Media Komputindo, m&amp;c!, dan Phoenix Gramedia Indonesia — <span className="font-semibold text-editorial-title"><DigitSwap value={allSeries.length.toLocaleString('id-ID')} /></span> seri terdaftar termasuk arsip terbitan lama.
+        <p className="text-sm sm:text-base text-editorial-body leading-relaxed max-w-2xl">
+          Semua seri manga dan light novel dari Elex Media Komputindo, m&amp;c!, dan Phoenix
+          Gramedia Indonesia — total{' '}
+          <span className="font-mono font-semibold text-editorial-title tabular-nums">
+            {allSeries.length.toLocaleString('id-ID')}
+          </span>{' '}
+          seri termasuk arsip terbitan lama.
         </p>
 
-        <div className="pt-2">
+        <div className="pt-1">
           <Link
             href="/bind-up"
             data-testid="series-bindup-link"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-editorial-body hover:text-editorial-title active:text-editorial-title underline decoration-transparent hover:decoration-accent active:decoration-accent focus-visible:decoration-accent decoration-2 underline-offset-4 transition-all duration-200"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-editorial-muted hover:text-editorial-title transition-colors"
           >
-            <span>Direktori Edisi Bind-Up &amp; Omnibus</span>
-            <span
-              aria-hidden="true"
-              className="text-accent transition-transform duration-200 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
+            <span>Lihat daftar edisi Bind-Up &amp; Omnibus</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </section>
 
-      {/* 2. Unified Search & Filter Command Bar */}
-      <div className="mt-5 sm:mt-6 space-y-3">
+      {/* 2. Search & Filter Command Bar */}
+      <div className="space-y-3">
         <div className="flex items-center gap-2.5">
-          {/* Search Bar */}
           <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-editorial-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari judul seri, pengarang, penerbit..."
-              className="w-full h-11 pl-10 pr-9 rounded-full bg-surface/80 border border-white/[0.07] text-editorial-title placeholder:text-editorial-muted focus:border-accent/50 focus:outline-none transition-all text-sm"
+              placeholder="Cari judul seri, pengarang, atau penerbit…"
+              className="w-full h-10 pl-10 pr-9 rounded-lg bg-surface border border-border-medium focus:border-border-bold text-editorial-title placeholder:text-editorial-faint focus:outline-none transition-colors text-base sm:text-sm"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-editorial-faint hover:text-editorial-title p-1"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-editorial-muted hover:text-editorial-title p-1"
                 aria-label="Hapus kata kunci"
               >
                 <X className="w-3.5 h-3.5" />
@@ -502,105 +510,104 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
             )}
           </div>
 
-          {/* Single Filter Button */}
           <button
             type="button"
             onClick={() => setIsFilterOpen(true)}
             aria-expanded={isFilterOpen}
             data-testid="series-filter-trigger"
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-surface/80 hover:bg-surface-raised border border-white/[0.07] px-4 text-sm font-medium text-editorial-title transition-colors"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-surface hover:bg-surface-raised border border-border-medium hover:border-border-bold px-3.5 text-xs sm:text-sm font-medium text-editorial-title transition-colors"
           >
-            <SlidersHorizontal className="h-4 w-4 text-accent" />
+            <SlidersHorizontal className="h-4 w-4 text-editorial-muted" />
             <span>Filter</span>
             {activeFilterCount > 0 && (
-              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1.5 font-mono text-[11px] font-semibold text-zinc-950">
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-md bg-accent px-1.5 font-mono text-[11px] font-semibold text-accent-fg tabular-nums">
                 {activeFilterCount}
               </span>
             )}
           </button>
         </div>
 
-        {/* Active Filter Chips (Conditional) */}
+        {/* Active Filter Chips */}
         {activeFilterCount > 0 && (
-          <div className="flex flex-wrap items-center gap-2 text-xs pt-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             {formatFilter !== 'ALL' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/[0.08] px-3 py-1 text-editorial-title text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-surface-raised border border-border-medium px-2.5 py-1 text-editorial-title text-xs">
                 <span>Format: {formatFilter === 'MANGA' ? 'Manga' : 'Light Novel'}</span>
                 <button
                   type="button"
                   onClick={() => setFormatFilter('ALL')}
                   aria-label="Hapus filter format"
-                  className="text-editorial-muted hover:text-editorial-title ml-0.5"
+                  className="text-editorial-muted hover:text-editorial-title"
                 >
                   <X className="w-3 h-3" />
                 </button>
               </span>
             )}
             {editionFilter !== 'ALL' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/[0.08] px-3 py-1 text-editorial-title text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-surface-raised border border-border-medium px-2.5 py-1 text-editorial-title text-xs">
                 <span>
                   Edisi:{' '}
                   {editionFilter === 'BINDUP'
                     ? 'Bind-Up & Omnibus'
                     : editionFilter === 'REGULAR'
-                    ? 'Edisi Reguler'
-                    : editionFilter === 'ONESHOT'
-                    ? 'Oneshot (1 vol)'
-                    : 'Seri Pendek (2–4 vol)'}
+                      ? 'Edisi Reguler'
+                      : editionFilter === 'ONESHOT'
+                        ? 'Oneshot (1 vol)'
+                        : 'Seri Pendek (2–4 vol)'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setEditionFilter('ALL')}
                   aria-label="Hapus filter edisi"
-                  className="text-editorial-muted hover:text-editorial-title ml-0.5"
+                  className="text-editorial-muted hover:text-editorial-title"
                 >
                   <X className="w-3 h-3" />
                 </button>
               </span>
             )}
             {statusFilter !== 'ALL' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/[0.08] px-3 py-1 text-editorial-title text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-surface-raised border border-border-medium px-2.5 py-1 text-editorial-title text-xs">
                 <span>
                   Status:{' '}
                   {statusFilter === 'COMPLETED'
                     ? 'Tamat'
                     : statusFilter === 'ONGOING'
-                    ? 'Berlangsung'
-                    : 'Arsip Lama'}
+                      ? 'Berjalan'
+                      : 'Arsip Lama'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setStatusFilter('ALL')}
                   aria-label="Hapus filter status"
-                  className="text-editorial-muted hover:text-editorial-title ml-0.5"
+                  className="text-editorial-muted hover:text-editorial-title"
                 >
                   <X className="w-3 h-3" />
                 </button>
               </span>
             )}
             {pubFilter !== 'ALL' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/[0.08] px-3 py-1 text-editorial-title text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-surface-raised border border-border-medium px-2.5 py-1 text-editorial-title text-xs">
                 <span>Penerbit: {getPublisherLabel(pubFilter)}</span>
                 <button
                   type="button"
                   onClick={() => setPubFilter('ALL')}
                   aria-label="Hapus filter penerbit"
-                  className="text-editorial-muted hover:text-editorial-title ml-0.5"
+                  className="text-editorial-muted hover:text-editorial-title"
                 >
                   <X className="w-3 h-3" />
                 </button>
               </span>
             )}
             {sortBy !== 'name' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/[0.08] px-3 py-1 text-editorial-title text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-surface-raised border border-border-medium px-2.5 py-1 text-editorial-title text-xs">
                 <span>
-                  Urutan: {sortBy === 'volumes_high' ? 'Volume Terbanyak' : 'Volume Sedikit'}
+                  Urutan: {sortBy === 'volumes_high' ? 'Volume Terbanyak' : 'Volume Paling Sedikit'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSortBy('name')}
                   aria-label="Hapus filter urutan"
-                  className="text-editorial-muted hover:text-editorial-title ml-0.5"
+                  className="text-editorial-muted hover:text-editorial-title"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -609,7 +616,7 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs text-editorial-muted hover:text-accent underline underline-offset-4 ml-1 transition-colors"
+              className="text-xs font-mono text-editorial-muted hover:text-editorial-title underline underline-offset-4 ml-1 transition-colors"
             >
               Reset
             </button>
@@ -617,152 +624,182 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
         )}
       </div>
 
-      {/* 3. Liquid-Glass Filter Sheet / Modal */}
-      {isFilterOpen && createPortal(
-        <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-150"
-          onClick={() => {
-            setIsFilterOpen(false);
-            setActiveFilterGroup(null);
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Filter Direktori Seri"
-            data-testid="series-filter-sheet"
-            className="w-full sm:max-w-md max-h-[85vh] overflow-hidden rounded-t-3xl sm:rounded-3xl border-t sm:border glass-popover p-5 sm:p-6 flex flex-col text-xs text-editorial-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {activeGroupConfig ? (
-              /* Stage 2 — Per-Group Choice Popup */
-              <div
-                data-testid={`filter-group-popup-${activeGroupConfig.id}`}
-                className="glass-popover rounded-2xl p-3 flex flex-col h-full animate-in fade-in zoom-in-95 duration-200"
+      {/* 3. Filter Sheet / Dialog */}
+      {portalMounted &&
+        createPortal(
+          <AnimatePresence>
+            {isFilterOpen && (
+              <motion.div
+                key="series-filter-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: EASE_OUT }}
+                className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+                onClick={() => {
+                  setIsFilterOpen(false);
+                  setActiveFilterGroup(null);
+                }}
               >
-                {/* Popup Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-3">
-                  <button
-                    type="button"
-                    data-testid="filter-popup-back"
-                    onClick={() => setActiveFilterGroup(null)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-editorial-body hover:text-editorial-title py-1 px-2 rounded-lg hover:bg-white/[0.05] transition-colors"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    <span>Kembali</span>
-                  </button>
-                  <h3 className="font-editorial text-base font-medium text-editorial-title">
-                    {activeGroupConfig.title}
-                  </h3>
-                  <div className="w-16" />
-                </div>
-
-                {/* Options List */}
-                <div className="space-y-1 max-h-[60vh] overflow-y-auto py-1">
-                  {activeGroupConfig.options.map((opt) => {
-                    const selected = opt.value === activeGroupConfig.currentValue;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        data-testid={`filter-option-${activeGroupConfig.id}-${opt.value}`}
-                        onClick={() => {
-                          activeGroupConfig.setter(opt.value);
-                          setActiveFilterGroup(null);
-                        }}
-                        className={`w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm transition-colors ${
-                          selected
-                            ? 'bg-accent/12 text-editorial-title font-medium border border-accent/25'
-                            : 'text-editorial-body hover:bg-white/[0.04] hover:text-editorial-title border border-transparent'
-                        }`}
+                <motion.div
+                  key="series-filter-panel"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Filter Daftar Seri"
+                  data-testid="series-filter-sheet"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                  className="w-full sm:max-w-md max-h-[85vh] overflow-hidden rounded-t-2xl sm:rounded-2xl lln-popover p-5 flex flex-col text-xs text-editorial-title"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {activeGroupConfig ? (
+                      <motion.div
+                        key={`group-${activeGroupConfig.id}`}
+                        data-testid={`filter-group-popup-${activeGroupConfig.id}`}
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, x: 14 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, x: 14 }}
+                        transition={{ duration: 0.16, ease: EASE_OUT }}
+                        className="flex flex-col h-full"
                       >
-                        <span>{opt.label}</span>
-                        {selected && <Check className="w-4 h-4 text-accent shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : (
-              /* Stage 1 — Compact Filter Sheet */
-              <div className="flex flex-col gap-5 animate-in fade-in duration-150">
-                {/* Sheet Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-                  <div className="flex items-center gap-2">
-                    <SlidersHorizontal className="h-4 w-4 text-accent" />
-                    <h2 className="font-editorial text-lg font-medium text-editorial-title">
-                      Filter Direktori Seri
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsFilterOpen(false)}
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-editorial-muted hover:text-editorial-title bg-white/[0.04] hover:bg-white/[0.08] transition-colors"
-                    aria-label="Tutup filter"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
+                        <div className="flex items-center justify-between pb-3 border-b border-border-subtle mb-3">
+                          <button
+                            type="button"
+                            data-testid="filter-popup-back"
+                            onClick={() => setActiveFilterGroup(null)}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-editorial-muted hover:text-editorial-title py-1 px-2 rounded-lg hover:bg-surface-raised transition-colors"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                            <span>Kembali</span>
+                          </button>
+                          <h3 className="text-sm font-semibold text-editorial-title">
+                            {activeGroupConfig.title}
+                          </h3>
+                          <div className="w-16" />
+                        </div>
 
-                {/* 5 Filter Group Rows */}
-                <div className="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-white/[0.02] overflow-hidden">
-                  {filterGroups.map((group) => (
-                    <button
-                      key={group.id}
-                      type="button"
-                      data-testid={`filter-group-row-${group.id}`}
-                      onClick={() => setActiveFilterGroup(group.id)}
-                      className="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left hover:bg-white/[0.04] active:bg-white/[0.07] transition-colors"
-                    >
-                      <span className="text-sm font-medium text-editorial-title">{group.label}</span>
-                      <span className="inline-flex items-center gap-2 text-xs font-mono text-editorial-muted min-w-0">
-                        <span className={`truncate max-w-[170px] ${group.isNonDefault ? 'text-accent font-medium' : ''}`}>
-                          {group.currentValueLabel}
-                        </span>
-                        <ChevronRight className="w-4 h-4 text-editorial-faint shrink-0" />
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                        <div className="space-y-1 max-h-[60vh] overflow-y-auto py-1">
+                          {activeGroupConfig.options.map((opt) => {
+                            const selected = opt.value === activeGroupConfig.currentValue;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                data-testid={`filter-option-${activeGroupConfig.id}-${opt.value}`}
+                                onClick={() => {
+                                  activeGroupConfig.setter(opt.value);
+                                  setActiveFilterGroup(null);
+                                }}
+                                className={`w-full flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors ${
+                                  selected
+                                    ? 'bg-surface-raised text-editorial-title font-medium border border-border-medium'
+                                    : 'text-editorial-body hover:bg-surface-raised/60 hover:text-editorial-title border border-transparent'
+                                }`}
+                              >
+                                <span>{opt.label}</span>
+                                {selected && <Check className="w-4 h-4 text-editorial-title shrink-0" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="group-root"
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, x: -14 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, x: -14 }}
+                        transition={{ duration: 0.16, ease: EASE_OUT }}
+                        className="flex flex-col gap-4"
+                      >
+                        <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
+                          <div className="flex items-center gap-2">
+                            <SlidersHorizontal className="h-4 w-4 text-editorial-muted" />
+                            <h2 className="text-base font-semibold text-editorial-title">
+                              Filter Daftar Seri
+                            </h2>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setIsFilterOpen(false)}
+                            className="w-8 h-8 rounded-lg flex items-center justify-center text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
+                            aria-label="Tutup filter"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
 
-                {/* Sheet Footer */}
-                <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                    disabled={activeFilterCount === 0}
-                    className={`px-5 py-2.5 rounded-full text-xs font-medium transition-colors ${
-                      activeFilterCount === 0
-                        ? 'text-editorial-faint cursor-not-allowed opacity-50'
-                        : 'text-editorial-muted hover:text-editorial-title bg-white/[0.04] hover:bg-white/[0.08]'
-                    }`}
-                  >
-                    Reset
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsFilterOpen(false)}
-                    className="rounded-full bg-accent text-zinc-950 font-semibold px-6 py-2 text-xs sm:text-sm hover:brightness-110 active:scale-95 transition-all shadow-md"
-                  >
-                    Selesai
-                  </button>
-                </div>
-              </div>
+                        <div className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-surface overflow-hidden">
+                          {filterGroups.map((group) => (
+                            <button
+                              key={group.id}
+                              type="button"
+                              data-testid={`filter-group-row-${group.id}`}
+                              onClick={() => setActiveFilterGroup(group.id)}
+                              className="w-full flex items-center justify-between gap-4 px-4 py-3 text-left hover:bg-surface-raised transition-colors"
+                            >
+                              <span className="text-sm font-medium text-editorial-title">
+                                {group.label}
+                              </span>
+                              <span className="inline-flex items-center gap-2 text-xs font-mono text-editorial-muted min-w-0">
+                                <span
+                                  className={`truncate max-w-[170px] ${
+                                    group.isNonDefault ? 'text-editorial-title font-medium' : ''
+                                  }`}
+                                >
+                                  {group.currentValueLabel}
+                                </span>
+                                <ChevronRight className="w-4 h-4 text-editorial-faint shrink-0" />
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="pt-3 border-t border-border-subtle flex items-center justify-between gap-3">
+                          <button
+                            type="button"
+                            onClick={resetFilters}
+                            disabled={activeFilterCount === 0}
+                            className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors ${
+                              activeFilterCount === 0
+                                ? 'text-editorial-faint cursor-not-allowed opacity-50'
+                                : 'text-editorial-muted hover:text-editorial-title bg-surface hover:bg-surface-raised border border-border-subtle'
+                            }`}
+                          >
+                            Reset
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setIsFilterOpen(false)}
+                            className="rounded-lg bg-accent text-accent-fg font-semibold px-5 py-2 text-xs hover:opacity-90 active:scale-[0.97] transition-[opacity,transform]"
+                          >
+                            Selesai
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              </motion.div>
             )}
-          </div>
-        </div>,
-        document.body
-      )}
+          </AnimatePresence>,
+          document.body,
+        )}
 
       {/* 4. Series Cards Grid */}
       {filteredSeries.length === 0 ? (
-        <div className="py-24 text-center rounded-3xl bg-white/[0.02] border border-white/[0.04] space-y-3">
-          <BookOpen className="w-10 h-10 text-editorial-faint mx-auto stroke-1" />
-          <h3 className="text-sm font-medium text-editorial-title">Seri yang dicari belum ketemu</h3>
+        <div className="py-20 px-4 text-center rounded-2xl bg-surface border border-border-subtle space-y-2.5">
+          <BookOpen className="w-8 h-8 text-editorial-faint mx-auto stroke-[1.5]" />
+          <h3 className="text-sm font-medium text-editorial-title">
+            Seri yang dicari belum ketemu
+          </h3>
           <p className="text-xs text-editorial-muted">Coba ganti kata kunci atau reset filter.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filteredSeries.slice(0, visibleCount).map((series) => {
             const ownedBookIds = ownedSeriesMap.get(series.id) || new Set();
             const ownedCount = ownedBookIds.size;
@@ -776,89 +813,78 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
               <Link
                 key={series.id}
                 href={`/series/${series.slug}`}
-                className="group flex flex-col p-4 sm:p-5 rounded-2xl border border-white/[0.06] bg-surface/60 hover:bg-surface/90 transition-all duration-200"
+                className="group flex flex-col p-4 rounded-xl border border-border-subtle bg-surface hover:bg-surface-raised hover:border-border-medium transition-colors"
               >
-                <div className="flex gap-4 items-start">
-                  {/* Series Cover */}
-                  <div className="relative aspect-[3/4.2] w-20 sm:w-22 shrink-0 rounded-xl overflow-hidden bg-surface-sunken cover-depth">
+                <div className="flex gap-3.5 items-start">
+                  {/* Cover */}
+                  <div className="relative aspect-[2/3] w-16 sm:w-[72px] shrink-0 rounded-lg overflow-hidden book-cover-frame">
                     {series.coverImage ? (
                       <CoverImage
                         src={series.coverImage}
                         alt={series.name}
-                        width={88}
-                        height={117}
-                        imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
-                        fallbackIconClassName="w-6 h-6 text-editorial-faint"
+                        width={72}
+                        height={108}
+                        imgClassName="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-surface-elevated/80 border border-white/[0.06] rounded-xl select-none">
+                      <div className="w-full h-full flex flex-col items-center justify-center p-1.5 text-center bg-surface-sunken select-none">
                         {monogram ? (
-                          <span className="font-editorial text-lg text-editorial-title leading-none mb-1">
+                          <span className="font-mono text-sm font-semibold text-editorial-title leading-none mb-1">
                             {monogram}
                           </span>
                         ) : (
-                          <Layers className="w-5 h-5 text-editorial-faint mb-1" />
+                          <Layers className="w-4 h-4 text-editorial-faint mb-1" />
                         )}
-                        <span className="text-[9px] text-editorial-muted line-clamp-2 leading-tight px-0.5">
+                        <span className="text-[9px] text-editorial-muted line-clamp-2 leading-tight">
                           {series.name}
                         </span>
                       </div>
                     )}
 
-                    {/* Compact top format pill (at most one compact badge) */}
-                    <div className="absolute top-1.5 left-1.5">
-                      <span
-                        className={`px-1.5 py-0.5 rounded-full text-[8.5px] font-mono font-medium uppercase backdrop-blur-md bg-black/65 border border-white/15 ${
-                          series.type === 'LIGHT_NOVEL' ? 'text-amber-300' : 'text-sky-300'
-                        }`}
-                      >
-                        {series.type === 'LIGHT_NOVEL' ? 'LN' : 'Manga'}
-                      </span>
-                    </div>
+                    <span className="pointer-events-none absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono font-medium bg-black/80 text-zinc-100 border border-white/10">
+                      {series.type === 'LIGHT_NOVEL' ? 'LN' : 'Manga'}
+                    </span>
                   </div>
 
                   {/* Metadata */}
                   <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[9px] font-mono text-editorial-faint">
-                      <span className="font-semibold text-editorial-muted truncate max-w-[120px]">{series.publisherName}</span>
-                      <span>•</span>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-editorial-muted">
+                      <span className="truncate max-w-[130px]">{series.publisherName}</span>
+                      <span className="text-editorial-faint">·</span>
                       <span>{series.status === 'COMPLETED' ? 'Tamat' : 'Berjalan'}</span>
                       {series.isArchive && (
                         <>
-                          <span>•</span>
-                          <span className="text-amber-400">Arsip</span>
+                          <span className="text-editorial-faint">·</span>
+                          <span className="text-editorial-title">Arsip</span>
                         </>
                       )}
                       {bindUpSeriesIdSet.has(series.id) && (
                         <>
-                          <span>•</span>
-                          <span className="text-accent">Bind-Up</span>
+                          <span className="text-editorial-faint">·</span>
+                          <span className="text-editorial-title">Bind-Up</span>
                         </>
                       )}
                     </div>
 
-                    <h3 className="mt-1.5 text-xs sm:text-[13px] font-medium text-editorial-title group-hover:text-accent transition-colors line-clamp-2 leading-snug tracking-tight">
+                    <h3 className="mt-1.5 text-sm font-medium text-editorial-title group-hover:underline underline-offset-4 decoration-border-bold line-clamp-2 leading-snug tracking-[-0.01em]">
                       {series.name}
                     </h3>
 
                     {series.author && (
-                      <p className="mt-1.5 text-[11px] text-editorial-faint truncate font-sans">
-                        {series.author}
-                      </p>
+                      <p className="mt-1 text-xs text-editorial-faint truncate">{series.author}</p>
                     )}
 
-                    <div className="mt-2.5 flex items-baseline justify-between text-[11px] font-mono text-editorial-muted">
-                      <span>{series.totalVolumes} Volume</span>
+                    <div className="mt-2.5 flex items-baseline justify-between text-[11px] font-mono text-editorial-muted tabular-nums">
+                      <span>{series.totalVolumes} vol</span>
                       {ownedCount > 0 && (
-                        <span className="text-accent font-medium">
-                          {ownedCount} Milik ({percent}%)
+                        <span className="text-editorial-title font-medium">
+                          {ownedCount} dimiliki ({percent}%)
                         </span>
                       )}
                     </div>
                   </div>
                 </div>
 
-                {/* Progress bar if user owns items */}
                 {ownedCount > 0 && (
                   <div className="w-full h-1 rounded-full bg-surface-sunken overflow-hidden mt-3">
                     <div
@@ -873,11 +899,12 @@ export function SeriesDirectoryView({ allSeries, bindUpSeriesIds }: SeriesDirect
         </div>
       )}
 
-      {/* Infinite scroll sentinel + counter */}
+      {/* Infinite scroll sentinel */}
       {filteredSeries.length > 0 && (
         <div ref={sentinelRef} className="pt-4 text-center">
-          <p className="text-[11px] font-mono text-editorial-faint">
-            Menampilkan {Math.min(visibleCount, filteredSeries.length)} dari {filteredSeries.length.toLocaleString('id-ID')} seri
+          <p className="text-xs font-mono text-editorial-faint tabular-nums">
+            Menampilkan {Math.min(visibleCount, filteredSeries.length).toLocaleString('id-ID')} dari{' '}
+            {filteredSeries.length.toLocaleString('id-ID')} seri
           </p>
         </div>
       )}

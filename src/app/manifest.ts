@@ -2,18 +2,24 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'nuvellite — Official Manga & Light Novel Tracker',
-    short_name: 'nuvellite',
-    description: 'Pelacak rilisan Manga dan Light Novel di Indonesia.',
+    name: 'Llunori — Katalog & Jadwal Rilis Manga Indonesia',
+    short_name: 'Llunori',
+    description:
+      'Pantau jadwal terbit dan katalog resmi manga & light novel Indonesia.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0B0F17',
-    theme_color: '#0B0F17',
+    background_color: '#09090B',
+    theme_color: '#09090B',
     icons: [
       {
         src: '/icon.svg',
         sizes: 'any',
         type: 'image/svg+xml',
+      },
+      {
+        src: '/icon-192.png',
+        sizes: '192x192',
+        type: 'image/png',
       },
       {
         src: '/icon-512.png',

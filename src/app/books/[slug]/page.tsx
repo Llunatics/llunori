@@ -12,11 +12,11 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const book = getBookBySlug(slug);
-  if (!book) return { title: 'Buku Tidak Ditemukan — nuvellite' };
+  if (!book) return { title: 'Buku Tidak Ditemukan — Llunori' };
 
   return {
-    title: `${book.title} — nuvellite`,
-    description: `Rilisan ${book.category} terbitan ${book.publisherName}. Cek harga, tanggal rilis, sinopsis, dan volume buku.`,
+    title: `${book.title} — Llunori`,
+    description: `${book.category} terbitan ${book.publisherName}. Cek harga, jadwal rilis, sinopsis, dan info volume lainnya di Llunori.`,
   };
 }
 
@@ -43,7 +43,7 @@ export default async function BookDetailPage({ params }: PageProps) {
   const priceSummary = getPriceSummary(book);
 
   return (
-    <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-8 nuv-view-enter">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-8 lln-view-enter">
       <BookDetail
         book={book}
         seriesSiblings={seriesSiblings}

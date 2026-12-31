@@ -8,31 +8,28 @@ import type { PublisherAnnouncement } from '../src/lib/types';
 const root = join(__dirname, '..');
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
 
-describe('Round 3.4 — Featured Showcase Scroll Physics (Block R3.4-1)', () => {
+describe('Llunori — Lightweight Showcase, Header & Opaque Popover Surfaces', () => {
   const feedCode = read('src/components/feed/release-feed.tsx');
   const headerCode = read('src/components/layout/header.tsx');
   const globalsCss = read('src/app/globals.css');
 
-  it('release-feed uses coupled-kinematics law (collapsePx locked to visualBottomRise)', () => {
-    expect(feedCode).toContain('maxTranslateUp');
-    expect(feedCode).toContain('maxScaleReduction');
-    expect(feedCode).toContain('visualBottomRise = eased * maxTranslateUp + cardH * (eased * maxScaleReduction)');
-    expect(feedCode).toContain('collapsePx = Math.round(visualBottomRise)');
+  it('release-feed renders spotlight showcase without heavy scroll-physics collapse jitter', () => {
     expect(feedCode).toContain('data-testid="featured-showcase-card"');
+    expect(feedCode).toContain('lln-view-enter');
   });
 
-  it('spotlight pagination dots live inside transform/clipped stage and fade early', () => {
-    expect(feedCode).toContain('dotsOpacity = Math.max(0, Number((1 - eased * 1.6).toFixed(3)))');
-    expect(feedCode).toContain('style={{ opacity: dismissState.dotsOpacity }}');
+  it('sticky header transitions smoothly on scroll inside a fixed-height slot (zero layout shift)', () => {
+    expect(headerCode).toContain('data-testid="header-bar"');
+    expect(headerCode).toContain('data-scrolled={isScrolled');
+    expect(headerCode).toContain('lln-header-bar');
+    expect(headerCode).toContain('sticky top-0 z-40 w-full h-16');
+    expect(globalsCss).toContain('.lln-header-bar[data-scrolled="true"]');
   });
 
-  it('scrolled header includes solid top mask strip to prevent content peek', () => {
-    expect(headerCode).toContain("before:fixed before:inset-x-0 before:top-0 before:h-3 before:bg-background");
-  });
-
-  it('.glass-popover has 0.98 opacity in both dark and light modes', () => {
-    expect(globalsCss).toContain('background-color: rgba(14, 17, 24, 0.98);');
-    expect(globalsCss).toContain('background-color: rgba(255, 255, 255, 0.98);');
+  it('.lln-popover uses solid opaque surface tokens with hairline border in dark and light modes', () => {
+    expect(globalsCss).toContain('.lln-popover');
+    expect(globalsCss).toContain('background-color: rgb(var(--surface-overlay-rgb));');
+    expect(globalsCss).toContain('border: 1px solid var(--border-medium);');
   });
 });
 
@@ -41,7 +38,7 @@ describe('Round 3.4 — Additive Announcement Covers & Remote Patterns (Block R3
   const announcements = announcementsData as PublisherAnnouncement[];
 
   it('next.config.mjs allows remote cover patterns from any HTTPS origin with unoptimized: true', () => {
-    expect(nextConfig).toContain("unoptimized: true");
+    expect(nextConfig).toContain('unoptimized: true');
     expect(nextConfig).toContain("{ protocol: 'https', hostname: '**' }");
   });
 

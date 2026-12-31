@@ -3,7 +3,8 @@
 import { useSyncExternalStore, useCallback } from 'react';
 import { CollectionItem } from '@/lib/types';
 
-const STORAGE_KEY_V2 = 'nuvellite_collection_v2';
+const STORAGE_KEY_V2 = 'llunori_collection_v2';
+const LEGACY_KEY_V2 = 'nuvellite_collection_v2';
 const STORAGE_KEY_V1 = 'nuvellite_collection_v1';
 const CURRENT_SCHEMA_VERSION = 2;
 
@@ -78,13 +79,23 @@ function initFromStorage() {
   initialized = true;
 
   try {
-    // 1. Try loading V2
+    // 1. Try loading Llunori V2
     const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
     if (rawV2) {
       const parsed = JSON.parse(rawV2);
       if (Array.isArray(parsed)) {
         currentState = computeState(parsed, true);
         notify();
+        return;
+      }
+    }
+
+    // 1b. Seamless migration from legacy Nuvellite V2
+    const rawLegacyV2 = localStorage.getItem(LEGACY_KEY_V2);
+    if (rawLegacyV2) {
+      const parsed = JSON.parse(rawLegacyV2);
+      if (Array.isArray(parsed)) {
+        setStoreItems(parsed);
         return;
       }
     }

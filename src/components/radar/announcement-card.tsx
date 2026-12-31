@@ -66,50 +66,49 @@ export function getStatusBadgeStyle(state: AnnouncementVerificationState) {
     case 'OFFICIALLY_CONFIRMED':
       return {
         label: 'Resmi Penerbit',
-        className: 'bg-accent/12 text-accent border border-accent/25',
-        dotClassName: 'bg-accent',
+        className: 'bg-accent text-accent-fg border border-accent',
+        dotClassName: 'bg-accent-fg',
       };
     case 'DATED_ISBN':
       return {
         label: 'Terdaftar ISBN',
-        className: 'bg-accent/15 text-accent border border-accent/30',
-        dotClassName: 'bg-accent',
+        className: 'bg-accent text-accent-fg border border-accent',
+        dotClassName: 'bg-accent-fg',
       };
     case 'CORROBORATED':
       return {
         label: 'Terkonfirmasi',
-        className: 'bg-white/[0.05] text-editorial-body border border-white/10 [.light_&]:bg-black/[0.04] [.light_&]:border-black/10',
-        dotClassName: 'bg-editorial-body',
+        className: 'bg-surface-raised text-editorial-title border border-border-medium',
+        dotClassName: 'bg-editorial-title',
       };
     case 'SPOTTED':
       return {
         label: 'Pantauan Awal',
-        className: 'bg-white/[0.03] text-editorial-muted border border-dashed border-white/10 [.light_&]:bg-black/[0.02] [.light_&]:border-black/10',
+        className: 'bg-surface-sunken text-editorial-muted border border-dashed border-border-medium',
         dotClassName: 'bg-editorial-muted',
       };
     case 'RELEASED_GRADUATED':
       return {
         label: 'Sudah Terbit',
-        className: 'bg-white/[0.05] text-editorial-body border border-white/10 [.light_&]:bg-black/[0.04] [.light_&]:border-black/10',
+        className: 'bg-surface-raised text-editorial-body border border-border-subtle',
         dotClassName: 'bg-editorial-body',
       };
     case 'STALE_HOLD':
     default:
       return {
         label: 'Belum Ada Kabar',
-        className: 'bg-white/[0.03] text-editorial-faint border border-white/10 [.light_&]:bg-black/[0.02] [.light_&]:border-black/10',
+        className: 'bg-surface-sunken text-editorial-faint border border-border-subtle',
         dotClassName: 'bg-editorial-faint',
       };
   }
 }
 
 /**
- * Visual-First, Cover-Led Radar Card (Round 3.4 Directives #2 & #4).
- * Strictly 5 card-face elements:
- * 1. State badge
+ * Cover-led Radar Card with 5 clean elements:
+ * 1. State label
  * 2. Title
- * 3. Original title (if different from title)
- * 4. ONE meta line: publisher · format · expected date
+ * 3. Original title (if distinct)
+ * 4. Meta line: publisher · format · expected date
  * 5. Pinned Source (N): attribution
  */
 export function RadarCard({
@@ -128,13 +127,19 @@ export function RadarCard({
   const state = view?.state || item.state;
   const statusBadgeStyle = getStatusBadgeStyle(state);
 
-  const publisherLabel = item.publisherShortName || (item.publisherId === 'pub_pgi' ? 'PGI' : item.publisherId === 'pub_mnc' ? 'm&c!' : 'Elex Media');
+  const publisherLabel =
+    item.publisherShortName ||
+    (item.publisherId === 'pub_pgi'
+      ? 'PGI'
+      : item.publisherId === 'pub_mnc'
+        ? 'm&c!'
+        : 'Elex Media');
   const formatLabel = item.category;
   const expectedDateLabel = cleanExpectedDate(item.expectedReleaseWindow);
 
-  const showOriginalTitle = !!(
+  const showOriginalTitle = Boolean(
     item.originalTitle &&
-    item.originalTitle.toLowerCase() !== item.title.toLowerCase()
+      item.originalTitle.toLowerCase() !== item.title.toLowerCase(),
   );
 
   const visibleSources = sourcesExpanded ? item.sources : item.sources.slice(0, 2);
@@ -143,74 +148,70 @@ export function RadarCard({
   return (
     <article
       data-testid="radar-card"
-      className="group relative flex items-start gap-4 sm:gap-5 rounded-2xl border border-white/[0.06] bg-surface/60 hover:bg-surface/85 hover:border-white/[0.10] p-4 sm:p-5 transition-all duration-200"
+      className="group relative flex items-start gap-4 sm:gap-5 rounded-2xl border border-border-subtle bg-surface hover:border-border-medium hover:bg-surface-raised/40 p-4 sm:p-5 transition-[border-color,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
     >
-      {/* 1. Left Column: Book Cover Thumbnail (aspect-[3/4.2], sized like catalog book cards) */}
+      {/* Left: Cover Thumbnail */}
       <div
         data-testid="radar-card-cover"
-        className="relative aspect-[3/4.2] w-24 sm:w-28 shrink-0 rounded-xl overflow-hidden bg-surface-sunken book-cover-elevated"
+        className="relative aspect-[2/3] w-20 sm:w-24 shrink-0 rounded-xl overflow-hidden book-cover-frame group-hover:-translate-y-0.5"
       >
         <CoverImage
           src={item.coverUrl || item.coverImage || undefined}
           alt={item.title}
-          width={112}
-          height={157}
-          sizes="(max-width: 640px) 96px, 112px"
-          imgClassName="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          width={96}
+          height={144}
+          sizes="(max-width: 640px) 80px, 96px"
+          imgClassName="w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
         />
       </div>
 
-      {/* 2. Right Column: Strictly Minimal 5-Element Stack */}
+      {/* Right: 5-Element Stack */}
       <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
         <div>
-          {/* Element 1: State Badge */}
           <div className="flex items-center">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${statusBadgeStyle.className}`}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[10px] font-medium ${statusBadgeStyle.className}`}
             >
               <span className={`h-1.5 w-1.5 rounded-full ${statusBadgeStyle.dotClassName}`} />
               <span>{statusBadgeStyle.label}</span>
             </span>
           </div>
 
-          {/* Element 2: Title */}
-          <h3 className="mt-2 font-editorial text-lg sm:text-xl font-normal text-editorial-title leading-[1.22] tracking-tight line-clamp-2">
+          <h3 className="mt-2 text-base sm:text-lg font-semibold text-editorial-title leading-[1.28] tracking-[-0.015em] line-clamp-2">
             {item.title}
           </h3>
 
-          {/* Element 3: Original Title Small (only if present and distinct from title) */}
           {showOriginalTitle && (
-            <p className="mt-1 text-[11px] sm:text-xs italic text-editorial-muted line-clamp-1">
+            <p className="mt-1 text-xs text-editorial-muted line-clamp-1">
               {item.originalTitle}
             </p>
           )}
 
-          {/* Element 4: ONE Meta Line (publisher · format · expected date ONLY) */}
           <p
             data-testid="radar-card-meta"
-            className="mt-2.5 text-xs font-mono text-editorial-body line-clamp-1"
+            className="mt-2 text-xs font-mono text-editorial-body line-clamp-1 tabular-nums"
           >
             {[publisherLabel, formatLabel, expectedDateLabel].filter(Boolean).join(' · ')}
           </p>
         </div>
 
-        {/* Element 5: Small "Source (N):" Line at the Bottom */}
+        {/* Source (N): Attribution */}
         <div
           data-testid="radar-card-sources"
-          className="mt-3 pt-2.5 border-t border-white/[0.05] flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-editorial-muted"
+          className="mt-3 pt-2.5 border-t border-border-subtle flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-editorial-muted"
         >
-          <span className="font-mono text-[10px] text-editorial-faint">
+          <span className="font-mono text-[10px] text-editorial-faint tabular-nums">
             Source ({item.sources.length}):
           </span>
           {visibleSources.map((src, idx) => (
             <React.Fragment key={`${src.url}-${idx}`}>
-              {idx > 0 && <span aria-hidden="true" className="text-white/20">·</span>}
+              {idx > 0 && <span aria-hidden="true" className="text-editorial-faint">·</span>}
               <a
                 href={src.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={src.evidenceNote || src.sourceLabel}
-                className="inline-flex items-center gap-0.5 text-[11px] text-editorial-body hover:text-accent underline decoration-white/15 hover:decoration-accent underline-offset-4 transition-colors"
+                className="inline-flex items-center gap-0.5 text-[11px] text-editorial-body hover:text-editorial-title underline decoration-border-bold hover:decoration-editorial-title underline-offset-4 transition-colors"
               >
                 <span>{formatSourceShortLabel(src)}</span>
                 <span aria-hidden="true" className="text-[9px] text-editorial-muted">↗</span>
@@ -221,7 +222,7 @@ export function RadarCard({
             <button
               type="button"
               onClick={() => setSourcesExpanded(true)}
-              className="rounded-full bg-white/[0.05] hover:bg-white/[0.09] px-2 py-0.5 font-mono text-[10px] text-editorial-body transition-colors"
+              className="rounded-md bg-surface-raised hover:bg-border-subtle px-1.5 py-0.5 font-mono text-[10px] text-editorial-body transition-colors tabular-nums"
             >
               +{hiddenSourceCount}
             </button>

@@ -1,7 +1,8 @@
 import domainRules from '@/data/domain-rules.json';
 import fullCatalogData from '@/data/catalog.json';
-import { Book, CatalogData } from './types';
-import { cleanStorySynopsis } from './data/synopsis-cleaner';
+import enrichmentData from '@/data/kki-enrichment.json';
+import { Book, CatalogData, KkiEnrichment, Series } from './types';
+import { cleanStorySynopsis, isBoilerplateSynopsis } from './data/synopsis-cleaner';
 import {
   getPriceSummary as getPriceSummaryInternal,
   initializePriceSnapshots,
@@ -18,6 +19,7 @@ import {
  */
 
 const full = fullCatalogData as unknown as CatalogData;
+const kkiEnrichmentMap = enrichmentData as unknown as Record<string, KkiEnrichment>;
 
 const KNOWN_NON_MANGA_FRAGMENTS = domainRules.classification.knownNonMangaFragments;
 
@@ -33,6 +35,17 @@ function isPublicBook(b: Book): boolean {
 
 // Lazy O(1) index over the filtered full catalog, keyed by slug and id.
 let detailIndex: Map<string, Book> | null = null;
+let seriesIndex: Map<string, Series> | null = null;
+
+function getSeriesIndex(): Map<string, Series> {
+  if (seriesIndex) return seriesIndex;
+  seriesIndex = new Map<string, Series>();
+  for (const s of full.series || []) {
+    seriesIndex.set(s.id, s);
+  }
+  return seriesIndex;
+}
+
 function getDetailIndex(): Map<string, Book> {
   if (detailIndex) return detailIndex;
   detailIndex = new Map<string, Book>();
@@ -52,10 +65,33 @@ export function getBookDetailBySlug(slug: string): Book | undefined {
   const clean = slug.toLowerCase();
   const book = getDetailIndex().get(clean);
   if (!book) return undefined;
+
+  const series = book.seriesId ? getSeriesIndex().get(book.seriesId) : undefined;
+  const enr = book.seriesId ? kkiEnrichmentMap[book.seriesId] : undefined;
+
+  // Resolve missing cover via series cover or MangaUpdates cover
+  const coverImage =
+    book.coverImage?.trim() ||
+    series?.coverImage?.trim() ||
+    enr?.muCover?.trim() ||
+    book.coverImage;
+
   // Stored synopses carry build-time trailers (edition markers, selling
   // points, spec blocks) that the UI strips at render; strip them here too
   // so every consumer of detail data gets the clean story text.
-  return { ...book, synopsis: cleanStorySynopsis(book.synopsis) };
+  // When missing or generic publisher boilerplate, fall back to series or MangaUpdates synopsis.
+  let synopsis = cleanStorySynopsis(book.synopsis);
+  if (isBoilerplateSynopsis(synopsis)) {
+    const seriesDesc = cleanStorySynopsis(series?.description);
+    const muDesc = (enr?.muDescriptionId || enr?.muDescriptionEn || '').trim();
+    if (seriesDesc && !isBoilerplateSynopsis(seriesDesc)) {
+      synopsis = seriesDesc;
+    } else if (muDesc) {
+      synopsis = muDesc;
+    }
+  }
+
+  return { ...book, coverImage, synopsis };
 }
 
 // Lazy singleton: seed the price snapshot registry from the FULL catalog

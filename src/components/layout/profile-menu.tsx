@@ -2,48 +2,59 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   User,
   BookMarked,
-  BookCopy,
+  Bookmark,
+  Database,
+  Info,
   Moon,
   Sun,
-  Check,
-  LogIn,
   LogOut,
   ChevronLeft,
+  ChevronRight,
+  Pencil,
+  Download,
+  Upload,
 } from 'lucide-react';
 import { useCollection } from '@/hooks/use-collection';
 import { useProfile, profileInitials } from '@/hooks/use-profile';
-import { useTheme, ACCENT_THEMES } from '@/hooks/use-theme';
+import { useTheme } from '@/hooks/use-theme';
+import { SegmentedTabs } from '@/components/motion/segmented-tabs';
+import { LlunoriMark } from '@/components/brand/llunori-logo';
+import { EASE_OUT } from '@/lib/ease';
 
-/**
- * Profile avatar menu (Round 3, B.1–B.3): replaces the old standalone
- * Koleksi nav entry + theme buttons. Houses the local collector profile
- * (sign in/out), the collection entry with live counts, the bind-up
- * directory, and display settings (dark/light mode + 6 accent colors).
- */
-export function ProfileMenu() {
-  const { ownedItems, wishlistItems, isLoaded, importJSON } = useCollection();
+type MenuView = 'main' | 'signin' | 'backup' | 'about';
+
+export function ProfileMenu({ compact = false }: { compact?: boolean }) {
+  const { ownedItems, wishlistItems, isLoaded, exportJSON, importJSON } = useCollection();
   const { profile, isSignedIn, signIn, signOut } = useProfile();
-  const { theme, setTheme, accent, setAccent, mounted } = useTheme();
+  const { theme, setTheme, mounted } = useTheme();
+  const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState<'main' | 'signin'>('main');
+  const [view, setView] = useState<MenuView>('main');
   const [name, setName] = useState('');
   const [tag, setTag] = useState('');
+  const [backupNotice, setBackupNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // Dismissal: outside pointer, Escape.
   useEffect(() => {
     if (!open) return;
     const onPointer = (e: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
         setOpen(false);
+        setView('main');
+        setBackupNotice(null);
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setView('main');
+        setBackupNotice(null);
+      }
     };
     document.addEventListener('pointerdown', onPointer);
     document.addEventListener('keydown', onKey);
@@ -51,315 +62,437 @@ export function ProfileMenu() {
       document.removeEventListener('pointerdown', onPointer);
       document.removeEventListener('keydown', onKey);
     };
-  }, [open ]);
+  }, [open]);
 
   const close = () => {
     setOpen(false);
     setView('main');
+    setBackupNotice(null);
+  };
+
+  const openProfileForm = () => {
+    setName(profile?.name ?? '');
+    setTag(profile?.tag ?? '');
+    setView('signin');
+  };
+
+  const handleExport = () => {
+    const dataStr = exportJSON();
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `llunori-koleksi-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setBackupNotice({ ok: true, text: 'File JSON berhasil diunduh.' });
   };
 
   const handleImportFile = async (file: File | undefined) => {
     if (!file) return;
     const text = await file.text();
-    if (importJSON(text)) close();
+    if (importJSON(text)) {
+      setBackupNotice({ ok: true, text: 'Koleksi berhasil diimpor.' });
+    } else {
+      setBackupNotice({ ok: false, text: 'Format file JSON tidak sesuai.' });
+    }
+    if (fileRef.current) fileRef.current.value = '';
   };
 
   const ownedCount = isLoaded ? ownedItems.length : 0;
   const wishlistCount = isLoaded ? wishlistItems.length : 0;
-  const activeAccentLabel =
-    ACCENT_THEMES.find((t) => t.id === accent)?.label ?? '';
-
-  // Theme switch with §4 View Transition circle reveal pattern
-  const handleThemeSwitch = (nextTheme: 'dark' | 'light', event?: React.MouseEvent) => {
-    if (theme === nextTheme) return;
-    const isReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typeof document === 'undefined' || !('startViewTransition' in document) || isReducedMotion) {
-      setTheme(nextTheme);
-      return;
-    }
-
-    const x = event?.clientX ?? window.innerWidth / 2;
-    const y = event?.clientY ?? window.innerHeight / 2;
-    const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-
-    const transition = (document as any).startViewTransition(() => {
-      setTheme(nextTheme);
-    });
-
-    transition.ready?.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0% at ${x}px ${y}px)`,
-            `circle(${endRadius * 1.5}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 700,
-          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        }
-      );
-    });
-  };
 
   return (
     <div ref={rootRef} className="relative">
-      {/* Avatar trigger */}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          setOpen((v) => !v);
+          setBackupNotice(null);
+        }}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Menu profil"
-        className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 flex items-center justify-center transition-all ring-1 ring-white/15 hover:ring-accent/60 bg-surface-elevated active:scale-95"
+        aria-label="Menu profil dan koleksi"
+        className={`relative rounded-lg border border-border-medium bg-surface/90 hover:bg-surface-raised hover:border-border-bold flex items-center justify-center text-editorial-muted hover:text-editorial-title transition-[width,height,background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.95] ${
+          compact ? 'h-8 w-8' : 'h-9 w-9'
+        }`}
       >
         {isSignedIn && profile ? (
-          <span className="w-full h-full rounded-full bg-accent/20 text-accent border border-accent/40 font-editorial font-semibold text-sm flex items-center justify-center">
+          <span className="font-mono text-xs font-semibold text-editorial-title">
             {profileInitials(profile.name)}
           </span>
         ) : (
-          <span className="w-full h-full rounded-full bg-gradient-to-b from-white/[0.12] to-white/[0.04] flex items-center justify-center text-editorial-muted">
-            <User className="w-4 h-4" />
-          </span>
+          <User className="w-4 h-4" />
         )}
-        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-accent ring-2 ring-background" />
-        {ownedCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-accent text-white text-[9px] font-mono font-bold flex items-center justify-center shadow-xs">
-            {ownedCount}
-          </span>
-        )}
+        <AnimatePresence>
+          {ownedCount > 0 && (
+            <motion.span
+              key="owned-badge"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+              transition={{ duration: 0.16, ease: EASE_OUT }}
+              className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-accent-fg text-[10px] font-mono font-semibold flex items-center justify-center tabular-nums"
+            >
+              {ownedCount}
+            </motion.span>
+          )}
+        </AnimatePresence>
       </button>
 
-      {open && (
-        <div
-          role="menu"
-          className="absolute right-0 top-[calc(100%+0.625rem)] z-50 w-[calc(100vw-1.5rem)] max-w-[300px] sm:w-80 rounded-3xl glass-popover p-2 nuv-view-enter"
-        >
-          {view === 'signin' ? (
-            <div className="p-1.5">
-              <button
-                type="button"
-                onClick={() => setView('main')}
-                className="flex items-center gap-1 text-xs text-editorial-muted hover:text-editorial-title transition-colors mb-3"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" /> Kembali
-              </button>
-              <h3 className="font-editorial text-lg text-editorial-title leading-tight">
-                Masuk / Buat Profil Kolektor
-              </h3>
-              <p className="text-[11px] text-editorial-muted mt-1 leading-relaxed">
-                Profil disimpan secara lokal di perangkat ini — tanpa akun,
-                tanpa server.
-              </p>
-              <form
-                className="mt-3 space-y-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (!name.trim()) return;
-                  signIn(name, tag);
-                  close();
-                }}
-              >
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  maxLength={24}
-                  required
-                  placeholder="Nama panggilan / kolektor"
-                  className="w-full rounded-full bg-surface-sunken border border-white/[0.08] px-3.5 py-2 text-xs text-editorial-title placeholder:text-editorial-faint focus:outline-none focus:border-accent/60"
-                />
-                <input
-                  value={tag}
-                  onChange={(e) => setTag(e.target.value)}
-                  maxLength={40}
-                  placeholder="Catatan / tag (opsional)"
-                  className="w-full rounded-full bg-surface-sunken border border-white/[0.08] px-3.5 py-2 text-xs text-editorial-title placeholder:text-editorial-faint focus:outline-none focus:border-accent/60"
-                />
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-accent text-white py-2 px-4 text-xs font-medium transition-all active:scale-95"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="profile-popover"
+            role="menu"
+            data-testid="profile-menu-popover"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -4 }}
+            transition={{ duration: 0.18, ease: EASE_OUT }}
+            className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[232px] sm:w-[244px] max-w-[calc(100vw-2rem)] rounded-xl lln-popover origin-top-right overflow-hidden"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {view === 'signin' ? (
+                <motion.div
+                  key="signin"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT }}
+                  className="p-3.5"
                 >
-                  Masuk &amp; Simpan di Perangkat
-                </button>
-              </form>
-              <button
-                type="button"
-                onClick={() => fileRef.current?.click()}
-                className="mt-2.5 w-full text-center text-[11px] text-editorial-muted hover:text-accent transition-colors"
-              >
-                Atau pulihkan dari file cadangan JSON
-              </button>
-              <input
-                ref={fileRef}
-                type="file"
-                accept="application/json"
-                className="hidden"
-                onChange={(e) => handleImportFile(e.target.files?.[0])}
-              />
-            </div>
-          ) : (
-            <>
-              {/* Identity header */}
-              <div className="p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center gap-3">
-                {isSignedIn && profile ? (
-                  <>
-                    <span className="w-9 h-9 shrink-0 rounded-full bg-accent/20 text-accent border border-accent/40 font-editorial font-semibold text-sm flex items-center justify-center">
-                      {profileInitials(profile.name)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-medium text-editorial-title truncate">
-                        {profile.name}
-                      </p>
-                      <p className="text-[11px] text-editorial-muted truncate">
-                        {ownedCount} dimiliki • {wishlistCount} wishlist
-                      </p>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <span className="w-9 h-9 shrink-0 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-editorial-muted">
-                      <User className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-medium text-editorial-title">
-                        Tamu / Kolektor Lokal
-                      </p>
-                      <p className="text-[11px] text-editorial-muted leading-snug">
-                        Belum masuk • Koleksi tersimpan di browser
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setView('signin')}
-                      className="shrink-0 px-3 py-1.5 rounded-full bg-accent text-white text-xs font-medium transition-all active:scale-95"
-                    >
-                      Masuk
-                    </button>
-                  </>
-                )}
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setView('main')}
+                    className="inline-flex items-center gap-1 text-[11px] text-editorial-muted hover:text-editorial-title transition-colors mb-2.5"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <span>Kembali</span>
+                  </button>
 
-              {/* Navigation entries */}
-              <div className="py-1.5 space-y-0.5">
-                <Link
-                  href="/library"
-                  onClick={close}
-                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-white/[0.04] transition-colors"
+                  <h3 className="text-[13px] font-semibold text-editorial-title tracking-[-0.01em]">
+                    {isSignedIn ? 'Ubah Profil Lokal' : 'Profil Lokal'}
+                  </h3>
+                  <p className="text-[11px] text-editorial-muted mt-1 leading-relaxed">
+                    Tersimpan langsung di perangkat ini, tanpa perlu akun.
+                  </p>
+
+                  <form
+                    className="mt-3 space-y-2"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!name.trim()) return;
+                      signIn(name, tag);
+                      close();
+                    }}
+                  >
+                    <input
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      maxLength={24}
+                      required
+                      placeholder="Nama panggilan"
+                      className="w-full h-8 rounded-lg bg-surface-sunken border border-border-medium px-2.5 text-base sm:text-xs text-editorial-title placeholder:text-editorial-faint focus:outline-none focus:border-border-bold transition-colors"
+                    />
+                    <input
+                      value={tag}
+                      onChange={(e) => setTag(e.target.value)}
+                      maxLength={40}
+                      placeholder="Catatan singkat (opsional)"
+                      className="w-full h-8 rounded-lg bg-surface-sunken border border-border-medium px-2.5 text-base sm:text-xs text-editorial-title placeholder:text-editorial-faint focus:outline-none focus:border-border-bold transition-colors"
+                    />
+                    <button
+                      type="submit"
+                      className="w-full h-8 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
+                    >
+                      Simpan Profil
+                    </button>
+                  </form>
+                </motion.div>
+              ) : view === 'backup' ? (
+                <motion.div
+                  key="backup"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT }}
+                  className="p-3.5"
                 >
-                  <BookMarked className="w-4 h-4 text-accent shrink-0" />
-                  <span className="flex-1 text-[13px] text-editorial-title">
-                    Koleksi &amp; Rak Buku
-                  </span>
-                  {ownedCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-accent/15 text-accent font-mono text-[10px] font-semibold">
-                      {ownedCount} buku
-                    </span>
-                  )}
-                  {wishlistCount > 0 && (
-                    <span className="text-[10px] font-mono text-editorial-muted">
-                      {wishlistCount} wishlist
-                    </span>
-                  )}
-                </Link>
-                <Link
-                  href="/bind-up"
-                  onClick={close}
-                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-white/[0.04] transition-colors"
-                >
-                  <BookCopy className="w-4 h-4 text-editorial-muted shrink-0" />
-                  <span className="flex-1 text-[13px] text-editorial-title">
-                    Edisi Bind-Up &amp; Omnibus
-                  </span>
-                </Link>
-              </div>
-
-              {/* Display settings */}
-              <div className="pt-2 border-t border-white/[0.06] space-y-3 px-2 pb-1">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-editorial-faint">
-                    Mode Tampilan
-                  </span>
-                  <div className="grid grid-cols-2 p-1 rounded-full bg-surface-sunken border border-white/[0.06] mt-1.5">
-                    <button
-                      type="button"
-                      onClick={(e) => handleThemeSwitch('dark', e)}
-                      className={`flex items-center justify-center gap-1.5 py-1.5 rounded-full text-xs transition-all ${
-                        mounted && theme === 'dark'
-                          ? 'bg-white/[0.09] text-editorial-title font-semibold'
-                          : 'text-editorial-muted hover:text-editorial-title'
-                      }`}
-                    >
-                      <Moon className="w-3.5 h-3.5" /> Gelap
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => handleThemeSwitch('light', e)}
-                      className={`flex items-center justify-center gap-1.5 py-1.5 rounded-full text-xs transition-all ${
-                        mounted && theme === 'light'
-                          ? 'bg-white/[0.09] text-editorial-title font-semibold'
-                          : 'text-editorial-muted hover:text-editorial-title'
-                      }`}
-                    >
-                      <Sun className="w-3.5 h-3.5" /> Terang
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-editorial-faint">
-                      Warna Aksen
-                    </span>
-                    <span className="font-mono text-[10px] text-editorial-muted">
-                      {activeAccentLabel}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-6 gap-1.5 pt-1.5">
-                    {ACCENT_THEMES.map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setAccent(t.id)}
-                        aria-label={`Warna aksen ${t.label}`}
-                        className={`w-8 h-8 mx-auto rounded-full flex items-center justify-center transition-all ${
-                          accent === t.id ? 'ring-2 ring-white/80 scale-110' : 'hover:scale-105'
-                        }`}
-                        style={{ backgroundColor: t.color }}
-                      >
-                        {accent === t.id && <Check className="w-3 h-3 text-white" />}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Account footer */}
-              <div className="pt-2 mt-1 border-t border-white/[0.06]">
-                {isSignedIn ? (
                   <button
                     type="button"
                     onClick={() => {
-                      signOut();
-                      close();
+                      setView('main');
+                      setBackupNotice(null);
                     }}
-                    className="w-full flex items-center justify-center gap-2 py-2 rounded-full text-xs text-rose-400 hover:bg-rose-500/10 transition-all"
+                    className="inline-flex items-center gap-1 text-[11px] text-editorial-muted hover:text-editorial-title transition-colors mb-2.5"
                   >
-                    <LogOut className="w-3.5 h-3.5" /> Keluar dari Profil
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <span>Kembali</span>
                   </button>
-                ) : (
+
+                  <h3 className="text-[13px] font-semibold text-editorial-title tracking-[-0.01em]">
+                    Cadangan Data
+                  </h3>
+                  <p className="text-[11px] font-mono text-editorial-muted mt-1 tabular-nums">
+                    {ownedCount} koleksi · {wishlistCount} Wishlist
+                  </p>
+
+                  <div className="mt-3 space-y-1.5">
+                    <button
+                      type="button"
+                      onClick={handleExport}
+                      className="w-full h-8 px-3 rounded-lg bg-accent text-accent-fg text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Ekspor JSON</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => fileRef.current?.click()}
+                      className="w-full h-8 px-3 rounded-lg border border-border-medium bg-surface-raised/70 hover:bg-surface-raised text-editorial-title text-xs font-medium inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-[background-color,transform]"
+                    >
+                      <Upload className="w-3.5 h-3.5 text-editorial-muted" />
+                      <span>Impor JSON</span>
+                    </button>
+
+                    <input
+                      ref={fileRef}
+                      type="file"
+                      accept="application/json,.json"
+                      className="hidden"
+                      onChange={(e) => handleImportFile(e.target.files?.[0])}
+                    />
+                  </div>
+
+                  {backupNotice && (
+                    <p
+                      className={`mt-2.5 text-[11px] font-mono leading-snug ${
+                        backupNotice.ok ? 'text-editorial-title' : 'text-danger'
+                      }`}
+                    >
+                      {backupNotice.text}
+                    </p>
+                  )}
+
+                  <p className="mt-3 pt-2.5 border-t border-border-subtle text-[11px] text-editorial-faint leading-relaxed">
+                    Simpan file JSON ini kalau mau memindahkan koleksimu ke perangkat lain.
+                  </p>
+                </motion.div>
+              ) : view === 'about' ? (
+                <motion.div
+                  key="about"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT }}
+                  className="p-3.5"
+                >
                   <button
                     type="button"
-                    onClick={() => setView('signin')}
-                    className="w-full flex items-center justify-center gap-2 py-2 rounded-full text-xs text-editorial-muted hover:bg-white/[0.04] hover:text-editorial-title transition-all"
+                    onClick={() => setView('main')}
+                    className="inline-flex items-center gap-1 text-[11px] text-editorial-muted hover:text-editorial-title transition-colors mb-2.5"
                   >
-                    <LogIn className="w-3.5 h-3.5" /> Masuk ke Profil Kolektor
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <span>Kembali</span>
                   </button>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      )}
+
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-2">
+                      <LlunoriMark className="w-4 h-4 text-editorial-title" />
+                      <span className="text-[13px] font-semibold tracking-[-0.02em] text-editorial-title">
+                        Llunori
+                      </span>
+                    </div>
+                    <span className="font-mono text-[10px] text-editorial-muted">v2.0</span>
+                  </div>
+
+                  <p className="text-[11px] text-editorial-title/90 mt-2 leading-snug">
+                    Katalog &amp; jadwal rilis manga Indonesia.
+                  </p>
+                  <p className="text-[11px] text-editorial-muted mt-1.5 leading-relaxed">
+                    Tempat pantau rilis resmi manga &amp; light novel dari Elex Media, m&amp;c!,
+                    dan Phoenix Gramedia.
+                  </p>
+
+                  <div className="mt-3 pt-2.5 border-t border-border-subtle space-y-1.5 text-[11px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-editorial-faint">Sumber</span>
+                      <span className="font-mono text-[10px] text-editorial-muted">
+                        Gramedia · KKI · MU
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-editorial-faint">Penyimpanan</span>
+                      <span className="font-mono text-[10px] text-editorial-muted">
+                        Di perangkat ini
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="main"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: -8 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT }}
+                >
+                  {/* 1. Compact Identity Block */}
+                  <div className="p-3 border-b border-border-subtle">
+                    {isSignedIn && profile ? (
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-8 h-8 shrink-0 rounded-lg bg-surface-raised border border-border-medium font-mono font-semibold text-[11px] text-editorial-title flex items-center justify-center">
+                          {profileInitials(profile.name)}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[13px] font-semibold text-editorial-title truncate leading-tight">
+                            {profile.name}
+                          </p>
+                          <p className="text-[11px] text-editorial-muted truncate mt-0.5 leading-tight">
+                            {profile.tag || 'Profil lokal'}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={openProfileForm}
+                          aria-label="Ubah profil"
+                          title="Ubah profil"
+                          className="w-7 h-7 shrink-0 rounded-md flex items-center justify-center text-editorial-muted hover:text-editorial-title hover:bg-surface-raised transition-colors"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="space-y-2.5">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-8 h-8 shrink-0 rounded-lg bg-surface-raised border border-border-subtle flex items-center justify-center text-editorial-muted">
+                            <User className="w-3.5 h-3.5" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[12.5px] font-semibold text-editorial-title leading-tight">
+                              Profil Lokal
+                            </p>
+                            <p className="text-[11px] text-editorial-muted mt-0.5 leading-tight">
+                              Tersimpan di perangkat ini
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={openProfileForm}
+                          className="w-full h-8 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
+                        >
+                          Buat Profil Lokal
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 2. Useful Shortcuts */}
+                  <div className="p-1.5 border-b border-border-subtle space-y-0.5">
+                    <Link
+                      href="/library?tab=owned"
+                      role="menuitem"
+                      onClick={close}
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-editorial-body hover:text-editorial-title hover:bg-surface-raised transition-colors duration-150"
+                    >
+                      <BookMarked className="w-3.5 h-3.5 text-editorial-muted shrink-0" />
+                      <span className="flex-1 text-[12.5px] font-medium text-editorial-title truncate">
+                        Koleksi
+                      </span>
+                      <span className="font-mono text-[11px] text-editorial-muted tabular-nums">
+                        {ownedCount}
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/library?tab=wishlist"
+                      role="menuitem"
+                      onClick={close}
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-editorial-body hover:text-editorial-title hover:bg-surface-raised transition-colors duration-150"
+                    >
+                      <Bookmark className="w-3.5 h-3.5 text-editorial-muted shrink-0" />
+                      <span className="flex-1 text-[12.5px] font-medium text-editorial-title truncate">
+                        Wishlist
+                      </span>
+                      <span className="font-mono text-[11px] text-editorial-muted tabular-nums">
+                        {wishlistCount}
+                      </span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setBackupNotice(null);
+                        setView('backup');
+                      }}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-editorial-body hover:text-editorial-title hover:bg-surface-raised transition-colors duration-150"
+                    >
+                      <Database className="w-3.5 h-3.5 text-editorial-muted shrink-0" />
+                      <span className="flex-1 text-[12.5px] font-medium text-editorial-title truncate">
+                        Cadangan Data
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 text-editorial-faint shrink-0" />
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => setView('about')}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-editorial-body hover:text-editorial-title hover:bg-surface-raised transition-colors duration-150"
+                    >
+                      <Info className="w-3.5 h-3.5 text-editorial-muted shrink-0" />
+                      <span className="flex-1 text-[12.5px] font-medium text-editorial-title truncate">
+                        Tentang Llunori
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 text-editorial-faint shrink-0" />
+                    </button>
+                  </div>
+
+                  {/* 3. Theme Row (compact inline toggle) */}
+                  <div className="px-3 py-2 flex items-center justify-between gap-2">
+                    <span className="text-[11.5px] text-editorial-muted">Tema</span>
+                    <SegmentedTabs
+                      ariaLabel="Mode tampilan"
+                      variant="surface"
+                      layout="inline"
+                      value={mounted ? theme : 'dark'}
+                      onChange={(mode) => setTheme(mode)}
+                      className="p-0.5 bg-surface-sunken"
+                      buttonClassName="py-1 px-2 text-[11px]"
+                      options={[
+                        { value: 'dark', label: 'Gelap', icon: <Moon className="w-3 h-3" /> },
+                        { value: 'light', label: 'Terang', icon: <Sun className="w-3 h-3" /> },
+                      ]}
+                    />
+                  </div>
+
+                  {/* 4. Sign out footer (only when signed in) */}
+                  {isSignedIn && (
+                    <div className="p-1.5 border-t border-border-subtle">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          signOut();
+                          close();
+                        }}
+                        className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-editorial-muted hover:text-danger hover:bg-danger/10 transition-colors"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Keluar Profil</span>
+                      </button>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
