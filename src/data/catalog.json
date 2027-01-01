@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-12-31T23:21:56.000Z",
+  "lastUpdated": "2027-01-01T05:45:13.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -49424,7 +49424,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "originalPrice": 65000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -76742,7 +76742,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 42000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -78755,7 +78755,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 30000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -85294,7 +85294,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 28000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -85833,7 +85833,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 30000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -92810,7 +92810,7 @@
       "publisherShortName": "m&c!",
       "coverImage": "https://cdn.gramedia.com/uploads/picture_meta/2023/2/17/tz99wsevkxfdykwz779zpt.jpg",
       "status": "RELEASED",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "releaseDate": "2023-02-24",
       "isWednesdayRelease": false,
       "currentPrice": 16000,
@@ -96019,7 +96019,7 @@
       "publisherShortName": "Elex Media",
       "coverImage": "",
       "status": "RELEASED",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "releaseDate": "2019-04-03",
       "isWednesdayRelease": false,
       "currentPrice": 9600,
@@ -105646,7 +105646,7 @@
       "categorySlugs": "buku/komik/manga/horor-1",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/0-kua8ec3x.jpg",
       "status": "PUBLISHED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2026-12-24",
       "isWednesdayRelease": false,
       "currentPrice": 155000,
@@ -105684,7 +105684,7 @@
       "categorySlugs": "buku/komik/manga",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/--0zr3ac-c.jpg",
       "status": "PUBLISHED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2026-12-24",
       "isWednesdayRelease": false,
       "currentPrice": 55000,
@@ -105722,7 +105722,7 @@
       "categorySlugs": "buku/buku-anak/novel-pemula",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/9rtd62-i4n.jpg",
       "status": "PUBLISHED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2026-12-28",
       "isWednesdayRelease": false,
       "currentPrice": 50000,
@@ -105760,7 +105760,7 @@
       "categorySlugs": "buku/komik/manga",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/0ilo-i0vv-.jpg",
       "status": "PUBLISHED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2026-12-28",
       "isWednesdayRelease": false,
       "currentPrice": 45000,
@@ -105798,7 +105798,7 @@
       "categorySlugs": "buku/komik/manga/petualangan",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/-in4s4h5sd.jpeg",
       "status": "PUBLISHED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2026-12-28",
       "isWednesdayRelease": false,
       "currentPrice": 55000,
@@ -105836,7 +105836,7 @@
       "categorySlugs": "buku/komik/manga/petualangan",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/0lkm9x1rma.jpeg",
       "status": "PUBLISHED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2026-12-28",
       "isWednesdayRelease": false,
       "currentPrice": 50000,
@@ -285853,6 +285853,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_alya_sometimes_hides_her_feelings_in_russian_3_1798782001",
+      "bookId": "pub_alya_sometimes_hides_her_feelings_in_russian_3",
+      "price": 42250,
+      "currentPrice": 42250,
+      "originalPrice": 65000,
+      "previousPrice": 42250,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_light_novel_overlord_2__the_dark_warrior_init",
       "bookId": "pub_light_novel_overlord_2__the_dark_warrior",
       "price": 121500,
@@ -421419,6 +421430,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_kindaichi_37_07_1798782110",
+      "bookId": "pub_kindaichi_37_07",
+      "price": 12600,
+      "currentPrice": 12600,
+      "originalPrice": 42000,
+      "previousPrice": 12600,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_memoir_of_vanitas_08_init",
       "bookId": "pub_memoir_of_vanitas_08",
       "price": 31500,
@@ -433071,6 +433093,17 @@
       "previousPrice": 30000,
       "availability": "AVAILABLE",
       "observedAt": "2026-12-31",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_memoir_of_vanitas_07_1798782118",
+      "bookId": "pub_memoir_of_vanitas_07",
+      "price": 9000,
+      "currentPrice": 9000,
+      "originalPrice": 30000,
+      "previousPrice": 9000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-01",
       "source": "gramedia_api_refresh"
     },
     {
@@ -472314,6 +472347,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_haikyu_fly_high_volleyball_18_1798782144",
+      "bookId": "pub_haikyu_fly_high_volleyball_18",
+      "price": 8400,
+      "currentPrice": 8400,
+      "originalPrice": 28000,
+      "previousPrice": 8400,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_my_hero_academia_10_init",
       "bookId": "pub_my_hero_academia_10",
       "price": 40500,
@@ -475888,6 +475932,17 @@
       "previousPrice": 30000,
       "availability": "AVAILABLE",
       "observedAt": "2026-12-31",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_level_comic_attack_on_titan_25_1798782147",
+      "bookId": "pub_level_comic_attack_on_titan_25",
+      "price": 9000,
+      "currentPrice": 9000,
+      "originalPrice": 30000,
+      "previousPrice": 9000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-01",
       "source": "gramedia_api_refresh"
     },
     {
@@ -525930,6 +525985,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_yona_the_girl_standing_in_the_blush_of_dawn_34_1798782164",
+      "bookId": "pub_yona_the_girl_standing_in_the_blush_of_dawn_34",
+      "price": 16000,
+      "currentPrice": 16000,
+      "originalPrice": 32000,
+      "previousPrice": 16000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_yona_the_girl_standing_in_the_blush_of_dawn_35_init",
       "bookId": "pub_yona_the_girl_standing_in_the_blush_of_dawn_35",
       "price": 20800,
@@ -543858,6 +543924,17 @@
       "previousPrice": 32000,
       "availability": "AVAILABLE",
       "observedAt": "2026-12-31",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_hanako_si_arwah_penasaran_02_1798782178",
+      "bookId": "pub_hanako_si_arwah_penasaran_02",
+      "price": 9600,
+      "currentPrice": 9600,
+      "originalPrice": 32000,
+      "previousPrice": 9600,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-01",
       "source": "gramedia_api_refresh"
     },
     {
@@ -563378,6 +563455,17 @@
       "source": "gramedia_api"
     },
     {
+      "id": "snap_pub_akasha_hell_teacher_nube_03_1798782312",
+      "bookId": "pub_akasha_hell_teacher_nube_03",
+      "price": 155000,
+      "currentPrice": 155000,
+      "originalPrice": 155000,
+      "previousPrice": 155000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api"
+    },
+    {
       "id": "snap_pub_akasha_bocchi_the_rock_drunk_hero_rock_story_05_init",
       "bookId": "pub_akasha_bocchi_the_rock_drunk_hero_rock_story_05",
       "price": 55000,
@@ -563385,6 +563473,17 @@
       "originalPrice": 55000,
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-24",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_akasha_bocchi_the_rock_drunk_hero_rock_story_05_1798782312",
+      "bookId": "pub_akasha_bocchi_the_rock_drunk_hero_rock_story_05",
+      "price": 55000,
+      "currentPrice": 55000,
+      "originalPrice": 55000,
+      "previousPrice": 55000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
       "source": "gramedia_api"
     },
     {
@@ -563398,6 +563497,17 @@
       "source": "gramedia_api"
     },
     {
+      "id": "snap_pub_level_comic_bungo_stray_dogs_20_1798782312",
+      "bookId": "pub_level_comic_bungo_stray_dogs_20",
+      "price": 50000,
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "previousPrice": 50000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api"
+    },
+    {
       "id": "snap_pub_blue_lock_episode_nagi_vol_07_init",
       "bookId": "pub_blue_lock_episode_nagi_vol_07",
       "price": 45000,
@@ -563405,6 +563515,17 @@
       "originalPrice": 45000,
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-28",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_blue_lock_episode_nagi_vol_07_1798782312",
+      "bookId": "pub_blue_lock_episode_nagi_vol_07",
+      "price": 45000,
+      "currentPrice": 45000,
+      "originalPrice": 45000,
+      "previousPrice": 45000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
       "source": "gramedia_api"
     },
     {
@@ -563418,6 +563539,17 @@
       "source": "gramedia_api"
     },
     {
+      "id": "snap_pub_akasha_shin_masked_rider_shocker_side_04_1798782312",
+      "bookId": "pub_akasha_shin_masked_rider_shocker_side_04",
+      "price": 55000,
+      "currentPrice": 55000,
+      "originalPrice": 55000,
+      "previousPrice": 55000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api"
+    },
+    {
       "id": "snap_pub_akasha_kamen_rider_913_vol_4_init",
       "bookId": "pub_akasha_kamen_rider_913_vol_4",
       "price": 50000,
@@ -563426,9 +563558,40 @@
       "availability": "OUT_OF_STOCK",
       "observedAt": "2026-12-28",
       "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_akasha_kamen_rider_913_vol_4_1798782312",
+      "bookId": "pub_akasha_kamen_rider_913_vol_4",
+      "price": 50000,
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "previousPrice": 50000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api"
     }
   ],
   "syncRuns": [
+    {
+      "id": "sync_1798782313",
+      "startedAt": "2027-01-01T05:36:29.000Z",
+      "finishedAt": "2027-01-01T05:45:13.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 642,
+      "productsUpdated": 828,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 523353,
+      "success": true
+    },
     {
       "id": "sync_1798759316",
       "startedAt": "2026-12-31T23:11:36.000Z",
@@ -563807,26 +563970,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 550155,
-      "success": true
-    },
-    {
-      "id": "sync_1798174720",
-      "startedAt": "2026-12-25T04:49:39.000Z",
-      "finishedAt": "2026-12-25T04:58:40.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 634,
-      "productsUpdated": 833,
-      "productsInserted": 4,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 541194,
       "success": true
     }
   ]
