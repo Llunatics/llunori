@@ -116,6 +116,46 @@
   "muCover": "https://cdn.mangaupdates.com/image/i543554.jpg",
   "muDescriptionEn": "From J-Novel Club:  \nIn the East is a land ruled by an emperor, whose consorts and serving women live in a sprawling complex known as the hougong, the rear palace. Maomao, an unassuming girl raised in an unassuming town by her apothecary father, never imagined the rear palace would have anything to do with her, until she was kidnapped and sold into service there. Though she looks ordinary, Maomao has a quick wit, a sharp mind, and an extensive knowledge of medicine. That’s her secret, until she encounters a resident of the palace at least as perceptive as she is: the head eunuch, Jinshi. He sees through Maomao’s façade and makes her a lady-in-waiting to none other than the Emperor’s favorite consort, so she can taste the lady’s food for poison! At her lady’s side, Maomao starts to learn about everything that goes on in the rear palace, not all of it seemly. Can she ever lead a quiet life, or will her powers of deduction and insatiable curiosity bring her ever more adventures, and ever more dangers?"
  },
+ "ser_os-komikus-shojo-nozaki-anthology": {
+  "kkiTitle": "OS: Komikus Shojo Nozaki Anthology",
+  "matchMethod": "manual",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/n0erbiv/gekkan-shoujo-nozaki-kun-anthology",
+  "muCover": "https://cdn.mangaupdates.com/image/i201552.jpg",
+  "muDescriptionEn": "The anthology features illustrations and comics drawn by other mangaka as well as Tsubaki Izumi herself:\n\n• The King’s Game, Nozaki-kun by Tsubaki Izumi"
+ },
+ "ser_yoimachi-overlord": {
+  "kkiTitle": "Yoimachi Overlord",
+  "matchMethod": "manual",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/gk3dzpm/yoimachi-overlord",
+  "muCover": "https://cdn.mangaupdates.com/image/i231066.jpg"
+ },
+ "ser_paket-box-bleach": {
+  "kkiTitle": "Bleach",
+  "matchMethod": "manual",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/wm47jwz/bleach",
+  "muCover": "https://cdn.mangaupdates.com/image/i545889.jpg",
+  "muDescriptionEn": "From Viz:  \nIchigo Kurosaki has always been able to see ghosts, but this ability doesn't change his life nearly as much as his close encounter with Rukia Kuchiki, a Soul Reaper and member of the mysterious Soul Society. While fighting a Hollow, an evil spirit that preys on humans who display psychic energy, Rukia attempts to lend Ichigo some of her powers so that he can save his family; but much to her surprise, Ichigo absorbs every last drop of her energy. Now a full-fledged Soul Reaper himself, Ichigo quickly learns that the world he inhabits is one full of dangerous spirits and, along with Rukia, who is slowly regaining her powers, it's Ichigo's job to protect the innocent from Hollows and help the spirits themselves find peace.\n\nOfficial Japanese:  \nShueisha, Shonen Jump+, Yangjiang+, Zebrack  \n    \nOfficial Translations:  \nChinese (Bilibili, Tongli), English (Manga Plus, Viz), French, Korean (Kakao Page, MrBlue, Naver Series, RIDI), Spanish \n\nNote: Won the 50th Shogakukan Manga Award in the Shounen category in 2005."
+ },
+ "ser_paket-death-note": {
+  "kkiTitle": "Death Note",
+  "matchMethod": "manual",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/1ljv3bs/death-note",
+  "muCover": "https://cdn.mangaupdates.com/image/i545958.jpg",
+  "muDescriptionEn": "From Viz:  \nLight tests the boundaries of the Death Note's powers as L and the police begin to close in. Luckily Light's father is the head of the Japanese National Police Agency and leaves vital information about the case lying around the house. With access to his father's files, Light can keep one step ahead of the authorities. But who is the strange man following him, and how can Light guard against enemies whose names he doesn't know?\n\nOfficial Japanese:  \nMechacomic, Piccoma, Shueisha, Shonen Jump+, YnJP+, Zebrack\n\nOfficial English:\nManga Plus, Viz\n\nNote: Won the Eagle Award for Favourite Manga in 2008. Was nominated as Best Manga at the 2006 American Anime Awards, the 2007 Tezuka Osamu Cultural Prize, an Official Selection at Angoulême International Comics Festival 2008 and Obata was nominated for Best Penciller/Inker at the 2008 Eisner Awards."
+ },
+ "ser_paket-box-shanaou-yoshitsune": {
+  "kkiTitle": "Shanaou Yoshitsune",
+  "matchMethod": "manual",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/sozmpwz/shanaou-yoshitsune",
+  "muCover": "https://cdn.mangaupdates.com/image/i425026.jpg",
+  "muDescriptionEn": "From: Easy Going Scans \n\nShana Ou Yoshitsune is an alternative story to the popular historical figure Minamoto no Yoshitsune along with his servants, including the renown Benkei who lived in the Heian Era. In this version, Yoshitsune was actually a weak, sickly boy who met an exact body replica in Hyouta, a traveling orphan who earn his living on the street. Being physically stronger, Hyouta was led to become a replacement for Yoshitsune, eventually claiming the name as his own.\n\nThis manga is a fictional story (albeit with many historical references) of his journey to restore the honor of Genji (Minamoto) Clan.\n\nWon the Kodansha Manga Award for Shounen in 2004."
+ },
+ "ser_detektif-conan-tantangan-dari-conan-edisi-kunci-jawaban": {
+  "kkiTitle": "Detective Conan",
+  "matchMethod": "manual",
+  "mangaupdatesUrl": "https://www.mangaupdates.com/series/aaf5f6s/detective-conan-dj-bumbling-detective-conan",
+  "muCover": "https://cdn.mangaupdates.com/image/i143645.jpg"
+ },
  "ser_100-pacar-yang-sangat-sangat-sangat-sangat-sangat-mencintaimu": {
   "demographic": "Shounen",
   "publisherJp": "Shueisha",
@@ -1250,21 +1290,6 @@
   "kkiTitle": "Detektif Conan Movie: Crossroad of the Ancient Capital",
   "kkiPublisher": "Elex",
   "matchScore": 97.1,
-  "matchMethod": "auto"
- },
- "ser_detektif-conan-the-lost-ship-in-the-sky": {
-  "demographic": "Shounen",
-  "publisherJp": "Shogakukan",
-  "volumesJp": "2",
-  "statusJp": "End",
-  "mangaupdatesUrl": null,
-  "priceMin": "Rp55.000",
-  "priceMax": "Rp55.000",
-  "paperType": "HVS",
-  "yearFirstVol": "2015",
-  "kkiTitle": "Detektif Conan Movie: The Lost Ship in the Sky",
-  "kkiPublisher": "Elex",
-  "matchScore": 100.0,
   "matchMethod": "auto"
  },
  "ser_detektif-conan-zero-the-enforcer": {
@@ -3399,6 +3424,21 @@
   "muCover": "https://cdn.mangaupdates.com/image/i448317.jpg",
   "muDescriptionEn": "From Yen Press:  \nRumors revolving around the Book of Vanitas, a clockwork grimoire of dubious reputation, draw Noé, a young vampire in search of a friend's salvation, to Paris. What awaits him in the City of Flowers, however, is not long hours treading the pavement or rifling through dusty bookshops in search of the tome. Instead, his quarry comes to him...in the arms of a man claiming to be a vampire doctor! Thrust into a conflict that threatens the peace between humans and vampires, will Noé cast in his lot with the curious and slightly unbalanced Vanitas and his quest to save vampirekind?\n\nOfficial Translations:  \nEnglish, Ukrainian"
  },
+ "ser_meski-terlambat-aku-telah-jatuh-cinta-pada-teman-masa-kecilku": {
+  "demographic": null,
+  "publisherJp": "ASCII Media Works",
+  "volumesJp": "3",
+  "statusJp": "Ongoing",
+  "mangaupdatesUrl": null,
+  "priceMin": "Rp98.000",
+  "priceMax": "Rp98.000",
+  "paperType": null,
+  "yearFirstVol": "2026",
+  "kkiTitle": "Meski Terlambat, Aku Telah Jatuh Cinta pada Teman Masa Kecilku",
+  "kkiPublisher": "Phoenix",
+  "matchScore": 100.0,
+  "matchMethod": "auto"
+ },
  "ser_mieruko-chan-the-girl-that-sees": {
   "demographic": "Seinen",
   "publisherJp": "Kadokawa",
@@ -4758,6 +4798,21 @@
   "matchScore": 100.0,
   "matchMethod": "auto"
  },
+ "ser_silent-hill-f": {
+  "demographic": null,
+  "publisherJp": "Enterbrain",
+  "volumesJp": "1",
+  "statusJp": "Ongoing",
+  "mangaupdatesUrl": null,
+  "priceMin": "Rp108.000",
+  "priceMax": "Rp108.000",
+  "paperType": null,
+  "yearFirstVol": "2026",
+  "kkiTitle": "Silent Hill F",
+  "kkiPublisher": "Phoenix",
+  "matchScore": 100.0,
+  "matchMethod": "auto"
+ },
  "ser_silver-spoon": {
   "demographic": "Shounen",
   "publisherJp": "Shogakukan",
@@ -5641,36 +5696,6 @@
   "matchScore": 100.0,
   "matchMethod": "auto"
  },
- "ser_who-killed-the-brave-chapter-of-prophecy": {
-  "demographic": "Shounen",
-  "publisherJp": "Kadokawa",
-  "volumesJp": "4",
-  "statusJp": "Ongoing",
-  "mangaupdatesUrl": null,
-  "priceMin": "Rp108.000",
-  "priceMax": "Rp108.000",
-  "paperType": null,
-  "yearFirstVol": "2026",
-  "kkiTitle": "Who Killed The Brave? Chapter of Prophecy",
-  "kkiPublisher": "Phoenix",
-  "matchScore": 100.0,
-  "matchMethod": "auto"
- },
- "ser_who-killed-the-brave-chapter-of-the-brave": {
-  "demographic": "Shounen",
-  "publisherJp": "Kadokawa",
-  "volumesJp": "4",
-  "statusJp": "Ongoing",
-  "mangaupdatesUrl": null,
-  "priceMin": "Rp108.000",
-  "priceMax": "Rp108.000",
-  "paperType": null,
-  "yearFirstVol": "2026",
-  "kkiTitle": "Who Killed The Brave? Chapter of Prophecy",
-  "kkiPublisher": "Phoenix",
-  "matchScore": 99.1,
-  "matchMethod": "auto"
- },
  "ser_wind-breaker": {
   "demographic": "Shounen",
   "publisherJp": "Kodansha",
@@ -5976,45 +6001,5 @@
   "matchMethod": "auto",
   "muCover": "https://cdn.mangaupdates.com/image/i535069.jpg",
   "muDescriptionEn": "After spending years working for a soul-crushing company, Akira’s life has lost its luster. But when a zombie apocalypse ravages his town, it gives him the push he needs to live for himself. Now Akira’s on a mission to complete all 100 items on his bucket list before he…well, kicks the bucket.\n\nSource: VIZ Media\n\nNote: Nominated for the 69th Shogakukan Manga Awards in 2023."
- },
- "ser_os-komikus-shojo-nozaki-anthology": {
-  "kkiTitle": "OS: Komikus Shojo Nozaki Anthology",
-  "matchMethod": "manual",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/n0erbiv/gekkan-shoujo-nozaki-kun-anthology",
-  "muCover": "https://cdn.mangaupdates.com/image/i201552.jpg",
-  "muDescriptionEn": "The anthology features illustrations and comics drawn by other mangaka as well as Tsubaki Izumi herself:\n\n• The King’s Game, Nozaki-kun by Tsubaki Izumi"
- },
- "ser_yoimachi-overlord": {
-  "kkiTitle": "Yoimachi Overlord",
-  "matchMethod": "manual",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/gk3dzpm/yoimachi-overlord",
-  "muCover": "https://cdn.mangaupdates.com/image/i231066.jpg"
- },
- "ser_paket-box-bleach": {
-  "kkiTitle": "Bleach",
-  "matchMethod": "manual",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/wm47jwz/bleach",
-  "muCover": "https://cdn.mangaupdates.com/image/i545889.jpg",
-  "muDescriptionEn": "From Viz:  \nIchigo Kurosaki has always been able to see ghosts, but this ability doesn't change his life nearly as much as his close encounter with Rukia Kuchiki, a Soul Reaper and member of the mysterious Soul Society. While fighting a Hollow, an evil spirit that preys on humans who display psychic energy, Rukia attempts to lend Ichigo some of her powers so that he can save his family; but much to her surprise, Ichigo absorbs every last drop of her energy. Now a full-fledged Soul Reaper himself, Ichigo quickly learns that the world he inhabits is one full of dangerous spirits and, along with Rukia, who is slowly regaining her powers, it's Ichigo's job to protect the innocent from Hollows and help the spirits themselves find peace.\n\nOfficial Japanese:  \nShueisha, Shonen Jump+, Yangjiang+, Zebrack  \n    \nOfficial Translations:  \nChinese (Bilibili, Tongli), English (Manga Plus, Viz), French, Korean (Kakao Page, MrBlue, Naver Series, RIDI), Spanish \n\nNote: Won the 50th Shogakukan Manga Award in the Shounen category in 2005."
- },
- "ser_paket-death-note": {
-  "kkiTitle": "Death Note",
-  "matchMethod": "manual",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/1ljv3bs/death-note",
-  "muCover": "https://cdn.mangaupdates.com/image/i545958.jpg",
-  "muDescriptionEn": "From Viz:  \nLight tests the boundaries of the Death Note's powers as L and the police begin to close in. Luckily Light's father is the head of the Japanese National Police Agency and leaves vital information about the case lying around the house. With access to his father's files, Light can keep one step ahead of the authorities. But who is the strange man following him, and how can Light guard against enemies whose names he doesn't know?\n\nOfficial Japanese:  \nMechacomic, Piccoma, Shueisha, Shonen Jump+, YnJP+, Zebrack\n\nOfficial English:\nManga Plus, Viz\n\nNote: Won the Eagle Award for Favourite Manga in 2008. Was nominated as Best Manga at the 2006 American Anime Awards, the 2007 Tezuka Osamu Cultural Prize, an Official Selection at Angoulême International Comics Festival 2008 and Obata was nominated for Best Penciller/Inker at the 2008 Eisner Awards."
- },
- "ser_paket-box-shanaou-yoshitsune": {
-  "kkiTitle": "Shanaou Yoshitsune",
-  "matchMethod": "manual",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/sozmpwz/shanaou-yoshitsune",
-  "muCover": "https://cdn.mangaupdates.com/image/i425026.jpg",
-  "muDescriptionEn": "From: Easy Going Scans \n\nShana Ou Yoshitsune is an alternative story to the popular historical figure Minamoto no Yoshitsune along with his servants, including the renown Benkei who lived in the Heian Era. In this version, Yoshitsune was actually a weak, sickly boy who met an exact body replica in Hyouta, a traveling orphan who earn his living on the street. Being physically stronger, Hyouta was led to become a replacement for Yoshitsune, eventually claiming the name as his own.\n\nThis manga is a fictional story (albeit with many historical references) of his journey to restore the honor of Genji (Minamoto) Clan.\n\nWon the Kodansha Manga Award for Shounen in 2004."
- },
- "ser_detektif-conan-tantangan-dari-conan-edisi-kunci-jawaban": {
-  "kkiTitle": "Detective Conan",
-  "matchMethod": "manual",
-  "mangaupdatesUrl": "https://www.mangaupdates.com/series/aaf5f6s/detective-conan-dj-bumbling-detective-conan",
-  "muCover": "https://cdn.mangaupdates.com/image/i143645.jpg"
  }
 }

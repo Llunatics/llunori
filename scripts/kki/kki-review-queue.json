@@ -98,6 +98,20 @@
   "reason": "cross-medium"
  },
  {
+  "nuvelliteSeriesId": "ser_tentang-suatu-tempat-di-wilayah-kinki-sisi-lain",
+  "nuvelliteTitle": "Tentang Suatu Tempat di Wilayah Kinki -Sisi Lain",
+  "nuvelliteType": "LIGHT_NOVEL",
+  "nuvelliteAuthor": "Sesuji",
+  "kkiTitle": "Tentang Suatu Tempat di Wilayah Kinki",
+  "kkiMedium": "MANGA",
+  "kkiAuthor": "Cerita: Sesuji; Gambar: Tsukasa Usui",
+  "kkiPublisher": "Phoenix",
+  "score": 92.6,
+  "authorScore": 90.0,
+  "crossMedium": true,
+  "reason": "cross-medium"
+ },
+ {
   "nuvelliteSeriesId": "ser_conan-the-crimson-love-letter-first",
   "nuvelliteTitle": "Conan : The Crimson Love Letter First Movie",
   "nuvelliteType": "MANGA",
@@ -252,6 +266,20 @@
   "reason": "score-below-auto"
  },
  {
+  "nuvelliteSeriesId": "ser_blue-lock-before-the-battle-chigiri-reo-rin",
+  "nuvelliteTitle": "Blue Lock Before the Battle: Chigiri, Reo, Rin",
+  "nuvelliteType": "MANGA",
+  "nuvelliteAuthor": "Muneyuki Kaneshiro",
+  "kkiTitle": "Blue Lock: Before the Battle",
+  "kkiMedium": "LIGHT_NOVEL",
+  "kkiAuthor": "Momo Moegi; Muneyuki Kaneshiro",
+  "kkiPublisher": "Phoenix",
+  "score": 87.0,
+  "authorScore": 90.0,
+  "crossMedium": true,
+  "reason": "cross-medium"
+ },
+ {
   "nuvelliteSeriesId": "ser_bocchi-the-rock-drunk-hero-rock-story",
   "nuvelliteTitle": "Bocchi The Rock - Drunk Hero Rock Story",
   "nuvelliteType": "MANGA",
@@ -276,20 +304,6 @@
   "kkiPublisher": "Clover",
   "score": 86.9,
   "authorScore": 85.7,
-  "crossMedium": false,
-  "reason": "score-below-auto"
- },
- {
-  "nuvelliteSeriesId": "ser_paket-death-note",
-  "nuvelliteTitle": "Paket Death Note",
-  "nuvelliteType": "MANGA",
-  "nuvelliteAuthor": "TSUGUMI OHBA/TAKESHI OBATA",
-  "kkiTitle": "Death Note",
-  "kkiMedium": "MANGA",
-  "kkiAuthor": "Cerita: Tsugumi Ohba; Gambar: Takeshi Obata",
-  "kkiPublisher": "M&C!",
-  "score": 86.9,
-  "authorScore": 100.0,
   "crossMedium": false,
   "reason": "score-below-auto"
  },
@@ -420,18 +434,18 @@
   "reason": "score-below-auto"
  },
  {
-  "nuvelliteSeriesId": "ser_os-komikus-shojo-nozaki-anthology",
-  "nuvelliteTitle": "OS: Komikus Shojo Nozaki Anthology",
+  "nuvelliteSeriesId": "ser_blue-lock-before-the-battle-isagi-nagi-bachira",
+  "nuvelliteTitle": "Blue Lock Before The Battle: Isagi, Nagi, Bachira",
   "nuvelliteType": "MANGA",
-  "nuvelliteAuthor": "Izumi Tsubaki",
-  "kkiTitle": "Komikus Shojo Nozaki Anthology",
-  "kkiMedium": "MANGA",
-  "kkiAuthor": "Izumi Tsubaki",
-  "kkiPublisher": "Elex",
-  "score": 85.7,
-  "authorScore": 100.0,
-  "crossMedium": false,
-  "reason": "score-below-auto"
+  "nuvelliteAuthor": "Momo Moegi",
+  "kkiTitle": "Blue Lock: Before the Battle",
+  "kkiMedium": "LIGHT_NOVEL",
+  "kkiAuthor": "Momo Moegi; Muneyuki Kaneshiro",
+  "kkiPublisher": "Phoenix",
+  "score": 85.5,
+  "authorScore": 90.0,
+  "crossMedium": true,
+  "reason": "cross-medium"
  },
  {
   "nuvelliteSeriesId": "ser_ito-junji-compilation",
@@ -602,6 +616,34 @@
   "reason": "score-below-auto"
  },
  {
+  "nuvelliteSeriesId": "ser_who-killed-the-brave-chapter-of-prophecy",
+  "nuvelliteTitle": "Who Killed The Brave? Chapter of Prophecy",
+  "nuvelliteType": "LIGHT_NOVEL",
+  "nuvelliteAuthor": "Daken",
+  "kkiTitle": "Who Killed the Brave?",
+  "kkiMedium": "LIGHT_NOVEL",
+  "kkiAuthor": "Daken",
+  "kkiPublisher": "Phoenix",
+  "score": 82.5,
+  "authorScore": 100.0,
+  "crossMedium": false,
+  "reason": "score-below-auto"
+ },
+ {
+  "nuvelliteSeriesId": "ser_who-killed-the-brave-chapter-of-the-brave",
+  "nuvelliteTitle": "Who Killed The Brave? Chapter of the Brave",
+  "nuvelliteType": "LIGHT_NOVEL",
+  "nuvelliteAuthor": "Daken ",
+  "kkiTitle": "Who Killed the Brave?",
+  "kkiMedium": "LIGHT_NOVEL",
+  "kkiAuthor": "Daken",
+  "kkiPublisher": "Phoenix",
+  "score": 82.1,
+  "authorScore": 100.0,
+  "crossMedium": false,
+  "reason": "score-below-auto"
+ },
+ {
   "nuvelliteSeriesId": "ser_hai-miiko",
   "nuvelliteTitle": "Hai, Miiko",
   "nuvelliteType": "MANGA",
@@ -742,21 +784,7 @@
   "reason": "score-below-auto"
  },
  {
-  "nuvelliteSeriesId": "ser_paket-box-bleach",
-  "nuvelliteTitle": "Paket Box Bleach",
-  "nuvelliteType": "MANGA",
-  "nuvelliteAuthor": "Tite Kubo",
-  "kkiTitle": "BLEACH",
-  "kkiMedium": "MANGA",
-  "kkiAuthor": "Tite Kubo",
-  "kkiPublisher": "M&C!",
-  "score": 78.1,
-  "authorScore": 100.0,
-  "crossMedium": false,
-  "reason": "score-below-auto"
- },
- {
-  "nuvelliteSeriesId": "ser_doraemon-nobitas-earth-symphony",
+  "nuvelliteSeriesId": "ser_doraemon-nobitas-earth-symphony-movie",
   "nuvelliteTitle": "Doraemon: Nobita's Earth Symphony Movie",
   "nuvelliteType": "MANGA",
   "nuvelliteAuthor": "Fujiko F. Fujio",
@@ -794,20 +822,6 @@
   "kkiPublisher": "Elex",
   "score": 77.6,
   "authorScore": 90.0,
-  "crossMedium": false,
-  "reason": "score-below-auto"
- },
- {
-  "nuvelliteSeriesId": "ser_paket-box-shanaou-yoshitsune",
-  "nuvelliteTitle": "Paket Box Shanaou Yoshitsune",
-  "nuvelliteType": "MANGA",
-  "nuvelliteAuthor": "Hirofumi Sawada",
-  "kkiTitle": "Shanaou Yoshitsune Genpei War",
-  "kkiMedium": "MANGA",
-  "kkiAuthor": "Hirofumi Sawada",
-  "kkiPublisher": "M&C!",
-  "score": 77.3,
-  "authorScore": 100.0,
   "crossMedium": false,
   "reason": "score-below-auto"
  },
