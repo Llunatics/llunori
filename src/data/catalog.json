@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2027-01-01T14:44:20.000Z",
+  "lastUpdated": "2027-01-01T23:27:20.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -53811,7 +53811,7 @@
       "status": "RELEASED",
       "releaseDate": "2024-10-29",
       "isWednesdayRelease": false,
-      "currentPrice": 40000,
+      "currentPrice": 45000,
       "authors": [
         "Gege Akutami"
       ],
@@ -53829,7 +53829,7 @@
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
       "availability": "AVAILABLE",
-      "originalPrice": 40000,
+      "originalPrice": 45000,
       "isBindUp": false,
       "bindUpKind": null,
       "bindUpLabel": null
@@ -68149,7 +68149,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 32000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -78984,7 +78984,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 40000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -97297,8 +97297,8 @@
       "availability": "AVAILABLE",
       "releaseDate": "2019-04-03",
       "isWednesdayRelease": false,
-      "currentPrice": 20000,
-      "originalPrice": 40000,
+      "currentPrice": 23000,
+      "originalPrice": 46000,
       "authors": [
         "Akira Toriyama"
       ],
@@ -104582,7 +104582,7 @@
       "categorySlugs": "buku/komik/sejarah-2",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/7vd39f2i5a.jpg",
       "status": "PUBLISHED",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2026-12-07",
       "isWednesdayRelease": false,
       "currentPrice": 72000,
@@ -105228,7 +105228,7 @@
       "categorySlugs": "buku/komik/manga/petualangan",
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/7-srncvvo2.jpg",
       "status": "PREORDER",
-      "availability": "OUT_OF_STOCK",
+      "availability": "AVAILABLE",
       "releaseDate": "2027-01-06",
       "isWednesdayRelease": true,
       "currentPrice": 50000,
@@ -303731,6 +303731,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_jujutsu_kaisen_17_1798845688",
+      "bookId": "pub_jujutsu_kaisen_17",
+      "price": 45000,
+      "currentPrice": 45000,
+      "originalPrice": 45000,
+      "previousPrice": 40000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_sakamoto_days_12_init",
       "bookId": "pub_sakamoto_days_12",
       "price": 40500,
@@ -374982,6 +374993,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_yona_the_girl_standing_in_the_blush_of_dawn_36_1798845757",
+      "bookId": "pub_yona_the_girl_standing_in_the_blush_of_dawn_36",
+      "price": 16000,
+      "currentPrice": 16000,
+      "originalPrice": 32000,
+      "previousPrice": 16000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_mob_psycho_100_15_init",
       "bookId": "pub_mob_psycho_100_15",
       "price": 36000,
@@ -436715,6 +436737,17 @@
       "originalPrice": 40000,
       "previousPrice": 12000,
       "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_level_comic_bakemonogatari_06_1798845809",
+      "bookId": "pub_level_comic_bakemonogatari_06",
+      "price": 12000,
+      "currentPrice": 12000,
+      "originalPrice": 40000,
+      "previousPrice": 12000,
+      "availability": "OUT_OF_STOCK",
       "observedAt": "2027-01-01",
       "source": "gramedia_api_refresh"
     },
@@ -551727,6 +551760,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_dragon_ball_super_volume_2_1798845886",
+      "bookId": "pub_dragon_ball_super_volume_2",
+      "price": 23000,
+      "currentPrice": 23000,
+      "originalPrice": 46000,
+      "previousPrice": 20000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_dragon_ball_super_vol_3_init",
       "bookId": "pub_dragon_ball_super_vol_3",
       "price": 30000,
@@ -565159,6 +565203,17 @@
       "source": "gramedia_api"
     },
     {
+      "id": "snap_pub_bandits_of_batavia_vol_2_1798846039",
+      "bookId": "pub_bandits_of_batavia_vol_2",
+      "price": 72000,
+      "currentPrice": 72000,
+      "originalPrice": 72000,
+      "previousPrice": 72000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api"
+    },
+    {
       "id": "snap_pub_kill_blue_5_init",
       "bookId": "pub_kill_blue_5",
       "price": 69500,
@@ -565756,6 +565811,17 @@
       "source": "gramedia_api"
     },
     {
+      "id": "snap_pub_akasha_record_of_ragnarok_22_1798846039",
+      "bookId": "pub_akasha_record_of_ragnarok_22",
+      "price": 50000,
+      "currentPrice": 50000,
+      "originalPrice": 50000,
+      "previousPrice": 50000,
+      "availability": "AVAILABLE",
+      "observedAt": "2027-01-01",
+      "source": "gramedia_api"
+    },
+    {
       "id": "snap_pub_one_punch_man_34_init",
       "bookId": "pub_one_punch_man_34",
       "price": 45000,
@@ -566158,6 +566224,26 @@
   ],
   "syncRuns": [
     {
+      "id": "sync_1798846040",
+      "startedAt": "2027-01-01T23:16:57.000Z",
+      "finishedAt": "2027-01-01T23:27:20.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 642,
+      "productsUpdated": 828,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 622441,
+      "success": true
+    },
+    {
       "id": "sync_1798814660",
       "startedAt": "2027-01-01T14:34:35.000Z",
       "finishedAt": "2027-01-01T14:44:20.000Z",
@@ -566535,26 +566621,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 606707,
-      "success": true
-    },
-    {
-      "id": "sync_1798238454",
-      "startedAt": "2026-12-25T22:30:16.000Z",
-      "finishedAt": "2026-12-25T22:40:54.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 634,
-      "productsUpdated": 835,
-      "productsInserted": 2,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 637337,
       "success": true
     }
   ]
