@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2027-01-01T23:27:20.000Z",
+  "lastUpdated": "2027-01-02T05:09:03.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -41467,7 +41467,7 @@
       "publisherShortName": "PGI",
       "coverImage": "https://cdn.gramedia.com/uploads/products/iu53ic--h8.jpg",
       "status": "RELEASED",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "currentPrice": 58500,
       "originalPrice": 65000,
       "releaseDate": "2025-01-27",

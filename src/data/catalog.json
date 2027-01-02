@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2027-01-01T23:27:20.000Z",
+  "lastUpdated": "2027-01-02T05:09:03.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -49424,7 +49424,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 65000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -287181,6 +287181,17 @@
       "previousPrice": 42250,
       "availability": "AVAILABLE",
       "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_alya_sometimes_hides_her_feelings_in_russian_3_1798866198",
+      "bookId": "pub_alya_sometimes_hides_her_feelings_in_russian_3",
+      "price": 58500,
+      "currentPrice": 58500,
+      "originalPrice": 65000,
+      "previousPrice": 58500,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-02",
       "source": "gramedia_api_refresh"
     },
     {
@@ -566224,6 +566235,26 @@
   ],
   "syncRuns": [
     {
+      "id": "sync_1798866543",
+      "startedAt": "2027-01-02T04:59:24.000Z",
+      "finishedAt": "2027-01-02T05:09:03.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 642,
+      "productsUpdated": 828,
+      "productsInserted": 2,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 578407,
+      "success": true
+    },
+    {
       "id": "sync_1798846040",
       "startedAt": "2027-01-01T23:16:57.000Z",
       "finishedAt": "2027-01-01T23:27:20.000Z",
@@ -566601,26 +566632,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 569592,
-      "success": true
-    },
-    {
-      "id": "sync_1798260980",
-      "startedAt": "2026-12-26T04:46:13.000Z",
-      "finishedAt": "2026-12-26T04:56:20.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 634,
-      "productsUpdated": 835,
-      "productsInserted": 2,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 606707,
       "success": true
     }
   ]
