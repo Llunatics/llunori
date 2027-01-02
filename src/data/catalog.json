@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2027-01-02T05:09:03.000Z",
+  "lastUpdated": "2027-01-02T13:14:32.000Z",
   "publishers": [
     {
       "id": "pub_elex",
@@ -86409,7 +86409,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 28000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -105858,6 +105858,82 @@
       "bindUpLabel": null
     },
     {
+      "id": "pub_kaiju_no_8_vol_16",
+      "slug": "kaiju-no-8-vol-16",
+      "title": "Kaiju No. 8 vol 16",
+      "originalTitle": "Kaiju No. 8",
+      "seriesId": "ser_kaiju-no-8",
+      "seriesName": "Kaiju No. 8",
+      "volume": 16,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_mnc",
+      "publisherName": "m&c! Publishing",
+      "publisherShortName": "m&c!",
+      "imprint": null,
+      "categorySlugs": "buku/komik/manga/petualangan",
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/5835-n-8ov.jpg",
+      "status": "PREORDER",
+      "availability": "OUT_OF_STOCK",
+      "releaseDate": "2027-01-20",
+      "isWednesdayRelease": true,
+      "currentPrice": 80000,
+      "originalPrice": 80000,
+      "authors": [
+        "Naoya Matsumoto"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "isbn13": "9786230321542",
+      "synopsis": "Harapan yang dengan segenap jiwa raga diperjuangkan oleh Narumi dan Hoshina, kini diteruskan kepada Kafka. Dengan keyakinan bahwa dirinya takkan pernah bisa kembali menjadi manusia lagi, serta membawa impian yang telah disimpannya di dalam hati sejak kecil, Kafka kini berdiri menghadapi bencana besar bersejarah yang dikenal sebagai Mega Kaiju Meireki!! Sanggupkah Kafka mencegah bencana yang belum pernah terjadi sebelumnya?! Inilah volume terakhir yang menjembatani keputusasaan dan harapan!",
+      "gramediaUrl": "https://www.gramedia.com/products/kaiju-no-8-vol-16",
+      "classificationStatus": "ACCEPTED",
+      "classificationConfidence": 0.95,
+      "classificationReason": "Verified Manga from m&c!",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null
+    },
+    {
+      "id": "pub_bocchi_the_rock_08",
+      "slug": "bocchi-the-rock-08",
+      "title": "Bocchi the Rock 08",
+      "originalTitle": "Bocchi the Rock",
+      "seriesId": "ser_bocchi-the-rock",
+      "seriesName": "Bocchi the Rock",
+      "volume": 8,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_mnc",
+      "publisherName": "m&c! Publishing",
+      "publisherShortName": "m&c!",
+      "imprint": null,
+      "categorySlugs": "buku/komik/manga",
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/5-hbvx1h5-.jpg",
+      "status": "PREORDER",
+      "availability": "OUT_OF_STOCK",
+      "releaseDate": "2027-01-20",
+      "isWednesdayRelease": true,
+      "currentPrice": 48000,
+      "originalPrice": 48000,
+      "authors": [
+        "Aki Himazi"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "isbn13": "",
+      "synopsis": "Tur Tokyo, Nagoya, dan Osaka Kessoku Band sudah di depan mata.\n\nMereka sangat sibuk dengan berbagai persiapan dan promosi seperti membeli mobil band, membuat merchandise, hingga tampil di radio!\n\nDi tengah kesibukan itu, akhirnya tanggal rilis mini album pertama mereka pun tiba!!!\n\nKeunggulan:\n\n- Salah satu komik bestseller di Jepang.\n\n- Animenya tayang di Netflix dan mendapatkan rating yang sangat bagus, bahkan mengalahkan Chainsaw Man yang saat itu tayang di musim yang sama.\n\n- Kalaupun bertemakan musik, bisa dibaca oleh semua kalangan pembaca yang bahkan tidak tahu musik sekalipun.\n\n- Komiknya berbau shonen.",
+      "gramediaUrl": "https://www.gramedia.com/products/bocchi-the-rock-08",
+      "classificationStatus": "ACCEPTED",
+      "classificationConfidence": 0.95,
+      "classificationReason": "Verified Manga from m&c!",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null
+    },
+    {
       "id": "pub_akasha_mountain_ghost_stories",
       "slug": "akasha-mountain-ghost-stories",
       "title": "Akasha : Mountain Ghost Stories",
@@ -107781,7 +107857,7 @@
       "classificationStatus": "ACCEPTED",
       "classificationConfidence": 0.95,
       "classificationReason": "Official Manga release verified",
-      "availability": "AVAILABLE",
+      "availability": "OUT_OF_STOCK",
       "originalPrice": 50000,
       "isBindUp": false,
       "bindUpKind": null,
@@ -111031,6 +111107,44 @@
       "isBindUp": false,
       "bindUpKind": null,
       "bindUpLabel": null
+    },
+    {
+      "id": "pub_detektif_conan_108_spesial_edition",
+      "slug": "detektif-conan-108-spesial-edition",
+      "title": "Detektif Conan 108 Spesial Edition",
+      "originalTitle": "Detektif Conan 108 Spesial Edition",
+      "seriesId": "ser_detektif-conan-108-spesial-edition",
+      "seriesName": "Detektif Conan 108 Spesial Edition",
+      "volume": null,
+      "category": "Manga",
+      "format": "MANGA",
+      "publisherId": "pub_elex",
+      "publisherName": "Elex Media Komputindo",
+      "publisherShortName": "Elex Media",
+      "imprint": null,
+      "categorySlugs": "buku/komik/manga/misteri",
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/at0e85sze8.jfif",
+      "status": "PREORDER",
+      "availability": "OUT_OF_STOCK",
+      "releaseDate": "2027-01-27",
+      "isWednesdayRelease": true,
+      "currentPrice": 108000,
+      "originalPrice": 108000,
+      "authors": [
+        "Aoyama Gosho"
+      ],
+      "genres": [
+        "Manga"
+      ],
+      "isbn13": "9786230081118",
+      "synopsis": "Tanpa sengaja, kelompok detektif cilik bertemu dengan agen penyelidik FBI, Andre Camel! Tak disangka, satu per satu individu yang memiliki dendam terhadap satu sama lain di masa lalu, bermunculan di TKP itu juga. Dimulai dari kemunculan Kanenori Wakita yang merupakan penyamaran dari Rum, si orang nomor 2 di Organisasi Baju Hitam… Ran, Sonoko, Masumi, dan Conan datang ke sebuah hotel untuk makan malam. Seperti apa foto yang menjadi pemicu kasus di sana!? Kekacauan apa yang akan dibawa oleh foto itu!? Chihaya sedang berada di sebuah penginapan pemandian air panas saat sebuah kasus muncul! Kasus itu mengingatkannya pada 2 orang pria di masa lalunya…\n\nSelling Point:\n\nKarya Aoyama Gosho ini merupakan komik best seller. Shinichi Kudo detektif SMA yang memiliki ayah seorang novelis cerita detektif terkenal dunia. Dengan kemampuan analisisnya yang luar biasa, berbagai macam kasus sulit telah berhasil dia pecahkan.",
+      "gramediaUrl": "https://www.gramedia.com/products/detektif-conan-108-spesial-edition",
+      "classificationStatus": "ACCEPTED",
+      "classificationConfidence": 0.95,
+      "classificationReason": "Verified Manga from Elex Media",
+      "isBindUp": false,
+      "bindUpKind": null,
+      "bindUpLabel": null
     }
   ],
   "series": [
@@ -112401,8 +112515,8 @@
       "author": "Aki Himazi",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 7,
-      "latestVolume": 7,
+      "totalVolumes": 8,
+      "latestVolume": 8,
       "availableVolumes": [
         1,
         2,
@@ -112410,7 +112524,8 @@
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
       "missingVolumes": [],
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/z78rbk7h0c.jpg",
@@ -113534,6 +113649,23 @@
       ],
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/aao4nc7372.jpg",
       "description": "Momiji Ooka menjadi incaran penjahat di kereta Shinkansen. Bekerja sama dengan rombongan Heiji dan Conan, apakah Muga Iori, pelayan gadis itu, akan berhasil menyelamatkan majikannya!? Lalu Ran yang berusaha membawa Heiji dan Kazuha ke tempat berpemandangan indah… padahal ada kasus pembunuhan mistis yang menunggu mereka di sana!! Kemudian Kid si Pencuri bekerja sama dengan Conan untuk melawan… Saguru Hakuba!! Selling Point: Karya Aoyama Gosho ini merupakan komik best seller. Shinichi Kudo detektif SMA yang memiliki ayah seorang novelis cerita detektif terkenal dunia. Dengan kemampuan analisisnya yang luar biasa, berbagai macam kasus sulit telah berhasil dia pecahkan. ***** Detektif Conan yang juga dikenal sebagai Case Closed dan Detective Conan, adalah seri manga detektif Jepang yang ditulis dan diilustrasikan oleh Gosho Aoyama. Serial ini diserialisasikan dalam majalah manga shōnen Weekly Shōnen Sunday yang diterbitkan oleh Shogakukan sejak Januari 1994, dengan bab-babnya dikumpulkan dalam beberapa volume tankōbon. Karena masalah hukum dengan nama Detective Conan, rilisan bahasa Inggris dari Funimation dan Viz diubah namanya menjadi Case Closed. Serial ini bercerita mengenai detektif SMA bernama Shinichi Kudo (atau Jimmy Kudo dalam beberapa terjemahan bahasa Inggris) yang tubuhnya menyusut menjadi kecil ketika menyelidiki sebuah organisasi misterius dan umumnya memecahkan banyak kasus dengan meniru suara dari ayah teman masa kecilnya dan berbagai karakter lain. Komik ini menceritakan seorang detektif SMA yang terkadang bekerja dengan polisi untuk memecahkan kasus tertentu bernama Shinichi Kudo. Selama penyelidikan, ia disergap dan dilumpuhkan oleh anggota sindikat kejahatan yang dikenal sebagai Organisasi Hitam. Dalam upaya untuk membunuh detektif muda itu, mereka menelan paksa obat percobaan yang berbahaya. Namun, obat tersebut mengubahnya menjadi anak-anak daripada membunuhnya. Mengadopsi nama samaran Conan Edogawa dan merahasiakan identitas aslinya, Kudo tinggal bersama teman masa kecilnya Ran Mouri dan ayahnya Kogoro Mouri, yang merupakan seorang detektif swasta. Sepanjang seri tersebut, ia ikut serta dalam kasus yang ditangani oleh Kogoro. Meskipun demikian, setelah Kudo berhasil memecahkan kasus tersebut, ia akan menggunakan jarum bius yang tersembunyi dalam peralatan Prof. Agasa untuk membius Kogoro dan kemudian menggunakan pengubah suara yang dapat menirukan suaranya untuk mengungkapkan pemecahan kasus. Ia juga bersekolah di sekolah dasar setempat di mana ia berteman dengan beberapa teman sekelas yang membentuk Grup Detektif Cilik."
+    },
+    {
+      "id": "ser_detektif-conan-108-spesial-edition",
+      "slug": "detektif-conan-108-spesial-edition",
+      "name": "Detektif Conan 108 Spesial Edition",
+      "originalTitle": "Detektif Conan 108 Spesial Edition",
+      "publisherId": "pub_elex",
+      "publisherName": "Elex Media Komputindo",
+      "author": "Aoyama Gosho",
+      "type": "MANGA",
+      "status": "ONGOING",
+      "totalVolumes": 1,
+      "latestVolume": 1,
+      "availableVolumes": [],
+      "missingVolumes": [],
+      "coverImage": "https://cdn.gramedia.com/uploads/product-metas/at0e85sze8.jfif",
+      "description": "Tanpa sengaja, kelompok detektif cilik bertemu dengan agen penyelidik FBI, Andre Camel! Tak disangka, satu per satu individu yang memiliki dendam terhadap satu sama lain di masa lalu, bermunculan di TKP itu juga. Dimulai dari kemunculan Kanenori Wakita yang merupakan penyamaran dari Rum, si orang nomor 2 di Organisasi Baju Hitam… Ran, Sonoko, Masumi, dan Conan datang ke sebuah hotel untuk makan malam. Seperti apa foto yang menjadi pemicu kasus di sana!? Kekacauan apa yang akan dibawa oleh foto itu!? Chihaya sedang berada di sebuah penginapan pemandian air panas saat sebuah kasus muncul! Kasus itu mengingatkannya pada 2 orang pria di masa lalunya…\n\nSelling Point:\n\nKarya Aoyama Gosho ini merupakan komik best seller. Shinichi Kudo detektif SMA yang memiliki ayah seorang novelis cerita detektif terkenal dunia. Dengan kemampuan analisisnya yang luar biasa, berbagai macam kasus sulit telah berhasil dia pecahkan."
     },
     {
       "id": "ser_detektif-conan-crossroad-in-the-ancient-capital-ln",
@@ -116793,8 +116925,8 @@
       "author": "Naoya Matsumoto",
       "type": "MANGA",
       "status": "ONGOING",
-      "totalVolumes": 15,
-      "latestVolume": 15,
+      "totalVolumes": 16,
+      "latestVolume": 16,
       "availableVolumes": [
         1,
         2,
@@ -116810,7 +116942,8 @@
         12,
         13,
         14,
-        15
+        15,
+        16
       ],
       "missingVolumes": [],
       "coverImage": "https://cdn.gramedia.com/uploads/product-metas/-95jvc89u7.jpg",
@@ -285874,6 +286007,17 @@
       "previousPrice": 32500,
       "availability": "AVAILABLE",
       "observedAt": "2027-01-01",
+      "source": "gramedia_api_refresh"
+    },
+    {
+      "id": "snap_pub_horimiya__a_piece_of_memories_1798895553",
+      "bookId": "pub_horimiya__a_piece_of_memories",
+      "price": 30000,
+      "currentPrice": 30000,
+      "originalPrice": 50000,
+      "previousPrice": 30000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-02",
       "source": "gramedia_api_refresh"
     },
     {
@@ -481330,6 +481474,17 @@
       "source": "gramedia_api_refresh"
     },
     {
+      "id": "snap_pub_haikyu_fly_high_volleyball_13_1798895509",
+      "bookId": "pub_haikyu_fly_high_volleyball_13",
+      "price": 8400,
+      "currentPrice": 8400,
+      "originalPrice": 28000,
+      "previousPrice": 8400,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-02",
+      "source": "gramedia_api_refresh"
+    },
+    {
       "id": "snap_pub_my_hero_academia_05_init",
       "bookId": "pub_my_hero_academia_05",
       "price": 40500,
@@ -566231,9 +566386,59 @@
       "availability": "AVAILABLE",
       "observedAt": "2027-01-01",
       "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_detektif_conan_108_spesial_edition_init",
+      "bookId": "pub_detektif_conan_108_spesial_edition",
+      "price": 108000,
+      "currentPrice": 108000,
+      "originalPrice": 108000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-27",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_kaiju_no_8_vol_16_init",
+      "bookId": "pub_kaiju_no_8_vol_16",
+      "price": 80000,
+      "currentPrice": 80000,
+      "originalPrice": 80000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-20",
+      "source": "gramedia_api"
+    },
+    {
+      "id": "snap_pub_bocchi_the_rock_08_init",
+      "bookId": "pub_bocchi_the_rock_08",
+      "price": 48000,
+      "currentPrice": 48000,
+      "originalPrice": 48000,
+      "availability": "OUT_OF_STOCK",
+      "observedAt": "2027-01-20",
+      "source": "gramedia_api"
     }
   ],
   "syncRuns": [
+    {
+      "id": "sync_1798895672",
+      "startedAt": "2027-01-02T13:06:02.000Z",
+      "finishedAt": "2027-01-02T13:14:32.000Z",
+      "sources": [
+        "Elex Media",
+        "m&c!",
+        "PGI"
+      ],
+      "pagesFetched": 24,
+      "productsFetched": 1520,
+      "productsAccepted": 1324,
+      "productsRejected": 641,
+      "productsUpdated": 826,
+      "productsInserted": 5,
+      "duplicatesResolved": 0,
+      "errors": [],
+      "durationMs": 509388,
+      "success": true
+    },
     {
       "id": "sync_1798866543",
       "startedAt": "2027-01-02T04:59:24.000Z",
@@ -566612,26 +566817,6 @@
       "duplicatesResolved": 0,
       "errors": [],
       "durationMs": 615149,
-      "success": true
-    },
-    {
-      "id": "sync_1798288822",
-      "startedAt": "2026-12-26T12:30:52.000Z",
-      "finishedAt": "2026-12-26T12:40:22.000Z",
-      "sources": [
-        "Elex Media",
-        "m&c!",
-        "PGI"
-      ],
-      "pagesFetched": 24,
-      "productsFetched": 1520,
-      "productsAccepted": 1322,
-      "productsRejected": 634,
-      "productsUpdated": 835,
-      "productsInserted": 2,
-      "duplicatesResolved": 0,
-      "errors": [],
-      "durationMs": 569592,
       "success": true
     }
   ]
